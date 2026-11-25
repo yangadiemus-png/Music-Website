@@ -498,3 +498,27 @@ html.big-text .main { zoom: 1.12; } html.big-text #drawer { font-size: 17.5px; }
   .np .kv dd { color: var(--text); overflow-wrap: anywhere; }
   .np .lyrics p { font-size: 17px; line-height: 1.5; }
 }
+
+/* ---------- now playing: text colour follows the panel (fixes invisible title) ---------- */
+.np { color: var(--text); }
+.np-title h2 { color: var(--heading); }
+.np-title .o { color: var(--muted); }
+
+/* ---------- now playing: light interface for light themes ---------- */
+[data-base="light"] .np {
+  --text: #1a1916; --muted: #5d5850; --dim: #9a948a; --heading: #111;
+  --hair: rgba(0, 0, 0, 0.09); --hair-2: rgba(0, 0, 0, 0.18); --fx: 0,0,0;
+  background: rgba(var(--bg-rgb), 0.97);
+}
+[data-base="light"] .np-bg { filter: blur(80px) saturate(1.2) brightness(1.35); opacity: .3; }
+[data-base="light"] .np::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(80vw 60vh at 50% 12%, rgba(255,255,255,.7), transparent 70%), linear-gradient(to bottom, rgba(var(--bg-rgb),0) 30%, rgba(var(--bg-rgb),.75) 100%); }
+[data-base="light"] .np-title .micro .dim { color: var(--muted); }
+[data-base="light"] .np .vinyl { box-shadow: 0 0 0 1px var(--line-strong), 0 18px 50px rgba(60, 45, 20, .28), 0 0 70px var(--glow), inset 0 0 40px #000; }
+[data-base="light"] .np .orbit-wrap .orbit { border-color: var(--line-strong); }
+[data-base="light"] .np .orbit-wrap .o2 { border-color: var(--line); }
+[data-base="light"] .np .lyrics p { color: var(--dim); }
+[data-base="light"] .np .lyrics p.on { color: var(--heading); text-shadow: none; }
+[data-base="light"] .np .lyrics.plain p { color: var(--text); }
+[data-base="light"] .np .tab.on { color: var(--heading); }
+[data-base="light"] .np-close { color: var(--heading); }
