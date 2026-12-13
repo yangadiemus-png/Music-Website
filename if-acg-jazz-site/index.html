@@ -529,6 +529,35 @@ html.big-text .main { zoom: 1.12; } html.big-text #drawer { font-size: 17.5px; }
 [data-base="light"] .np .lyrics.plain p { color: var(--text); }
 [data-base="light"] .np .tab.on { color: var(--heading); }
 [data-base="light"] .np-close { color: var(--heading); }
+
+/* ---------- home: scrollable "Latest releases" rail (shows every album) ---------- */
+.sect .rail-ctrl { display: flex; align-items: center; gap: 8px; }
+.rail-btn { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; }
+.rail-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.rail-btn:disabled { opacity: .3; cursor: default; }
+.rail-btn svg { width: 18px; height: 18px; }
+.album-rail-wrap { position: relative; }
+.album-rail { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 17vw, 270px); gap: 14px;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; overscroll-behavior-x: contain;
+  padding: 2px 2px 14px; scrollbar-width: none; cursor: grab; outline: none; }
+.album-rail::-webkit-scrollbar { display: none; }
+.album-rail > * { scroll-snap-align: start; }
+.album-rail.dragging { cursor: grabbing; scroll-snap-type: none; }
+.album-rail.dragging * { pointer-events: none; user-select: none; }
+.album-rail:focus-visible { box-shadow: 0 0 0 1px var(--accent); }
+.album-rail-wrap::before, .album-rail-wrap::after { content: ""; position: absolute; top: 0; bottom: 14px; width: 56px; z-index: 2; pointer-events: none; transition: opacity .25s; }
+.album-rail-wrap::before { left: 0; background: linear-gradient(to right, rgba(var(--bg-rgb), .95), transparent); }
+.album-rail-wrap::after { right: 0; background: linear-gradient(to left, rgba(var(--bg-rgb), .95), transparent); }
+.album-rail-wrap.at-start::before, .album-rail-wrap.at-end::after, .album-rail-wrap.fits::before, .album-rail-wrap.fits::after { opacity: 0; }
+.rail-bar { position: relative; height: 2px; background: var(--hair); margin-top: 2px; border-radius: 2px; overflow: hidden; }
+.rail-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; background: var(--accent); border-radius: 2px; transition: left .08s linear; }
+.album-rail-wrap.fits .rail-bar { display: none; }
+@media (max-width: 900px) {
+  .album-rail { grid-auto-columns: 46vw; gap: 12px; cursor: auto; }
+  .sect .rail-ctrl .rail-btn { display: none; }
+  .album-rail-wrap::before, .album-rail-wrap::after { width: 28px; }
+}
+.rail-btn[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -1392,7 +1421,7 @@ html.big-text .main { zoom: 1.12; } html.big-text #drawer { font-size: 17.5px; }
     en: {
       discover: "Discover", albums: "Albums", liked: "Liked", about: "About", edit: "Edit", studio: "Studio", handle: "ACG × Jazz Covers", railText: "ACG × JAZZ — INTO THE VOID",
       lyrics: "Lyrics", aboutTrack: "About", idle: "Select a track to begin", settings: "Settings", sTheme: "Color theme", sCustom: "Your custom color", sCustomHint: "Pick any color for the Custom theme. Saved on this device.", sBase: "Background", dark: "Dark", light: "Light", sLang: "Language", sMotion: "Background motion", sMotionHint: "Moving wireframe, orbiting moons and spinning record", on: "On", off: "Off", sText: "Text size", standard: "Standard", large: "Large", sPlay: "Playback", sAutoNext: "Continue to the next track", sReset: "Reset to site defaults", sSaved: "Settings are saved on this device only.", tGold: "Black & gold", tChrome: "Black & silver", tLightgold: "Light gold", tLightsilver: "Light silver", tCustom: "Custom", siteColor: "Use the site\u2019s color", more: "More", tagged: "Tagged", noTagged: "No tracks with this tag yet.", allTags: "All tags", tags: "Tags",
-      playAll: "Play all", play: "Play", pause: "Pause", latest: "Latest releases", allTracks: "All tracks", tracksCap: "Tracks",
+      playAll: "Play all", play: "Play", pause: "Pause", latest: "Latest releases", prevAlbums: "Previous albums", nextAlbums: "More albums", allTracks: "All tracks", tracksCap: "Tracks",
       statement: "Anime, comic & game themes, re-voiced in jazz", inArchive: "albums in the archive", tracksLabel: "tracks reimagined", runtime: "Total runtime",
       tracks: "tracks", album: "Album", original: "Original", originalArtist: "Original artist", duration: "Duration", year: "Year", credits: "Credits",
       like: "Like", unlike: "Unlike", liked_toast: "Added to Liked", unliked_toast: "Removed from Liked",
@@ -1405,7 +1434,7 @@ html.big-text .main { zoom: 1.12; } html.big-text #drawer { font-size: 17.5px; }
     zh: {
       discover: "发现", albums: "专辑", liked: "喜欢", about: "关于", edit: "编辑", studio: "工作室", handle: "ACG × 爵士翻奏", railText: "ACG × 爵士 — 向虚空漂流",
       lyrics: "歌词", aboutTrack: "关于", idle: "选择一首曲目开始播放", settings: "设置", sTheme: "配色", sCustom: "我的自定义颜色", sCustomHint: "任选一种颜色作为「自定义」配色，只保存在本设备上。", sBase: "背景", dark: "深色", light: "浅色", sLang: "语言", sMotion: "背景动效", sMotionHint: "流动的线框、环绕的卫星和旋转的唱片", on: "开", off: "关", sText: "文字大小", standard: "标准", large: "大", sPlay: "播放", sAutoNext: "自动播放下一首", sReset: "恢复网站默认设置", sSaved: "设置只保存在本设备上。", tGold: "黑金", tChrome: "黑银", tLightgold: "浅金", tLightsilver: "浅银", tCustom: "自定义", siteColor: "使用网站默认颜色", more: "更多", tagged: "标签", noTagged: "还没有带这个标签的曲目。", allTags: "全部标签", tags: "标签",
-      playAll: "播放全部", play: "播放", pause: "暂停", latest: "最新发布", allTracks: "全部曲目", tracksCap: "曲目",
+      playAll: "播放全部", play: "播放", pause: "暂停", latest: "最新发布", prevAlbums: "上一组专辑", nextAlbums: "更多专辑", allTracks: "全部曲目", tracksCap: "曲目",
       statement: "把动画、漫画与游戏的旋律，重写成爵士", inArchive: "张专辑收录", tracksLabel: "首曲目重新编排", runtime: "总时长",
       tracks: "首", album: "专辑", original: "原曲", originalArtist: "原唱 / 原作者", duration: "时长", year: "年份", credits: "制作人员",
       like: "喜欢", unlike: "取消喜欢", liked_toast: "已加入喜欢", unliked_toast: "已从喜欢中移除",
@@ -1612,6 +1641,42 @@ html.big-text .main { zoom: 1.12; } html.big-text #drawer { font-size: 17.5px; }
       <a class="micro" href="#about">${T("more")}</a></div>`;
   };
 
+  // Horizontal album rail: arrow buttons, wheel → sideways, drag to scroll, keyboard, progress bar
+  function setupRail(rail) {
+    if (!rail) return;
+    const wrap = rail.parentElement, prev = $("#rail-prev"), next = $("#rail-next"), thumb = $("#rail-thumb");
+    const step = () => { const c = rail.querySelector(".album-card, a, article"); const w = c ? c.getBoundingClientRect().width + 14 : 240; return Math.max(w, Math.floor(rail.clientWidth / w) * w); };
+    const go = (dir) => rail.scrollBy({ left: dir * step(), behavior: "smooth" });
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth, x = rail.scrollLeft, fits = max <= 2;
+      wrap.classList.toggle("fits", fits);
+      wrap.classList.toggle("at-start", x <= 2); wrap.classList.toggle("at-end", x >= max - 2);
+      if (prev) prev.disabled = fits || x <= 2; if (next) next.disabled = fits || x >= max - 2;
+      $$(".rail-btn").forEach(b => b.hidden = fits);
+      if (thumb) { const r = rail.clientWidth / Math.max(rail.scrollWidth, 1); thumb.style.width = (r * 100) + "%"; thumb.style.left = (max > 0 ? (x / max) * (1 - r) * 100 : 0) + "%"; }
+    };
+    if (prev) prev.onclick = () => go(-1);
+    if (next) next.onclick = () => go(1);
+    rail.addEventListener("scroll", update, { passive: true });
+    rail.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
+    rail.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.shiftKey) return;
+      const max = rail.scrollWidth - rail.clientWidth; if (max <= 2) return;
+      const x = rail.scrollLeft;
+      if ((e.deltaY < 0 && x <= 0) || (e.deltaY > 0 && x >= max - 1)) return; // let the page scroll at the ends
+      e.preventDefault(); rail.scrollLeft += e.deltaY;
+    }, { passive: false });
+    // drag to scroll with a mouse (touch already scrolls natively)
+    let down = false, sx = 0, sl = 0, moved = false;
+    rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; });
+    rail.addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; if (!moved && Math.abs(dx) > 5) { moved = true; rail.classList.add("dragging"); try { rail.setPointerCapture(e.pointerId); } catch {} } if (moved) rail.scrollLeft = sl - dx; });
+    const end = () => { if (!down) return; down = false; rail.classList.remove("dragging"); };
+    rail.addEventListener("pointerup", end); rail.addEventListener("pointercancel", end);
+    rail.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    rail.addEventListener("dragstart", (e) => e.preventDefault());
+    new ResizeObserver(update).observe(rail);
+    update();
+  }
   function albumCard(a, i) {
     return `<a class="album-card" href="#album-${encodeURIComponent(a.id)}">
         <div class="cover-wrap">${coverHTML(a)}<button class="icon-btn big play-fab" data-play-album="${esc(a.id)}" aria-label="${T("playAll")}">${SVG.play}</button></div>
@@ -1660,13 +1725,20 @@ html.big-text .main { zoom: 1.12; } html.big-text #drawer { font-size: 17.5px; }
           </div>
         </div>
       </section>
-      ${DATA.albums.length ? `<div class="sect"><h2><span class="idx">01</span>${T("latest")}</h2><a class="btn ghost" href="#albums">${T("albums")} ${SVG.arrow}</a></div>
-      <div class="album-grid">${DATA.albums.slice(0, 4).map(albumCard).join("")}</div>` : ""}
+      ${DATA.albums.length ? `<div class="sect"><h2><span class="idx">01</span>${T("latest")}</h2>
+        <div class="rail-ctrl">
+          <button class="icon-btn rail-btn" id="rail-prev" aria-label="${T("prevAlbums")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button class="icon-btn rail-btn" id="rail-next" aria-label="${T("nextAlbums")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></button>
+          <a class="btn ghost" href="#albums">${T("albums")} ${SVG.arrow}</a>
+        </div></div>
+      <div class="album-rail-wrap"><div class="album-rail" id="album-rail" tabindex="0" aria-label="${T("latest")}">${DATA.albums.map(albumCard).join("")}</div>
+        <div class="rail-bar" aria-hidden="true"><i id="rail-thumb"></i></div></div>` : ""}
       <section class="block ttable" style="margin-top:26px">
         <div class="lead"><span class="micro">03 <span class="dim">· ${T("tracksCap")}</span></span><h2>${T("allTracks")}</h2>
           ${refs.length ? `<div><button class="btn primary" id="all-play">${SVG.play} ${T("playAll")}</button></div>` : ""}</div>
         <div class="rows">${refs.length ? trackList(refs, { showAlbum: true }) : `<div class="empty">${T("emptyAlbums")}</div>`}</div>
       </section>`;
+    setupRail($("#album-rail"));
     const hp = $("#hero-play"); if (hp) hp.onclick = () => Player.playList(refs, 0);
     const ap = $("#all-play"); if (ap) ap.onclick = () => Player.playList(refs, 0);
     bindAlbumCards(view); bindTrackList(view, refs);
