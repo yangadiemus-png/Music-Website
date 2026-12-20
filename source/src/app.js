@@ -1,8 +1,11 @@
 (() => {
   "use strict";
   // MODE: "claude" = hosted on claude.ai (in-page Edit tab saves the page itself)
-  //       "static" = any static host such as EdgeOne Pages (Studio at #studio exports site.zip)
+  //       "static" = Cloudflare Pages / any static host (Studio at #studio saves into the site folder)
   const MODE = document.documentElement.getAttribute("data-mode") || "claude";
+  // SPLIT: the site is index.html + app.css + app.js + library.js (songs live only in library.js).
+  // Not split: everything in one index.html (the Claude-hosted version).
+  const SPLIT = !document.getElementById("app-js");
 
   /*__CONVERT__*/
   /*__ZIP__*/
@@ -20,6 +23,8 @@
     repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
     repeat1: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/><text x="12" y="15" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="monospace">1</text></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   };
   const G = '<span class="glyph"></span>';
   const editHash = MODE === "claude" ? "edit" : "studio";
@@ -36,12 +41,15 @@
       <button data-theme-btn="gold" title="Gold 黑金"></button><button data-theme-btn="chrome" title="Silver 黑银"></button><button data-theme-btn="lightgold" title="Light gold 浅金"></button><button data-theme-btn="lightsilver" title="Light silver 浅银"></button><button data-theme-btn="custom" title="Custom 自定义"></button>
     </div>
     <div class="lang-toggle" data-lang-toggle><button data-lang="en">EN</button><button data-lang="zh">中</button></div>
+    <a class="icon-btn" id="open-search" href="#search" aria-label="Search" title="Search 搜索 ( / )">${SVG.search}</a>
     <button class="icon-btn" id="open-settings" aria-label="Settings" title="Settings 设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
   <nav class="rail left" aria-label="Main">
     <div class="mark">If?</div>
     <a class="vlink" data-nav="discover" href="#home" data-i18n="discover">Discover</a>
     <a class="vlink" data-nav="albums" href="#albums" data-i18n="albums">Albums</a>
+    <a class="vlink" data-nav="gallery" href="#gallery" data-i18n="gallery">Gallery</a>
+    <a class="vlink" data-nav="search" href="#search" data-i18n="search">Search</a>
     <a class="vlink" data-nav="liked" href="#liked" data-i18n="liked">Liked</a>
     <a class="vlink" data-nav="about" href="#about" data-i18n="about">About</a>
     <a class="vlink" data-nav="edit" href="#${editHash}" data-i18n="${MODE === "claude" ? "edit" : "studio"}">Edit</a>
@@ -55,6 +63,7 @@
   <nav class="mobile-nav">
     <a data-nav="discover" href="#home" data-i18n="discover">Discover</a>
     <a data-nav="albums" href="#albums" data-i18n="albums">Albums</a>
+    <a data-nav="gallery" href="#gallery" data-i18n="gallery">Gallery</a>
     <a data-nav="liked" href="#liked" data-i18n="liked">Liked</a>
     <a data-nav="about" href="#about" data-i18n="about">About</a>
     <a data-nav="edit" href="#${editHash}" data-i18n="${MODE === "claude" ? "edit" : "studio"}">Edit</a>
@@ -125,6 +134,10 @@
       queue: "Play queue", queueEmpty: "Queue is empty.", nowPlaying: "Now playing", explore: "Browse albums", likedSub: "Saved on this device",
       repeatAll: "Repeat: all", repeatOne: "Repeat: one", repeatOff: "Repeat: off", shuffleOn: "Shuffle on", shuffleOff: "Shuffle off",
       notFound: "Not found", ownerOnly: "Only the owner can edit this site.", archive: "Archive", selected: "Selected works",
+      search: "Search", searchPh: "Song, anime / game, artist or a lyric…", searchHint: "Search by song title, original work, artist, album, tag or a line of lyrics.", noResults: "No matches. Try another name or a shorter word.", results: "results", inLyrics: "Lyrics", albumsFound: "Albums", clear: "Clear", tryTags: "Or browse a tag",
+      playMv: "Play MV", watchOnBili: "Watch on Bilibili",
+      gallery: "Gallery", galleryTitle: "Art Gallery", galleryEmpty: "No artworks yet.", works: "works", slideshow: "Slideshow", watchMv: "MV", galleryLead: "Stills and artwork made for the music videos.",
+      shPrev: "Previous image", shNext: "Next image", shPause: "Pause slideshow", shPlay: "Resume slideshow", shMusicOn: "Music: on", shMusicOff: "Music: off", shPrevSong: "Previous song", shNextSong: "Next song", shExit: "Exit", shSpeed: "Speed", shRotate: "Turn your phone sideways for the best view",
     },
     zh: {
       discover: "发现", albums: "专辑", liked: "喜欢", about: "关于", edit: "编辑", studio: "工作室", handle: "ACG × 爵士翻奏", railText: "ACG × 爵士 — 向虚空漂流",
@@ -138,6 +151,10 @@
       queue: "播放队列", queueEmpty: "队列为空。", nowPlaying: "正在播放", explore: "浏览专辑", likedSub: "保存在本设备上",
       repeatAll: "循环：全部", repeatOne: "循环：单曲", repeatOff: "循环：关闭", shuffleOn: "随机播放：开", shuffleOff: "随机播放：关",
       notFound: "未找到", ownerOnly: "只有站长可以编辑本站。", archive: "档案", selected: "精选作品",
+      search: "搜索", searchPh: "歌名、动画 / 游戏、歌手或一句歌词…", searchHint: "可以搜索歌名、原作、歌手、专辑、标签，或者任意一句歌词。", noResults: "没有找到匹配的曲目，换个名字或短一点的关键词试试。", results: "条结果", inLyrics: "歌词", albumsFound: "专辑", clear: "清除", tryTags: "或者按标签浏览",
+      playMv: "播放 MV", watchOnBili: "在 B 站观看",
+      gallery: "画廊", galleryTitle: "画廊", galleryEmpty: "还没有作品。", works: "幅作品", slideshow: "放映模式", watchMv: "看 MV", galleryLead: "为每首曲目的 MV 绘制的画面与插图。",
+      shPrev: "上一张", shNext: "下一张", shPause: "暂停放映", shPlay: "继续放映", shMusicOn: "音乐：开", shMusicOff: "音乐：关", shPrevSong: "上一首", shNextSong: "下一首", shExit: "退出", shSpeed: "速度", shRotate: "把手机横过来观看效果更好",
     },
   };
   const store = {
@@ -159,6 +176,10 @@
   const initials = (s) => (s || "If?").replace(/[^\p{L}\p{N}?]/gu, "").slice(0, 3) || "If?";
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const uid = () => Math.random().toString(36).slice(2, 7) + Date.now().toString(36).slice(-4);
+  // Bilibili MV: accepts a full link, a BV id or an av number; stores "BV…" or "av…"
+  const parseMv = (v) => { v = String(v || "").trim(); let m = v.match(/BV[0-9A-Za-z]{10}/); if (m) return m[0]; m = v.match(/(?:^|[^a-z0-9])av(\d{1,12})(?![0-9])/i); return m ? "av" + m[1] : ""; };
+  const mvLink = (id) => `https://www.bilibili.com/video/${id}/`;
+  const mvEmbed = (id) => `https://player.bilibili.com/player.html?${id.startsWith("BV") ? "bvid=" + id : "aid=" + id.slice(2)}&page=1&autoplay=1&high_quality=1&danmaku=0`;
   const setHash = (h) => { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch {} };
   // file reference -> playable URL
   const localFiles = new Map(); // static/studio: path -> { blob, url }
@@ -211,13 +232,48 @@
       tracks: (a.tracks || []).map((t) => ({
         id: t.id || uid(), title: bi(t.title), original: bi(t.original), originalArtist: t.originalArtist || "",
         duration: t.duration || 0, audio: t.audio || "", audioName: t.audioName || "", about: bi(t.about), credits: bi(t.credits), lyrics: t.lyrics || "",
-        tags: cleanTags(t.tags),
+        tags: cleanTags(t.tags), mv: parseMv(t.mv), mvCover: t.mvCover || "", keywords: t.keywords || "", covers: (Array.isArray(t.covers) ? t.covers : []).filter((x) => typeof x === "string" && x),
       })),
     }));
+    // Art Gallery: song images + MV covers are included automatically (album covers are not);
+    // extra = standalone artworks, hide = song images kept out of the gallery, thumbs = small preview per image
+    const g = d.gallery && typeof d.gallery === "object" ? d.gallery : {};
+    const strs = (v) => (Array.isArray(v) ? v : []).filter((x) => typeof x === "string" && x);
+    d.gallery = {
+      extra: (Array.isArray(g.extra) ? g.extra : []).filter((x) => x && typeof x.src === "string" && x.src).map((x) => ({ id: x.id || uid(), src: x.src, thumb: x.thumb || "", title: bi(x.title), tid: x.tid || "" })),
+      hide: strs(g.hide),
+      thumbs: Object.fromEntries(Object.entries(g.thumbs && typeof g.thumbs === "object" ? g.thumbs : {}).filter(([k, v]) => typeof v === "string" && v)),
+      featured: typeof g.featured === "string" ? g.featured : "",
+    };
     return d;
   }
+  // Every gallery picture, in order: standalone works first, then songs (album order). Featured goes first.
+  function galleryItems(d = DATA, withHidden = false) {
+    const g = d.gallery, hide = new Set(g.hide), out = [], seen = new Set();
+    const songOf = (tid) => { for (const a of d.albums) { const t = a.tracks.find((x) => x.id === tid); if (t) return { a, t }; } return null; };
+    g.extra.forEach((x) => { const s = x.tid ? songOf(x.tid) : null; seen.add(x.src);
+      out.push({ key: x.id, src: x.src, thumb: x.thumb || x.src, extra: x, title: x.title, aid: s ? s.a.id : "", tid: s ? s.t.id : "", mv: !!(s && s.t.mv), kind: "extra" }); });
+    d.albums.forEach((a) => a.tracks.forEach((t) => {
+      [...(t.mvCover ? [[t.mvCover, "mv"]] : []), ...(t.covers || []).map((c) => [c, "song"])].forEach(([src, kind]) => {
+        if (seen.has(src)) return; seen.add(src);
+        const hidden = hide.has(src); if (hidden && !withHidden) return;
+        out.push({ key: src, src, thumb: g.thumbs[src] || src, title: null, aid: a.id, tid: t.id, mv: !!t.mv, kind, hidden });
+      });
+    }));
+    if (!withHidden && g.featured) { const i = out.findIndex((x) => x.key === g.featured || x.src === g.featured); if (i > 0) out.unshift(...out.splice(i, 1)); }
+    return out;
+  }
+  // Drop gallery settings that point at images no longer in the library (run before saving)
+  function pruneGallery(d) {
+    const used = new Set(); d.gallery.extra.forEach((x) => used.add(x.src));
+    d.albums.forEach((a) => a.tracks.forEach((t) => { if (t.mvCover) used.add(t.mvCover); (t.covers || []).forEach((c) => used.add(c)); }));
+    d.gallery.thumbs = Object.fromEntries(Object.entries(d.gallery.thumbs).filter(([k]) => used.has(k)));
+    d.gallery.hide = d.gallery.hide.filter((k) => used.has(k));
+    if (d.gallery.featured && !used.has(d.gallery.featured) && !d.gallery.extra.some((x) => x.id === d.gallery.featured)) d.gallery.featured = "";
+  }
+  const thumbOf = (src) => (DATA.gallery && DATA.gallery.thumbs[src]) || src;
   let LIB;
-  try { LIB = normalize(JSON.parse($("#library").textContent)); } catch { LIB = normalize({}); }
+  try { LIB = normalize(window.IFJ_LIBRARY ? JSON.parse(JSON.stringify(window.IFJ_LIBRARY)) : JSON.parse($("#library").textContent)); } catch { LIB = normalize({}); }
   let DATA = LIB;
   const findAlbum = (id) => DATA.albums.find((a) => a.id === id);
   const findTrack = (aid, tid) => { const a = findAlbum(aid); return a && a.tracks.find((t) => t.id === tid); };
@@ -227,6 +283,13 @@
   function coverHTML(album, extra = "") {
     if (album && album.cover) return `<img class="cover ${extra}" src="${esc(blobUrl(album.cover))}" alt="" loading="lazy">`;
     return `<div class="cover-ph ${extra}">${esc(initials(L(album && album.title)))}</div>`;
+  }
+
+  // A song's main picture: its own first image, otherwise the album cover
+  const artRef = (a, t) => (t && t.covers && t.covers[0]) || (a && a.cover) || "";
+  function artHTML(a, t, extra = "") {
+    const r = artRef(a, t);
+    return r ? `<img class="cover ${extra}" src="${esc(blobUrl(r))}" alt="" loading="lazy">` : coverHTML(a, extra);
   }
 
   // ===================== theme =====================
@@ -279,7 +342,7 @@
     const sub = [L(t.original), t.originalArtist].filter(Boolean).join(" · ");
     return `<div class="track-row" data-ref="${esc(k)}" tabindex="0">
         <div class="no">${pad(i + 1)}</div>
-        <div class="ti"><div class="n">${esc(L(t.title))}</div>${sub || (t.tags || []).length ? `<div class="o">${esc(sub)}${tagChips(t)}</div>` : ""}</div>
+        <div class="ti"><div class="n"><span class="nt">${esc(L(t.title))}</span>${t.mv ? `<span class="mvchip">MV</span>` : ""}</div>${sub || (t.tags || []).length ? `<div class="o">${esc(sub)}${tagChips(t)}</div>` : ""}${opts.note ? opts.note(t) : ""}</div>
         ${opts.showAlbum ? `<div class="alb">${esc(L(a.title))}</div>` : "<div></div>"}
         <div class="dur">${fmt(t.duration)}</div>
         <div style="display:flex;align-items:center;padding-right:6px">
@@ -323,10 +386,11 @@
   function parseRoute() {
     const h = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (!h || h === "home") return { name: "discover" };
-    if (["albums", "liked", "about"].includes(h)) return { name: h };
+    if (["albums", "liked", "about", "gallery"].includes(h)) return { name: h };
     if (h === "edit" || h === "studio") return { name: "edit" };
     if (h.startsWith("album-")) return { name: "album", aid: h.slice(6) };
     if (h.startsWith("tag-")) return { name: "tag", tag: h.slice(4) };
+    if (h === "search" || h.startsWith("search-")) return { name: "search", q: h.slice(7) };
     if (h.startsWith("song-")) { const tid = h.slice(5); const a = albumOfTrack(tid); return a ? { name: "album", aid: a.id, tid } : { name: "discover" }; }
     return { name: "discover" };
   }
@@ -493,6 +557,262 @@
     const tp = $("#tag-play"); if (tp) tp.onclick = () => Player.playList(refs, 0);
     bindTrackList(view, refs);
   }
+  // ===================== search =====================
+  // Folds full-width / case / punctuation so "killkiss", "ＭｙＧＯ" or "迷星叫" all match.
+  const fold = (v) => String(v || "").normalize("NFKC").toLowerCase().replace(/[\s·・\-_:：'’"“”!！?？.,，、。()（）\[\]【】「」『』~〜/|]+/g, " ").trim();
+  const stripLrc = (v) => String(v || "").replace(/\[\d{1,2}:\d{1,2}(?:[.:]\d{1,3})?\]/g, "");
+  function searchLib(q) {
+    const terms = fold(q).split(" ").filter(Boolean);
+    if (!terms.length) return { terms, tracks: [], albums: [] };
+    const both = (v) => v && typeof v === "object" ? [v.en, v.zh] : [v];
+    const tracks = [];
+    DATA.albums.forEach((a) => a.tracks.forEach((t) => {
+      const groups = [
+        [10, [...both(t.title)]],
+        [5, [...both(t.original), t.originalArtist, t.keywords, ...(t.tags || [])]],
+        [3, [...both(a.title), a.artist]],
+      ].map(([w, xs]) => [w, xs.map(fold).join(" | ")]);
+      const lyr = stripLrc(t.lyrics);
+      const lyrF = fold(lyr);
+      let score = 0, lyricHit = null;
+      for (const term of terms) {
+        const g = groups.find(([, txt]) => txt.includes(term));
+        if (g) { score += g[0]; continue; }
+        if (lyrF.includes(term)) { score += 1; if (lyricHit == null) lyricHit = term; continue; }
+        return;
+      }
+      const tt = fold(L(t.title));
+      if (tt.startsWith(fold(q))) score += 6;
+      let snip = "";
+      if (lyricHit != null) {
+        const line = lyr.split(/\r?\n/).map((x) => x.trim()).find((x) => fold(x).includes(lyricHit)) || "";
+        const at = line.toLowerCase().indexOf(lyricHit);
+        snip = at >= 0 ? esc(line.slice(0, at)) + "<mark>" + esc(line.slice(at, at + lyricHit.length)) + "</mark>" + esc(line.slice(at + lyricHit.length)) : esc(line);
+      }
+      tracks.push({ ref: { aid: a.id, tid: t.id }, score, snip });
+    }));
+    tracks.sort((x, y) => y.score - x.score);
+    const albums = DATA.albums.filter((a) => { const txt = [a.title.en, a.title.zh, a.artist].map(fold).join(" | "); return terms.every((x) => txt.includes(x)); });
+    return { terms, tracks, albums };
+  }
+  function renderSearch(q) {
+    view.innerHTML = `<section class="block block-pad search-page">${microrow()}
+        <div class="sect" style="margin:40px 0 18px"><h2><span class="idx">//</span>${T("search")}</h2></div>
+        <div class="search-box">${SVG.search}<input type="search" id="search-in" value="${esc(q)}" placeholder="${esc(T("searchPh"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="${T("search")}">
+          <button class="icon-btn" id="search-clear" aria-label="${T("clear")}" ${q ? "" : "hidden"}>${SVG.close}</button></div>
+        <div class="micro dim" id="search-meta" style="margin-top:12px"></div></section>
+      <section class="block block-pad" id="search-res"></section>`;
+    const inp = $("#search-in"), clr = $("#search-clear"); let tmr;
+    const run = () => {
+      const v = inp.value; clr.hidden = !v;
+      setHash(v.trim() ? "search-" + encodeURIComponent(v) : "search");
+      showResults(v);
+    };
+    inp.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(run, 90); });
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") inp.blur(); if (e.key === "Escape" && inp.value) { e.stopPropagation(); inp.value = ""; run(); } });
+    clr.onclick = () => { inp.value = ""; run(); inp.focus(); };
+    showResults(q);
+    if (!q) setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch {} }, 30);
+  }
+  function showResults(q) {
+    const box = $("#search-res"), meta = $("#search-meta"); if (!box) return;
+    const r = searchLib(q);
+    if (!r.terms.length) {
+      const all = new Map(); DATA.albums.forEach((a) => a.tracks.forEach((t) => (t.tags || []).forEach((g) => { const k = g.toLowerCase(); all.set(k, { g, n: ((all.get(k) || {}).n || 0) + 1 }); })));
+      const cloud = [...all.values()].sort((x, y) => (catOf(y.g) ? 1 : 0) - (catOf(x.g) ? 1 : 0) || y.n - x.n).map(({ g, n }) => `<a class="tagchip big" href="#${tagHash(g)}">${esc(tagLabel(g))} <span class="dim">${n}</span></a>`).join("");
+      meta.textContent = T("searchHint");
+      box.innerHTML = cloud ? `<div class="micro dim" style="margin-bottom:12px">${T("tryTags")}</div><div class="tagcloud">${cloud}</div>` : "";
+      return;
+    }
+    meta.textContent = `${r.tracks.length} ${T("results")}`;
+    if (!r.tracks.length && !r.albums.length) { box.innerHTML = `<div class="empty">${T("noResults")}</div>`; return; }
+    const refs = r.tracks.map((x) => x.ref);
+    const snips = new Map(r.tracks.map((x) => [x.ref.tid, x.snip]));
+    box.innerHTML = (r.albums.length ? `<div class="micro" style="margin-bottom:10px">${T("albumsFound")}</div>
+        <div class="search-albums">${r.albums.map((a) => `<a class="search-album" href="#album-${encodeURIComponent(a.id)}">${coverHTML(a)}<span><b>${esc(L(a.title))}</b><span class="dim">${esc(a.artist)}${a.year ? " · " + esc(a.year) : ""}</span></span></a>`).join("")}</div>` : "")
+      + (refs.length ? trackList(refs, { showAlbum: true, note: (t) => snips.get(t.id) ? `<div class="o hit"><span class="micro">${T("inLyrics")}</span> ${snips.get(t.id)}</div>` : "" }) : "");
+    bindTrackList(box, refs);
+  }
+
+  // ===================== art gallery =====================
+  const Gallery = {
+    refs() { const seen = new Set(), out = []; galleryItems().forEach((it) => { if (it.tid && !seen.has(it.tid)) { seen.add(it.tid); out.push({ aid: it.aid, tid: it.tid }); } }); return out; },
+    play(it) {
+      if (!it || !it.tid) return;
+      const cur = Player.current(); if (cur && cur.tid === it.tid) { if (!Player.isPlaying()) Player.toggle(); return; }
+      const refs = this.refs(); Player.playList(refs, Math.max(0, refs.findIndex((r) => r.tid === it.tid)));
+    },
+  };
+  function galCaption(it) {
+    const t = it.tid ? findTrack(it.aid, it.tid) : null;
+    const title = (it.title && L(it.title)) || (t ? L(t.title) : "");
+    return { title, sub: t ? L(t.original) : "" };
+  }
+  function renderGallery() {
+    const items = galleryItems();
+    const hero = items[0], rest = items.slice(1);
+    const tile = (it, n) => { const c = galCaption(it);
+      return `<button class="gal-tile" data-gi="${n}" aria-label="${esc(c.title || "Artwork")}"><img src="${esc(blobUrl(it.thumb))}" alt="" loading="lazy">
+        <span class="gal-cap"><b>${esc(c.title)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ""}</span>${it.mv ? `<span class="mvchip gal-mv">MV</span>` : ""}</button>`; };
+    view.innerHTML = `<section class="block block-pad">${microrow()}
+        <div class="sect gal-head" style="margin:40px 0 0"><h2><span class="idx">//</span>${T("galleryTitle")}</h2>
+          <span class="micro dim">${items.length} ${T("works")}</span>
+          ${items.length ? `<button class="btn primary" id="gal-show">${SVG.play} ${T("slideshow")}</button>` : ""}</div>
+        <p class="muted gal-lead">${T("galleryLead")}</p></section>
+      ${!items.length ? `<div class="block empty">${T("galleryEmpty")}</div>` : `
+      <section class="gal-hero-wrap"><button class="gal-hero" data-gi="0">
+          <img src="${esc(blobUrl(hero.src))}" alt="">
+          <span class="gal-hero-cap"><span class="micro">No. 01</span><b>${esc(galCaption(hero).title)}</b>${galCaption(hero).sub ? `<span>${esc(galCaption(hero).sub)}</span>` : ""}</span></button></section>
+      ${rest.length ? `<section class="gal-grid">${rest.map((it, k) => tile(it, k + 1)).join("")}</section>` : ""}`}`;
+    $$("[data-gi]", view).forEach((b) => b.addEventListener("click", () => Lightbox.open(items, +b.dataset.gi, { caption: true, slideshow: true })));
+    const gs = $("#gal-show"); if (gs) gs.onclick = () => Show.open();
+  }
+
+  // ---- Slideshow ("放映模式"): full screen, cross-fading stills. With music on, each song's images
+  // play while that song plays, and the show moves on with the music. ----
+  const Show = (() => {
+    let el = null, items = [], groups = [], music = true, gi = 0, ii = 0, idx = 0, timer = null, poll = null, paused = false, idleT = null, lastTid = "", front = 0;
+    const SPEEDS = [5, 8, 12];
+    let speed = store.get("showSpeed", 8); if (!SPEEDS.includes(speed)) speed = 8;
+    const songGroups = () => groups.filter((g) => g.ref);
+    const cur = () => music ? songGroups()[gi].imgs[ii % songGroups()[gi].imgs.length] : items[idx];
+    function build() {
+      items = galleryItems(); groups = []; const m = new Map();
+      items.forEach((it) => { const k = it.tid || ""; if (!m.has(k)) { const g = { ref: it.tid ? { aid: it.aid, tid: it.tid } : null, imgs: [] }; m.set(k, g); groups.push(g); } m.get(k).imgs.push(it); });
+    }
+    const ico = {
+      prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 6-6 6 6 6"/></svg>',
+      next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg>',
+      note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+      noteOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>',
+      prevSong: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
+      nextSong: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
+    };
+    function frame() {
+      el.innerHTML = `<div class="sh-layer"></div><div class="sh-layer"></div>
+        <div class="sh-bar"><i></i></div>
+        <div class="sh-ui">
+          <div class="sh-cap"><div class="micro sh-n"></div><b class="sh-t"></b><span class="sh-s"></span></div>
+          <div class="sh-ctl">
+            <button class="icon-btn" data-sh="prevSong" title="${T("shPrevSong")}">${ico.prevSong}</button>
+            <button class="icon-btn" data-sh="prev" title="${T("shPrev")}">${ico.prev}</button>
+            <button class="icon-btn big" data-sh="pause" title="${T("shPause")}">${SVG.pause}</button>
+            <button class="icon-btn" data-sh="next" title="${T("shNext")}">${ico.next}</button>
+            <button class="icon-btn" data-sh="nextSong" title="${T("shNextSong")}">${ico.nextSong}</button>
+          </div>
+          <div class="sh-opt">
+            <button class="icon-btn" data-sh="music"></button>
+            <button class="btn ghost sh-speed" data-sh="speed" title="${T("shSpeed")}"></button>
+            <button class="icon-btn" data-sh="exit" title="${T("shExit")}">${SVG.close}</button>
+          </div>
+        </div>`;
+    }
+    function syncUI() {
+      if (!el) return;
+      const mb = $('[data-sh="music"]', el); mb.innerHTML = music ? ico.note : ico.noteOff; mb.title = T(music ? "shMusicOn" : "shMusicOff"); mb.classList.toggle("active", music);
+      mb.disabled = !songGroups().length;
+      $$('[data-sh="prevSong"], [data-sh="nextSong"]', el).forEach((b) => (b.hidden = !music));
+      const pb = $('[data-sh="pause"]', el); pb.innerHTML = paused ? SVG.play : SVG.pause; pb.title = T(paused ? "shPlay" : "shPause");
+      $('[data-sh="speed"]', el).textContent = speed + "s";
+      el.classList.toggle("paused", paused);
+    }
+    function show() {
+      const it = cur(); if (!it) return;
+      front = 1 - front;
+      const layers = $$(".sh-layer", el), L1 = layers[front], L0 = layers[1 - front];
+      const u = esc(blobUrl(it.src));
+      L1.innerHTML = `<img class="sh-bg" src="${u}" alt=""><img class="sh-img" src="${u}" alt="">`;
+      L1.style.setProperty("--dur", speed * 1.4 + "s");
+      void L1.offsetWidth; L1.classList.add("on"); L0.classList.remove("on");
+      const c = galCaption(it);
+      $(".sh-t", el).textContent = c.title; $(".sh-s", el).textContent = c.sub;
+      $(".sh-n", el).textContent = music ? `${pad((ii % songGroups()[gi].imgs.length) + 1)} / ${pad(songGroups()[gi].imgs.length)}` : `${pad(idx + 1)} / ${pad(items.length)}`;
+      const bar = $(".sh-bar i", el); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = `shbar ${speed}s linear forwards`;
+      const nx = music ? songGroups()[gi].imgs[(ii + 1) % songGroups()[gi].imgs.length] : items[(idx + 1) % items.length];
+      if (nx) { const im = new Image(); im.src = blobUrl(nx.src); }
+      arm();
+    }
+    function arm() { clearTimeout(timer); if (!paused) timer = setTimeout(() => step(1), speed * 1000); }
+    function step(d) {
+      if (music) { const n = songGroups()[gi].imgs.length; ii = (ii + d + n) % n; }
+      else idx = (idx + d + items.length) % items.length;
+      show();
+    }
+    function startSong() {
+      const sg = songGroups(); if (!sg.length) return;
+      const refs = sg.map((g) => g.ref), c = Player.current();
+      lastTid = refs[gi].tid;
+      if (!c || c.tid !== refs[gi].tid) Player.playList(refs, gi);
+      else if (!Player.isPlaying()) Player.toggle();
+    }
+    function checkTrack() {
+      if (!el || !music) return;
+      const c = Player.current(); if (!c || c.tid === lastTid) return;
+      lastTid = c.tid;
+      const j = songGroups().findIndex((g) => g.ref.tid === c.tid);
+      if (j >= 0 && j !== gi) { gi = j; ii = 0; show(); }
+    }
+    function setMusic(on) {
+      const it = cur(); music = on && songGroups().length > 0; store.set("showMusic", music);
+      if (music) { gi = Math.max(0, songGroups().findIndex((g) => g.ref.tid === (it && it.tid))); ii = Math.max(0, songGroups()[gi].imgs.indexOf(it)); startSong(); }
+      else { idx = Math.max(0, items.indexOf(it)); Player.audio.pause(); }
+      syncUI(); show();
+    }
+    function wake() { if (!el) return; el.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => el && el.classList.add("idle"), 2600); }
+    function onKey(e) {
+      if (!el) return;
+      const k = e.key;
+      if (k === "Escape") close();
+      else if (k === "ArrowRight") step(1);
+      else if (k === "ArrowLeft") step(-1);
+      else if (k === " ") { paused = !paused; syncUI(); arm(); }
+      else return;
+      e.preventDefault(); e.stopImmediatePropagation(); wake();
+    }
+    function onFs() { if (el && !document.fullscreenElement && el.dataset.fs === "1") close(); }
+    function open(startKey) {
+      build(); if (!items.length) return;
+      close();
+      music = store.get("showMusic", true) && songGroups().length > 0;
+      paused = false; gi = 0; ii = 0; idx = 0;
+      if (startKey) {
+        const it = items.find((x) => x.key === startKey);
+        if (it) { idx = items.indexOf(it); if (music) { if (it.tid) { gi = songGroups().findIndex((g) => g.ref.tid === it.tid); ii = songGroups()[gi].imgs.indexOf(it); } else music = false; } }
+      }
+      el = document.createElement("div"); el.className = "show"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", T("slideshow"));
+      document.body.appendChild(el); document.documentElement.classList.add("show-open");
+      frame(); syncUI();
+      el.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-sh]");
+        if (!b) { if (e.pointerType === "touch" || "ontouchstart" in window) { el.classList.toggle("idle"); clearTimeout(idleT); } return; }
+        const a = b.dataset.sh;
+        if (a === "prev") step(-1); else if (a === "next") step(1);
+        else if (a === "pause") { paused = !paused; syncUI(); arm(); }
+        else if (a === "prevSong") Player.prev(); else if (a === "nextSong") Player.next();
+        else if (a === "music") setMusic(!music);
+        else if (a === "speed") { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; store.set("showSpeed", speed); syncUI(); show(); }
+        else if (a === "exit") return close();
+        wake();
+      });
+      el.addEventListener("mousemove", wake);
+      document.addEventListener("keydown", onKey, true);
+      document.addEventListener("fullscreenchange", onFs);
+      try { if (el.requestFullscreen && !matchMedia("(hover: none)").matches) el.requestFullscreen().then(() => { if (el) el.dataset.fs = "1"; }).catch(() => {}); } catch {}
+      if (music) startSong();
+      show(); wake();
+      try { if (matchMedia("(orientation: portrait) and (max-width: 700px)").matches) toast(T("shRotate"), 3500); } catch {}
+      poll = setInterval(checkTrack, 400);
+    }
+    function close() {
+      if (!el) return;
+      clearTimeout(timer); clearTimeout(idleT); clearInterval(poll);
+      document.removeEventListener("keydown", onKey, true); document.removeEventListener("fullscreenchange", onFs);
+      const node = el; el = null; node.remove(); document.documentElement.classList.remove("show-open");
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
+    }
+    return { open, close, isOpen: () => !!el, musicOn: () => !!el && music };
+  })();
+
   function renderAbout() {
     const s = DATA.site; const links = s.links.filter((l) => l && /^https?:\/\//.test(l.url || ""));
     view.innerHTML = `<section class="block block-pad about-page">${microrow()}
@@ -513,6 +833,8 @@
     else if (route.name === "liked") renderLiked();
     else if (route.name === "about") renderAbout();
     else if (route.name === "tag") renderTag(route.tag);
+    else if (route.name === "search") renderSearch(route.q);
+    else if (route.name === "gallery") renderGallery();
     if (route.name === "album" && route.tid && findTrack(route.aid, route.tid)) openDrawer(route.aid, route.tid, null, true);
     else closeDrawer(true);
     applySiteTitle();
@@ -533,8 +855,101 @@
 
   // ===================== drawer =====================
   let drawerRef = null;
+  // ---- MV (Bilibili embed): shows a cover first; the player loads only when clicked ----
+  function mvBlock(a, t) {
+    const cr = (t.covers && t.covers[0]) || a.cover; const cov = cr ? esc(blobUrl(cr)) : "";
+    const art = t.mvCover ? `<img class="mv-img" src="${esc(blobUrl(t.mvCover))}" alt="">`
+      : cov ? `<img class="mv-blur" src="${cov}" alt=""><img class="mv-sq" src="${cov}" alt="">` : "";
+    return `<div class="mv-block"><div class="mv-frame" data-mv="${esc(t.mv)}">${art}
+        <button class="mv-play" data-mvplay><span class="mv-btn">${SVG.play}</span><span class="micro">${T("playMv")}</span></button></div>
+      <a class="mv-link" href="${esc(mvLink(t.mv))}" target="_blank" rel="noopener">${T("watchOnBili")} ${SVG.ext}</a></div>`;
+  }
+  // Drawer media: MV (if any) + the song's images, with a thumbnail strip and a full-screen viewer
+  function mediaItems(t) { return [...(t.mv ? [{ mv: true }] : []), ...(t.covers || []).map((src) => ({ src }))]; }
+  function mediaMain(a, t, it) {
+    if (it.mv) return mvBlock(a, t);
+    const u = esc(blobUrl(it.src)), zi = (t.covers || []).indexOf(it.src);
+    return `<button class="art-main" data-zoom="${zi}" aria-label="View image"><img class="art-bg" src="${u}" alt=""><img class="art-img" src="${u}" alt=""></button>`;
+  }
+  function mediaBlock(a, t) {
+    const items = mediaItems(t);
+    if (!items.length) return coverHTML(a);
+    const thumbs = items.length > 1 ? `<div class="art-thumbs">${items.map((it, i) => `<button class="art-thumb ${i ? "" : "on"}" data-thumb="${i}" aria-label="${it.mv ? "MV" : "Image " + i}">${it.mv
+      ? `<span class="mv-tile">${SVG.play}<b>MV</b></span>` : `<img src="${esc(blobUrl(thumbOf(it.src)))}" alt="" loading="lazy">`}</button>`).join("")}</div>` : "";
+    return `<div class="art-gallery"><div class="art-stage">${mediaMain(a, t, items[0])}</div>${thumbs}</div>`;
+  }
+  document.addEventListener("click", (e) => {
+    const th = e.target.closest("[data-thumb]");
+    if (th && drawerRef) {
+      const a = findAlbum(drawerRef.aid), t = findTrack(drawerRef.aid, drawerRef.tid); if (!a || !t) return;
+      const it = mediaItems(t)[+th.dataset.thumb]; if (!it) return;
+      MV.stop(); $("#drawer .art-stage").innerHTML = mediaMain(a, t, it);
+      $$("#drawer .art-thumb").forEach((b) => b.classList.toggle("on", b === th));
+      return;
+    }
+    const z = e.target.closest("[data-zoom]");
+    if (z && drawerRef) { const t = findTrack(drawerRef.aid, drawerRef.tid); if (t) Lightbox.open((t.covers || []).map((src) => ({ src })), +z.dataset.zoom); }
+  });
+  // Full-screen image viewer. Items: { src, aid?, tid?, title?, mv? } — songs get a caption with Play / MV / Slideshow.
+  const Lightbox = (() => {
+    let list = [], i = 0, el = null, opts = {};
+    const capOf = (it) => {
+      const t = it.tid ? findTrack(it.aid, it.tid) : null;
+      const title = (it.title && L(it.title)) || (t ? L(t.title) : "");
+      const sub = t ? [it.title && L(it.title) ? L(t.title) : "", L(t.original)].filter(Boolean).join(" · ") : "";
+      return { title, sub, t };
+    };
+    function draw() {
+      const it = list[i], c = opts.caption ? capOf(it) : null;
+      el.innerHTML = `<img class="lb-img" src="${esc(blobUrl(it.src))}" alt="">
+        <button class="icon-btn lb-close" data-lbx aria-label="Close">${SVG.close}</button>
+        ${list.length > 1 ? `<button class="icon-btn lb-nav prev" data-lbp aria-label="${T("shPrev")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button class="icon-btn lb-nav next" data-lbn aria-label="${T("shNext")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></button>` : ""}
+        ${c && (c.title || opts.slideshow) ? `<div class="lb-cap"><div class="lb-t"><div class="micro">${list.length > 1 ? `${pad(i + 1)} / ${pad(list.length)}` : ""}</div><b>${esc(c.title)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ""}</div>
+          <div class="lb-acts">${c.t ? `<button class="btn primary" data-lbplay>${SVG.play} ${T("play")}</button>` : ""}${c.t && c.t.mv ? `<button class="btn" data-lbmv>${T("watchMv")}</button>` : ""}${opts.slideshow ? `<button class="btn" data-lbshow>${T("slideshow")}</button>` : ""}</div></div>`
+          : list.length > 1 ? `<div class="lb-count micro">${i + 1} / ${list.length}</div>` : ""}`;
+      [list[i + 1], list[i - 1]].forEach((n) => { if (n) { const im = new Image(); im.src = blobUrl(n.src); } });
+    }
+    const go = (d) => { if (!el || list.length < 2) return; i = (i + d + list.length) % list.length; draw(); };
+    function open(l, at, o = {}) {
+      if (!l.length) return; close(); list = l; opts = o; i = Math.max(0, Math.min(at || 0, l.length - 1));
+      el = document.createElement("div"); el.className = "lightbox"; document.body.appendChild(el); draw();
+      let sx = null;
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("[data-lbp]")) return go(-1);
+        if (e.target.closest("[data-lbn]")) return go(1);
+        if (e.target.closest("[data-lbplay]")) return Gallery.play(list[i]);
+        if (e.target.closest("[data-lbmv]")) { const it = list[i]; close(); return openMv(it.tid); }
+        if (e.target.closest("[data-lbshow]")) { const k = list[i].key; close(); return Show.open(k); }
+        if (e.target === el || e.target.closest("[data-lbx]")) close();
+      });
+      el.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      el.addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); sx = null; });
+    }
+    function close() { if (el) { el.remove(); el = null; } }
+    document.addEventListener("keydown", (e) => { if (!el) return; if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); if (e.key === "Escape") { e.stopImmediatePropagation(); close(); } }, true);
+    return { open, close, isOpen: () => !!el };
+  })();
+  // Open a song's page and start its MV
+  function openMv(tid) {
+    if (!tid) return;
+    const h = "#song-" + tid;
+    if (location.hash === h) render(); else location.hash = h;
+    setTimeout(() => MV.start($("#drawer .mv-frame")), 80);
+  }
+  const MV = {
+    start(f) {
+      if (!f || f.classList.contains("live")) return;
+      f._idle = f.innerHTML; f.classList.add("live");
+      Player.audio.pause();
+      f.innerHTML = `<iframe src="${esc(mvEmbed(f.dataset.mv))}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen scrolling="no" frameborder="0" title="MV"></iframe>`;
+    },
+    stop() { $$(".mv-frame.live").forEach((f) => { f.classList.remove("live"); f.innerHTML = f._idle || ""; }); },
+  };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-mvplay]"); if (b) MV.start(b.closest(".mv-frame")); });
   function openDrawer(aid, tid, refs, fromRoute) {
     drawerRef = { aid, tid, refs };
+    const d0 = $("#drawer .mv-frame.live"); if (d0) MV.stop();
     const a = findAlbum(aid), t = findTrack(aid, tid), idx = a.tracks.indexOf(t), k = keyOf(aid, tid);
     const cur = Player.current(); const isCur = cur && cur.aid === aid && cur.tid === tid && Player.isPlaying();
     const d = $("#drawer");
@@ -543,7 +958,7 @@
       <div class="micro">${T("tracksCap")} ${pad(idx + 1)} <span class="dim">· ${esc(L(a.title))}</span></div>
       <h2>${esc(L(t.title))}</h2>
       ${L(t.original) ? `<div class="muted">${T("original")}: ${esc(L(t.original))}</div>` : ""}
-      ${coverHTML(a)}
+      ${mediaBlock(a, t)}
       <div class="drawer-actions">
         <button class="btn primary" data-dplay>${isCur ? SVG.pause + " " + T("pause") : SVG.play + " " + T("play")}</button>
         <button class="icon-btn" data-like="${esc(k)}">${SVG.heart}</button>
@@ -573,7 +988,7 @@
     if (!fromRoute && route.name === "album") setHash("song-" + tid);
   }
   function closeDrawer(silent) {
-    drawerRef = null;
+    drawerRef = null; MV.stop();
     const d = $("#drawer"); d.classList.remove("open"); d.setAttribute("aria-hidden", "true"); $("#scrim").classList.remove("open");
     if (!silent && route.name === "album") setHash("album-" + route.aid);
   }
@@ -581,6 +996,9 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { closeDrawer(); Settings.close(); NP.close(); $("#queue").classList.remove("open"); }
     if (e.key === " " && !/INPUT|TEXTAREA|BUTTON|A|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); Player.toggle(); }
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && route.name !== "edit") {
+      e.preventDefault(); const si = $("#search-in"); if (si) si.focus(); else location.hash = "#search";
+    }
   });
 
   // ===================== lyrics / now playing =====================
@@ -602,8 +1020,9 @@
     render() {
       const cur = Player.current(); if (!cur) return;
       const a = Player.album(cur), t = Player.track(cur); if (!a || !t) return;
-      $("#np-bg").style.backgroundImage = a.cover ? `url("${blobUrl(a.cover)}")` : "none";
-      $("#vinyl-art").innerHTML = a.cover ? `<img src="${esc(blobUrl(a.cover))}" alt="">` : `<div class="cover-ph">${esc(initials(L(a.title)))}</div>`;
+      const art = artRef(a, t);
+      $("#np-bg").style.backgroundImage = art ? `url("${blobUrl(art)}")` : "none";
+      $("#vinyl-art").innerHTML = art ? `<img src="${esc(blobUrl(art))}" alt="">` : `<div class="cover-ph">${esc(initials(L(a.title)))}</div>`;
       $("#np-title").innerHTML = `<div class="micro">${T("nowPlaying")} <span class="dim">· ${esc(L(a.title))}</span></div>
         <h2>${esc(L(t.title))}</h2><div class="o">${esc([L(t.original), t.originalArtist].filter(Boolean).join(" · "))}</div>`;
       $$(".tab", $("#np")).forEach((b) => b.classList.toggle("on", b.dataset.tab === this.tab));
@@ -711,7 +1130,7 @@
       $("#p-play").innerHTML = playing ? SVG.pause : SVG.play;
       $("#p-play").setAttribute("aria-label", playing ? T("pause") : T("play"));
       const a = cur && this.album(cur), t = cur && this.track(cur);
-      if (a && t) { $("#p-cover").innerHTML = coverHTML(a); $("#p-title").textContent = L(t.title); $("#p-sub").textContent = L(t.original) || L(a.title); document.title = `${L(t.title)} — ${LIB.site.title}`; }
+      if (a && t) { $("#p-cover").innerHTML = artHTML(a, t); $("#p-title").textContent = L(t.title); $("#p-sub").textContent = L(t.original) || L(a.title); document.title = `${L(t.title)} — ${LIB.site.title}`; }
       else $("#p-sub").textContent = T("idle");
       $("#p-shuffle").classList.toggle("active", this.shuffle);
       $("#p-repeat").classList.toggle("active", this.repeat !== "off");
@@ -730,7 +1149,7 @@
       const a = this.album(this.current());
       try {
         navigator.mediaSession.metadata = new MediaMetadata({ title: L(t.title), artist: a.artist || LIB.site.title, album: L(a.title),
-          artwork: a.cover ? [{ src: new URL(blobUrl(a.cover), location.href).href, sizes: "1000x1000" }] : [] });
+          artwork: artRef(a, t) ? [{ src: new URL(blobUrl(artRef(a, t)), location.href).href }] : [] });
         navigator.mediaSession.setActionHandler("play", () => this.audio.play());
         navigator.mediaSession.setActionHandler("pause", () => this.audio.pause());
         navigator.mediaSession.setActionHandler("previoustrack", () => this.prev());
@@ -755,9 +1174,9 @@
   bar.addEventListener("change", () => { seeking = false; if (A.duration) A.currentTime = (bar.value / 1000) * A.duration; });
   A.addEventListener("timeupdate", () => { if (!seeking && A.duration) { const v = (A.currentTime / A.duration) * 1000; bar.value = v; bar.style.setProperty("--pct", v / 10 + "%"); $("#p-cur").textContent = A.currentTime < 1 ? "0:00" : fmt(A.currentTime); } });
   A.addEventListener("loadedmetadata", () => { $("#p-dur").textContent = fmt(A.duration); });
-  A.addEventListener("play", () => Player.updateUI());
+  A.addEventListener("play", () => { MV.stop(); Player.updateUI(); });
   A.addEventListener("pause", () => Player.updateUI());
-  A.addEventListener("ended", () => { if (Player.repeat === "one") { A.currentTime = 0; A.play().catch(() => {}); } else if (store.get("autoNext", true)) Player.next(); else Player.updateUI(); });
+  A.addEventListener("ended", () => { if (Player.repeat === "one") { A.currentTime = 0; A.play().catch(() => {}); } else if (store.get("autoNext", true) || Show.musicOn()) Player.next(); else Player.updateUI(); });
   A.addEventListener("error", () => {
     if (!A.getAttribute("src")) return;
     if (!A.dataset.fb && A.dataset.ref) { MediaFB.recover(A); return; }
@@ -911,7 +1330,17 @@
       "<style id=\"app-css\">" + css + "</style>\n</head>\n<body>\n" +
       "<script type=\"application/json\" id=\"library\">" + json + "<\/script>\n<script id=\"app-js\">" + js + "<\/script>\n</body>\n</html>\n";
   }
-  window.__IFJ_build = () => buildHtml(LIB);
+  // library.js — the only file the Studio writes besides media (code files are never touched)
+  function buildLibraryJs(lib) {
+    return "/* If? ACG in Jazz — song library. Edit it in the Studio (index.html#studio); the Studio rewrites this file. */\n" +
+      "window.IFJ_LIBRARY = " + JSON.stringify(lib, null, 1).replace(/</g, "\\u003c") + ";\n";
+  }
+  function parseLibraryJs(text) {
+    const i = text.indexOf("{"), j = text.lastIndexOf("}");
+    if (i < 0 || j < i) throw new Error("library.js has no data 未找到曲库数据");
+    return JSON.parse(text.slice(i, j + 1));
+  }
+  window.__IFJ_build = () => (SPLIT ? buildLibraryJs(LIB) : buildHtml(LIB));
 
   // ===================== language & boot =====================
   function applyLang() {

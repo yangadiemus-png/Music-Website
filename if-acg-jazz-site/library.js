@@ -1,0 +1,568 @@
+/* If? ACG in Jazz — song library. Edit it in the Studio (index.html#studio); the Studio rewrites this file. */
+window.IFJ_LIBRARY = {
+ "site": {
+  "title": "If? ACG in Jazz",
+  "tagline": {
+   "en": "What if the melodies we once fell in love with found their way into a midnight jazz club?",
+   "zh": "如果，那些曾令我们心动的旋律，在午夜的爵士酒馆里悄然响起？"
+  },
+  "about": {
+   "en": "It all began with a simple question — what if?\n\nWhat if the melodies that accompanied us through countless stories were given another life in jazz?\n\nBorn from my love for both jazz and the worlds of anime, comics and games, If？ACG in Jazz is a personal music project dedicated to exploring the possibilities hidden within familiar melodies.\n\nFrom the gentle sway of Bossa Nova to the playful rhythms of Swing, from the quiet intimacy of a jazz ballad to the midnight hues of Cool Jazz, each arrangement is an invitation to revisit a treasured memory through a different sound.\n\nWith the help of AI-assisted music and visual creation, I hope to build a little corner of the night where fiction, nostalgia and jazz can share the same stage.\n\nSomewhere between the notes lies a story we once loved, a moment we still remember, and a little romance in the thought of what might have been.\n\nWelcome in. The night is still young.",
+   "zh": "一切，都始于一个简单的「如果？」。\n\n如果，那些陪伴我们走过无数段故事的旋律，能够以爵士乐的形式，拥有另一段人生呢？\n\n「If？ACG in Jazz」是一个源于我对爵士乐与二次元世界的热爱而诞生的个人音乐改编企划，致力于探寻那些熟悉旋律中，尚未被听见的可能。\n\n从 Bossa Nova 慵懒轻柔的律动，到 Swing 自由灵巧的摇摆；从 Jazz Ballad 低声诉说的温柔，到 Cool Jazz 晕染开来的朦胧夜色。每一次改编，都是一次循着不同的音符，重返旧日回忆的旅程。\n\n借助 AI 音乐与视觉创作技术，我希望在夜色的一隅，搭建一座小小的舞台，让幻想、回忆与爵士乐在此相逢。\n\n音符的间隙里，藏着我们曾经热爱的故事，至今仍然怀念的瞬间，以及那些未曾发生、却依旧美好的浪漫遐想。\n\n欢迎光临，今夜尚早。"
+  },
+  "disclaimer": {
+   "en": "All original songs belong to their respective composers, lyricists and rights holders. These are non-commercial fan covers.",
+   "zh": "所有原曲版权归原作曲、作词及版权方所有。本站作品为非商业性质的爱好者翻奏。"
+  },
+  "links": [],
+  "theme": "gold",
+  "statement": {
+   "en": "Familiar melodies, a different kind of romance.",
+   "zh": "熟悉的旋律，另一种浪漫"
+  },
+  "custom": {
+   "accent": "#a855f7",
+   "base": "light"
+  }
+ },
+ "albums": [
+  {
+   "id": "gkyyaaa01",
+   "title": {
+    "en": "BanG Dream: Ave Mujica",
+    "zh": "BanG Dream: Ave Mujica（颂乐人偶）"
+   },
+   "artist": "Ave Mujica",
+   "year": "2025",
+   "cover": "media/covers/ks1x7am2r.jpg",
+   "description": {
+    "en": "Music cover from Anime BanG Dream: Ave Mujica",
+    "zh": "翻调自BanG Dream动画 Ave Mujica(颂乐人偶）"
+   },
+   "tracks": [
+    {
+     "id": "lho1baaw5",
+     "title": {
+      "en": "KiLLKiSS(Orchestral Ver.)",
+      "zh": "KiLLKiSS(致命之吻Orchestral Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: Ave Mujica",
+      "zh": "BanG Dream: Ave Mujica(颂乐人偶）"
+     },
+     "originalArtist": "Ave Mujica",
+     "duration": 262,
+     "audio": "media/audio/pfsx8gjk8.mp3",
+     "audioName": "KiLLKiSS(Orchestral Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "弄られて垂れ流す 音のない音 遍く\n名前を捨てたのね あなたのモザイクが泣いてる\nCan not, can not, not, not, not deny 紛れもなく真実\n(So what? So what-what?) さあ 預けて 回帰するように\n\nエネルギーはサイクル そう いまは無重力\n象徴的なパレード\nこの月夜に仰げよ仰げ\n'Completeness' 嗚呼 命の灯を掲げ\n\nKillkiss judy, killkiss jude, killkiss juda 欺いて\nKillkiss judy, killkiss jude, killkiss juda 抱きしめて\nねぇ 無防備だね 美しい戯れに 人は壊れてゆく\n可笑しいわね\n\n'Cause we're all alone\nAlone 噛み締めても まだ痛むなら\n手を挙げ 希え\nOh, when you bleed 惑星に そう その影を伸ばせ\nねぇ 私の世界(ほし)が知りたがっているわ さあ\nYou bleed, yes, bleed その血で 天(そら)の五線譜を書き換えれば\nCode 'killkiss', uh\n\nKillkiss judy, killkiss jude, killkiss juda 欺いて\nKillkiss judy, killkiss jude, killkiss juda 抱きしめて\nねぇ あからさまね 醜い終局に すべてが変わってゆく\n儚いのね\nそう このまま 壊れて yeah",
+     "tags": [
+      "band",
+      "anime",
+      "Orchestra",
+      "Opera",
+      "Saxophone",
+      "Strings",
+      "Ave Mujica"
+     ],
+     "mv": "",
+     "mvCover": "media/covers/x13rxp0m7.jpg",
+     "keywords": "",
+     "covers": [
+      "media/covers/f850pooex.jpg",
+      "media/covers/nl9zzoohd.jpg"
+     ]
+    },
+    {
+     "id": "nsirfeyxq",
+     "title": {
+      "en": "Musica Caelestis(Jazz Ver.)",
+      "zh": "天球のMusica(Jazz Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: Ave Mujica",
+      "zh": "BanG Dream: Ave Mujica(颂乐人偶）"
+     },
+     "originalArtist": "Ave Mujica",
+     "duration": 263,
+     "audio": "media/audio/musica-caelestis-v2.mp3",
+     "audioName": "天球のMusica（Sax Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "ゆこう明日へと\n美しい時代(とき)よ\n人は忘れてく\n\n心が闘ってた そう 受け入れるため\n向こう側はあるのか\n嘘にも真実にもなれるだろう 歪みとは\n\"らしさ\" なのかもしれない\n\n目前にして押し寄せてくる\n最後の痛みを 嗚呼\n越えたら\n\nぼくらいま 流れてく\nLet's sing along, let's sing along\n鮮やかな夜明けとともに\nさあ ゆこう明日へと\n美しい時代よ\n人は忘れてく\nいつかは消えてく\n\n想いを綴るようになったのは なぜ\n光と闇を司るその命\nきっと すべてに物語がある\nTell me a story, tell me a story 叶うなら\nこんなに誰かを想うのは 嗚呼 なぜ\n光と闇を抱いたまま 胸焦がし\nそうさ すべてに物語がある\nTell me more, tell me more, don't stop\n\n巡り逢うノイズの中 魂の overdrive\n輝くよ 何度も\n崩れてく 失ってく 嗚呼 ずっと探してた\n刹那の遠い色\n\nもしもこの詩が 天球に夢のつづきを描くのなら\n見つめて\n\nぼくらいま 解き放つ\nLet's sing along, let's sing along\n張り裂ける 心 奏でて\nさあ ゆこう明日へと\n美しい時代よ\n人は忘れてく\nいつかは消えてく\n\nゆこう世界へと\n美しい時代よ\n人は忘れてく\nいつかは消えてく",
+     "tags": [
+      "band",
+      "anime",
+      "Saxophone",
+      "Fusion Jazz",
+      "Guitar"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    },
+    {
+     "id": "8vhcclhk0",
+     "title": {
+      "en": "Angles(Orchestral Ver.)",
+      "zh": "Angles(Orchestral Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: Ave Mujica",
+      "zh": "BanG Dream: Ave Mujica(颂乐人偶）"
+     },
+     "originalArtist": "Ave Mujica",
+     "duration": 279,
+     "audio": "media/audio/6n25llor4.mp3",
+     "audioName": "Angles(Sax Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "訪れたの いま 連れ出すため\n明日に落とす 静寂と月明かり\n見つめている 感じている 歪んだ刻の中で\nあらゆる日々は そう この \"刻\" のため\n\n\"すべての段階\" そのリストを ひとつ またひとつ 燃やすの\n\nDon't be serious 身を任せて 夜が創られてゆく\nDon't be serious もう一度 あの月が満ちたら\nCurious, so curious 怖くなるほど綺麗でしょ\n\"死\" それは私たちを結びつけるわ\n\n生まれるのね 祝福とともに\n未来照らす産声を轟かせ\n伝えるべきものをと いざ 創られし新たなる物語\nあらゆる日々は そう この \"瞬間\" のため\n\n背景がまた変わる めくるページ さあ 目眩く激情\n\nDon't be serious 思うままに空を彩どるのは\nDon't be serious もう二度と振り返らぬ証\nCurious, so curious 繰り返すのね 愚かでしょ\n\"生\" それが私たちを分かつものなの\n\nYou and I, God's creation\n\nDon't be serious 身を任せて 夜が創られてゆく\nDon't be serious もう一度 あの月が満ちたら\nCurious, so curious 怖くなるほど綺麗でしょ\n\"死\" それは私たちを結びつけるわ",
+     "tags": [
+      "band",
+      "anime",
+      "Orchestra",
+      "Saxophones",
+      "Strings"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    },
+    {
+     "id": "hk42jdkk2",
+     "title": {
+      "en": "Crucifix X(Orchestral Ver.)",
+      "zh": "Crucifix X(Orchestral Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: Ave Mujica",
+      "zh": "BanG Dream: Ave Mujica(颂乐人偶）"
+     },
+     "originalArtist": "Ave Mujica",
+     "duration": 291,
+     "audio": "media/audio/8z5cieggr.mp3",
+     "audioName": "Crucifix X(Orchestral Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "あぁ、私を辱めた\nあなたのメロディはいまだ\n猛り狂うのか\n\n戦慄のカテドラル\n抗う心臓\n焼けてゆく後ろ髪のない\nフォルトゥーナ\n\nStill alive 命の歯車が\nSo, still alive 回り出す\n振り切る己をゆく\n\nStill alive? ロゴスの誘いは\nSo, still alive? まだ見えない\n汚れてく異教徒たちの涙\n\nso, we got to face this\n(Face) we got to face\n(Face) 繰り返す 疎外 虚勢 絶望\n鎮まらぬ魂 人は何故\n\nStill alive 誰かの歯車が\nSo, still alive 狂い出す\n忌まわしい鐘楼が鳴る\n\nStill alive?「来るべき世界」は\nSo, still alive? 求めている\n処刑台の終わりなき犠牲者\n\nNever die 歴史の血の河を\nI never die 掻い潜り\n彷徨える我が十字架\n\nStill alive 命の歯車が\nSo, still alive 回り出す\n振り切る己をゆく\n\nStill alive? ロゴスの誘いは\nSo, still alive? まだ見えない\n汚れてく異教徒たちの涙\n月の下 顔のないマリア",
+     "tags": [
+      "band",
+      "anime",
+      "Orchestra",
+      "Opera",
+      "Saxophone",
+      "Strings",
+      "Ave Mujica"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    }
+   ]
+  },
+  {
+   "id": "erqfmhz62",
+   "title": {
+    "en": "BanG Dream: It's MyGO!!!!!",
+    "zh": "BanG Dream: It's MyGO!!!!!（迷途之子）"
+   },
+   "artist": "MyGO!!!!!",
+   "year": "2023",
+   "cover": "media/covers/02iomiq1b.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "r27xxjh00",
+     "title": {
+      "en": "Refrain(Jazz Ver.)",
+      "zh": "輪符雨(Jazz Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: It's MyGO!!!!!",
+      "zh": "BanG Dream: It's MyGO!!!!!(迷途之子）"
+     },
+     "originalArtist": "MyGO!!!!!",
+     "duration": 222,
+     "audio": "media/audio/b3yawm63m.mp3",
+     "audioName": "輪符雨(Sax Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "硝子窓はすぐに雲に覆われて (もう灰(グレイ))\nちょっと先も見通せない\n\n遠くなった記憶何度みかえして (リプレイ)\nあふれそうなめもり スレスレでああ たゆたう\n\nしとしと 続いてる\n不機嫌な空模様は\nあの日と地続きで\nまだやまない\n\n振り切って 降りきらない\nフリして 誤魔化せない後悔を\n飲みこんでる\n降りきって 振り出しに\n戻っても きっと空は晴れない\n今はこのままでいい\nまだ まだ まだ\nただ ただ ただ\nやま ない まま\n\nやり過ごした気持ち 雲が連れてきて (時雨)\n同じ場面(とき)を幾度となく上映させるの\n\nざんざん 打つなら\nあきらめてしまえるのに\nやわな青い期待が\nまだやまない\n\n引きずって 必死になって\nひっきりなく 求め続けてしまう\n消えない残像\n密かに ひび割れて\nしまったものでも捨てられずに\n今もこの手の中\n握ってるまま\n\n雫窓じゃ 泣いていても\nわからない\n\nまだやまない\n\n振り切って 降りきらない\nフリして 誤魔化せない後悔を\n飲みこんでる\n\n降りきって 振り出しに\n戻れたら そんなもしも思う\n置き去りの僕でも\nまだ まだ まだ\n消せないから\nやまないでいい\nこのまま",
+     "tags": [
+      "band",
+      "anime",
+      "Saxophone",
+      "Fusion Jazz",
+      "Guitar",
+      "MyGO!!!!!"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    },
+    {
+     "id": "cy532rvt6",
+     "title": {
+      "en": "Mayoiuta(Jazz Ver.)",
+      "zh": "迷星叫(Jazz Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: It's MyGO!!!!!",
+      "zh": "BanG Dream: It's MyGO!!!!!(迷途之子）"
+     },
+     "originalArtist": "MyGO!!!!!",
+     "duration": 213,
+     "audio": "media/audio/fjbsbs59o.mp3",
+     "audioName": "迷星叫（Sax Ver.).wav",
+     "about": {
+      "en": "If? ACG in Jazz | Vol.01 — Mayoiuta (迷星叫)\n\nWhat if the melodies we know by heart rang out again inside the world of jazz—what would they sound like?\n\nThat question sparked If? ACG in Jazz. Through the language of jazz, I want to reimagine ACG tracks that once moved me, finding unexpected romance within familiar lines.\n\nThe first time I heard Mayoiuta in the anime, I fell for it immediately. Its catchy hook—and the quiet romance tucked beneath all that doubt and outcry—stayed with me long after. That’s why it became the very first arrangement of this project.\n\nFor this one, let’s slow down for a bit and listen to Mayoiuta in jazz.\n\nMay every wandering star find its own rhythm in the night.\n\n—\n\nOriginal Music | MyGO!!!!! — Mayoiuta (迷星叫)\nMusic Arrangement & Generation | Suno AI\nIllustration | ComfyUI × Krea 2\nProject | If? ACG in Jazz",
+      "zh": "If？ACG in Jazz｜Vol.01 迷星叫（Mayoiuta）\n\n如果，那些我们耳熟能详的旋律，在爵士乐的世界里重新响起，又会是什么模样？\n\n于是，便有了「If？ACG in Jazz」这个企划。希望通过爵士乐的语言，重新诠释那些曾经打动过我的 ACG 音乐，在熟悉的旋律中，寻找一些意料之外的浪漫。\n\n第一次在动画中听到《迷星叫》时，我便深深喜欢上了这首歌。抓耳的旋律，以及藏在迷惘与呐喊之下的那份浪漫，让我久久难以忘怀。也正因如此，我选择了它作为这个企划的第一首改编曲目。\n\n这一次，让我们暂且放缓脚步，听听属于爵士乐的《迷星叫》。\n\n愿每一颗迷失的星，都能在夜色中找到自己的节奏。\n\n——\n\nOriginal Music｜ MyGO!!!!!《迷星叫》\nMusic Arrangement & Generation｜ Suno AI\nIllustration｜ ComfyUI × Krea 2\nProject｜ If？ACG in Jazz\n"
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "La-la-la-la\n\n交差点の真ん中\n急ぐ人に紛れて\n僕だけがあてもなく 漂うみたいだ\n\n流行りの歌はいつも\n僕のことは歌ってない\nねえ ビジョンの中から 笑いかけないで\n\nまた今日も声にならずに 飲み込んだ感情\n下書き埋め尽くして\nああ そうやって何千回夜を越える\n\n僕のため それだけ それだけだったんだよ\n出口（出口）探し（探し）溢れただけの言葉\n君の心へ届いて 隙間をちょっと埋めるなら\nこんな僕でも ここにいる叫ぶよ\n迷い星のうた\n\n問われることは何故か\n将来のことばかり\n目の前にいる僕の 今はおざなりで\n\n華やぎに馴染めない\nこの心を無視して\n輝かしい明日を推奨しないでくれ\n\n夜空にチカチカ光る 頼りない星屑\n躊躇いながらはぐれて\nああ 彷徨っているそれが僕\n\n僕になる それしか それしかできないだろう\n誰の（誰の）真似も（真似も）上手くやれないんだ\nこんな痛い日々をなんで 退屈だって片付ける？\nよろめきながらでも もがいているんだよ\n迷い星のうた\n\n僕のため それだけ それだけだったんだよ\n涙流し やっと生まれた言葉\nどこかで同じように ヒリヒリする胸抱えて\n震える君に僕もいる叫ぶよ\n迷い星のうた\n\nLa-la-la-la",
+     "tags": [
+      "band",
+      "anime",
+      "Saxophone",
+      "Fusion Jazz",
+      "Guitar"
+     ],
+     "mv": "BV11VUVzDEjx",
+     "mvCover": "",
+     "keywords": "",
+     "covers": [
+      "media/covers/amj0fqdpf.jpg"
+     ]
+    },
+    {
+     "id": "j7ep4l89p",
+     "title": {
+      "en": "Silhouette Dance(Jazz Ver.)",
+      "zh": "影色舞(Jazz Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: It's MyGO!!!!!",
+      "zh": "BanG Dream: It's MyGO!!!!!(迷途之子）"
+     },
+     "originalArtist": "MyGO!!!!!",
+     "duration": 223,
+     "audio": "media/audio/8dz0blkk9.mp3",
+     "audioName": "影色舞(Sax Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "あと一匙の憂鬱で\n壊れそうなんて\nのたまえど おかまいなく 記憶域\n圧されてしまう\n躓いては 縋っていた\n未検証フィロソフィー\n己さえ ごまかせない チープな理論武装\n\n答えが出るまでとか\nイコール未来永劫\nとめどない思考回路を\n誰か ねえ止めて\n\nもうなにもかも 忘れて\n今宵は シルエットダンス\n知らない 要らない 全然\nなんの法則もなく ただ舞って舞う (今日を称えて)\n照明一切を消しちゃって\nさあ 宇宙へとリンク\nビートに呼応して浮かび上がる\n超然的シルエットダンス\n\n音の中に溶けていく\n僕のリアリティー\n感傷も 焦燥も 粉々に\nちりぬる模様\n五臓六腑に響いちゃって\n脈打つメロディライン\nこの僕を 駆け巡る\n流星が跳ねる\n\n呼吸音と重なってく\nリズムの波に\n任せて揺れていたい\nそれだけでいいよ\n\n飛び込んだなら そこはもう\n無重力 浮遊してダンス\n意味ない 間違い 全然\n気にも とめないで 舞って 舞って 舞う (直感を盲信)\n何一つ生み出さない\nああ 透明な自由\n全部リセットで 空っぽになれたら\n\n宇宙をクラウドにして\n預けてしまえ\nすべて\n\nもうなにもかも 忘れて\n今宵は シルエットダンス\n知らない 要らない 全然\nなんの法則もなく ただ舞って舞う (今日を称えて)\n金輪際誰も知らない夜\n僕の夜\n星あかり纏うも あはれ\n前衛的シルエットダンス",
+     "tags": [
+      "band",
+      "anime",
+      "Saxophone",
+      "Fusion Jazz",
+      "Guitar",
+      "MyGO!!!!!"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    },
+    {
+     "id": "w0ot3r1se",
+     "title": {
+      "en": "Haruhikage(Jazz Ver.)",
+      "zh": "春日影(Jazz Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: It's MyGO!!!!!",
+      "zh": "BanG Dream: It's MyGO!!!!!(迷途之子）"
+     },
+     "originalArtist": "Crychic",
+     "duration": 272,
+     "audio": "media/audio/xoudiu4g8.mp3",
+     "audioName": "春日影(Sax Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "悴んだ心 ふるえる眼差し世界で\n僕は ひとりぼっちだった\n散ることしか知らない春は\n毎年 冷たくあしらう\n\n暗がりの中 一方通行に ただただ\n言葉を書き殴って 期待するだけ\nむなしいと分かっていても\n救いを求め続けた\n\n（せつなくて いとおしい）\n今ならば 分かる気がする\n（しあわせで くるおしい）\nあの日泣けなかった僕を\n光は やさしく連れ立つよ\n\n雲間をぬって きらりきらり\n心満たしては 溢れ\nいつしか頬を きらりきらり\n熱く 熱く濡らしてゆく\n君の手は どうしてこんなにも温かいの？\nねぇお願い どうかこのまま 離さないでいて\n\n縁を結んでは ほどきほどかれ\n誰しもがそれを喜び悲しみながら\n愛を数えてゆく\n鼓動を確かめるように\n\n（うれしくて さびしくて）\n今だから 分かる気がした\n（たいせつで こわくって）\nあの日泣けなかった僕を\n光は やさしく抱きしめた\n\n照らされた世界 咲き誇る大切な人\nあたたかさを知った春は 僕のため 君のための\n涙を流すよ\nAh なんて眩しいんだろう\nAh なんて美しいんだろう\n\n雲間をぬって きらりきらり\n心満たしては 溢れ\nいつしか頬を きらりきらり\n熱く 熱く濡らしてゆく\n君の手は どうしてこんなにも温かいの？\nねぇお願い どうかこのまま 離さないでいて\nずっと ずっと 離さないでいて",
+     "tags": [
+      "band",
+      "anime",
+      "Saxophone",
+      "Fusion Jazz",
+      "Guitar",
+      "Bossa Nova",
+      "Strings",
+      "MyGO!!!!!"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    }
+   ]
+  },
+  {
+   "id": "9tz8abtl9",
+   "title": {
+    "en": "Wuthering Waves",
+    "zh": "鸣潮"
+   },
+   "artist": "Multiple",
+   "year": "2026",
+   "cover": "media/covers/wzhj0cbhe.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "xj9mwf4al",
+     "title": {
+      "en": "Voyaging Star's Farewell(Jazz Ver.)",
+      "zh": "远航星的告别(Jazz Ver.)"
+     },
+     "original": {
+      "en": "Wuthering Waves",
+      "zh": "鸣潮"
+     },
+     "originalArtist": "飞行雪绒 (Fleet Snowfluff）",
+     "duration": 253,
+     "audio": "media/audio/y31mrfs82.mp3",
+     "audioName": "远航星的告别(Sax Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "That snowflake once fell on my nose\nNow flying backwards to last winter\nI realize that hellos are goodbyes\nThe moment I softly let go of your hand\n\nWinds hum through the trembling branches\nA song for a soul bound to soar to\nThe very edge of the starry ocean\nEven if we're meant to fall apart\nI will gaze at where you are for all time\n\nBon voyage\nMay your path be clear\nMay you get to where dreams are all crystalline and sweet\nPlease crack a littlе smile\nYou won't be alone\nIn this world you'vе chosen as your own\n\nDon't worry\nI'm well aware that all snowflakes melt in the end\nWhich is sign of warmth and hope of spring\nSo I'll dance flamboyantly into that good night\n\nBon voyage\nMay your path be clear\nMay you get to where dreams are all crystalline and sweet\nPlease crack a little smile\nYou won't be alone\nIn this world you've chosen as your own\n\nTiming is such a dazzling riddle\nGuess I'll spend my whole life unraveling it\nThough it might cost me everything I have\nI never regret it; wouldn't have it any other way 'cause\nThose who trace starlight on their lonely roads\nWill find their destinations in the cosmos\nMeeting you in that swirling snowfall's\nThe most beautiful thing ever happened to me",
+     "tags": [
+      "games",
+      "Saxophone",
+      "Smooth Jazz",
+      "Wuthering Waves"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": [
+      "media/covers/bqmrfulkp.jpg",
+      "media/covers/kfdq0ulms.jpg",
+      "media/covers/x4py8uloq.jpg"
+     ]
+    },
+    {
+     "id": "g8mukqoyf",
+     "title": {
+      "en": "Unwavering Startorch(Orchestral Ver.)",
+      "zh": "星炬不熄(Orchestral Ver.)"
+     },
+     "original": {
+      "en": "Wuthering Waves",
+      "zh": "鸣潮"
+     },
+     "originalArtist": "飞行雪绒 (Fleet Snowfluff）",
+     "duration": 247,
+     "audio": "media/audio/j6pyrqu1w.mp3",
+     "audioName": "星炬不熄(Orchestral Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "愿 光芒永不迷途\n我愿 星火伴你远足\n我愿 沿途所历风雨皆成祝福\n启程深空纬度\n\n愿 勇气永不谢幕\n我愿 未来由你叙述\n我愿 共鸣理想穿越时空迷雾\n闪耀群星深处\n\n去聆听 未传唱的真理\n去点亮 未命名的星系\n将我歌声送给你\n将前路托付天际\n写下 骄傲的履历\n永远向前去\n\n愿 勇气永不谢幕\n我愿 未来由你叙述\n我愿 共鸣理想穿越时空迷雾\n闪耀群星深处\n\n去见证 破晓前的奇遇\n去更新 文明后的航迹\n让温柔归还天地\n让终章化作序曲\n延续 广阔的意义\n让星炬不熄\n\n去聆听 未传唱的真理\n去点亮 未命名的星系\n将我歌声送给你\n将前路托付天际\n写下\n骄傲的履历\n\n去见证 破晓前的奇遇\n去更新 文明后的航迹\n让温柔归还天地\n让终章化作序曲\n延续 广阔的意义\n让星炬不熄",
+     "tags": [
+      "games",
+      "Orchestra",
+      "Strings",
+      "Woodwind",
+      "Saxophone"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    }
+   ]
+  },
+  {
+   "id": "w5urjribg",
+   "title": {
+    "en": "Lycoris Recoil",
+    "zh": "Lycoris Recoil(莉可丽丝)"
+   },
+   "artist": "Sayuri",
+   "year": "2022",
+   "cover": "media/covers/nhpokrpa6.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "2st7ksufr",
+     "title": {
+      "en": "Tower of Flower(Orchestral Ver.)",
+      "zh": "花の塔(Orchestral Ver.)"
+     },
+     "original": {
+      "en": "Lycoris Recoil",
+      "zh": "Lycoris Recoil"
+     },
+     "originalArtist": "Sayuri",
+     "duration": 273,
+     "audio": "media/audio/asldrt6xb.mp3",
+     "audioName": "花の塔(Orchestral Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "君が持ってきた漫画\nくれた知らない名前のお花\n今日はまだ来ないかな?\n初めての感情知ってしまった\n\n窓に飾った絵画をなぞってひとりで宇宙を旅して\nそれだけでいいはずだったのに\n\n君の手を握ってしまったら\n孤独を知らないこの街には\nもう二度と帰ってくることはできないのでしょう\n君が手を差し伸べた 光で影が生まれる\n歌って聞かせて この話の続き\n連れて行って見たことない星まで\n\n誰の手も声も届かない\n高く聳え立った塔の上へ\n飛ばすフウセンカズラ\n僕は君に笑って欲しいんだ\n\n満たされない穴は惰性の会話や澄ましたポーズで\nこれまでは埋めてきたけど\n\n退屈な日々を蹴散らして\n君と二人でこの街中を泳げたら\nそれはどれだけ素敵なことでしょう?\n出したことないほど大きな声でやっと君に伝わる\n歪なくらいがさ きっとちょうどいいね\n世界の端と端を結んで\n\n窓に飾った絵画をなぞってひとりで宇宙を旅して\nそれだけでも不自由ないけど\n僕は選んでみたいの\n高鳴る心 謎だらけの空を\n安全なループを今 書き換えて!\n\n君の手を握ってしまったら\n孤独を知らないこの街にはもう二度と\n帰ってくることはできないのでしょう\nいくらでも迷いながら光も影も見に行こう\n歌って聞かせてこの話の続き\n連れて行って見たことない星まで\n世界の端と端を結んで",
+     "tags": [
+      "anime",
+      "Orchestra",
+      "Woodwind",
+      "Strings",
+      "Saxophone"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": [
+      "media/covers/xcyedv7d6.jpg",
+      "media/covers/15i4dv7f3.jpg",
+      "media/covers/hlkkzv7gz.jpg",
+      "media/covers/yvb10v7iw.jpg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tk59sx4u4",
+   "title": {
+    "en": "The Apothecary Diaries",
+    "zh": "药屋少女的呢喃"
+   },
+   "artist": "幾田りら（Lilas Ikuta）",
+   "year": "2024",
+   "cover": "media/covers/oyukf3gjc.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "p545k3jcv",
+     "title": {
+      "en": "In Bloom(Jazz Ver.)",
+      "zh": "百花繚乱(Jazz Ver.)"
+     },
+     "original": {
+      "en": "The Apothecary Diaries",
+      "zh": "药屋少女的呢喃"
+     },
+     "originalArtist": "幾田りら（Lilas Ikuta）",
+     "duration": 254,
+     "audio": "media/audio/4f1vk43hb.mp3",
+     "audioName": "百花繚乱(Sax Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "ゆらゆらり はらはらり\n色とりどり 乱れ咲き\n花の街思い出す\nこの空から\n\nDa da ta la da, da ta ta la\nDa da ta la da\n\nひょんな出来事から\nやってきたこの場所は\n遥か遠くにあった 煌びやかな舞台\n\nハっとするほど\n鮮やかな世界があるんだと知った\nあなたの無理難題に 応えていくその度に\nあっと言わせるような\n奇想天外な答え合わせで\n辿り着いたその先に\n新しい景色が待っているんだ\n\nDa da ta la da, da ta ta la\nDa da ta la da\n\n摩訶不思議なミステリー\n次から次に起こるたび\n巧妙なからくりも\n暴いてみせましょう\n\nどんな難題でも\n種や仕掛けはあるんだ\n副作用は気にしない\n必ずや導き出すから\n\nあぁこの場所で触れた\n人の哀しみや喜びがある\nそのひとつひとつが\n心を震わせる\n\nハッとしちゃうほど\n鮮やかな世界がここにあるんだ\nあなたの無理難題に 応えていく毎日に\nあっと言わせるような\n奇想天外な答え合わせで\n辿り着いたその先に\n新しい私が待っているんだ\n\nあの頃は想像もしていない\n未来が咲き始めている\nこんな日々も悪くはないかな\n\nDa da ta la da, da ta ta la\nDa da ta la da, da ta ta la\n\nゆらゆらり ひらひらり\n離れては 寄り添って\nそよぐ風に身を任せ\n幽夜に舞う",
+     "tags": [
+      "anime",
+      "Saxophone",
+      "Fusion Jazz"
+     ],
+     "mv": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    }
+   ]
+  }
+ ],
+ "gallery": {
+  "extra": [],
+  "hide": [],
+  "thumbs": {
+   "media/covers/f850pooex.jpg": "media/thumbs/5lluwoofu.jpg",
+   "media/covers/nl9zzoohd.jpg": "media/thumbs/h4zu6oohy.jpg",
+   "media/covers/x13rxp0m7.jpg": "media/thumbs/1dz1jp0mx.jpg",
+   "media/covers/amj0fqdpf.jpg": "media/thumbs/9f72lqdq4.jpg",
+   "media/covers/bqmrfulkp.jpg": "media/thumbs/vhvz7ullc.jpg",
+   "media/covers/kfdq0ulms.jpg": "media/thumbs/1iq5lulnd.jpg",
+   "media/covers/x4py8uloq.jpg": "media/thumbs/vu52mulp8.jpg",
+   "media/covers/xcyedv7d6.jpg": "media/thumbs/ch7ukv7dq.jpg",
+   "media/covers/15i4dv7f3.jpg": "media/thumbs/1arxfv7fm.jpg",
+   "media/covers/hlkkzv7gz.jpg": "media/thumbs/5s6ggv7hk.jpg",
+   "media/covers/yvb10v7iw.jpg": "media/thumbs/yoj5lv7jg.jpg"
+  },
+  "featured": ""
+ }
+};

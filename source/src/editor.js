@@ -1,4 +1,4 @@
-  // ===================== Editor: Claude "Edit" tab / EdgeOne "Studio" =====================
+  // ===================== Editor: Claude "Edit" tab / Studio (index.html#studio) =====================
   const Caps = { artifact: null, assets: null, ready: MODE !== "claude" };
   const Editor = (() => {
     let draft = null, sel = { type: "site" }, selTrack = null, uploading = 0, saving = false, lastExport = null, savedHow = "";
@@ -14,7 +14,7 @@
     const Store = {
       async put(blob, type, kind, ext) {
         if (!isStudio) { const r = await Caps.assets.upload(blob, { type }); return r.id; }
-        const path = `media/${kind === "cover" ? "covers" : "audio"}/${uid()}.${ext}`;
+        const path = `media/${kind === "cover" ? "covers" : kind === "thumb" ? "thumbs" : "audio"}/${uid()}.${ext}`;
         localFiles.set(path, { blob, url: URL.createObjectURL(blob) });
         return path;
       },
@@ -79,15 +79,43 @@
       const line = $(".busy-line", box), barEl = $(".progress i", box);
       if (text != null && line && barEl) { line.textContent = text; barEl.style.width = Math.round((p || 0) * 100) + "%"; } else renderPane();
     }
-    async function resizeCover(file) {
+    async function resizeCover(file, mode = "square") {
       const url = URL.createObjectURL(file);
       try {
-        const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error("Couldn't read this image.")); i.src = url; });
-        const side = Math.min(img.naturalWidth, img.naturalHeight), s = Math.min(1200, side);
-        const c = document.createElement("canvas"); c.width = c.height = s;
-        c.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, s, s);
+        const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error("Couldn't read this image. 无法读取这张图片。")); i.src = url; });
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        let sx = 0, sy = 0, sw = iw, sh = ih, ow, oh;
+        if (mode === "free") { const k = Math.min(1, 1920 / Math.max(iw, ih)); ow = Math.round(iw * k); oh = Math.round(ih * k); }
+        else {
+          const ratio = mode === "wide" ? 16 / 9 : 1;
+          if (iw / ih > ratio) { sw = ih * ratio; sx = (iw - sw) / 2; } else { sh = iw / ratio; sy = (ih - sh) / 2; }
+          ow = Math.round(Math.min(mode === "wide" ? 1920 : 1200, sw)); oh = Math.round(ow / ratio);
+        }
+        const c = document.createElement("canvas"); c.width = ow; c.height = oh;
+        const g = c.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, ow, oh);
+        g.drawImage(img, sx, sy, sw, sh, 0, 0, ow, oh);
         return await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.88));
       } finally { URL.revokeObjectURL(url); }
+    }
+    // Small preview (longest side 800 px) used by the gallery grid and thumbnail strips
+    async function makeThumb(blob) {
+      const bmp = await createImageBitmap(blob);
+      const k = Math.min(1, 800 / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const g = c.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.drawImage(bmp, 0, 0, w, h);
+      try { bmp.close(); } catch {}
+      return await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.82));
+    }
+    async function putImageWithThumb(blob) {
+      const src = await Store.put(blob, "image/jpeg", "cover", "jpg");
+      const thumb = await Store.put(await makeThumb(blob), "image/jpeg", "thumb", "jpg");
+      return { src, thumb };
+    }
+    // Read any media file the Studio can reach (new upload, site folder, or the live site)
+    async function loadRefBlob(ref) {
+      const lf = localFiles.get(ref); if (lf) return lf.blob;
+      if (dirHandle && /^media\//.test(ref)) { try { const parts = ref.split("/"); const name = parts.pop(); let d = dirHandle; for (const x of parts) d = await d.getDirectoryHandle(x); return await (await d.getFileHandle(name)).getFile(); } catch {} }
+      const r = await fetch(blobUrl(ref)); if (!r.ok) throw new Error("Couldn't load " + ref); return await r.blob();
     }
     async function uploadCover(a, file) {
       const key = "cover-" + a.id; uploading++; refreshFlags();
@@ -99,6 +127,34 @@
         toast("Cover ready 封面已就绪");
       } catch (e) { dialog(errText(e), { cancel: "" }); }
       finally { uploading--; setBusy(key, null); renderSide(); refreshFlags(); }
+    }
+    async function uploadMvCover(a, t, file) {
+      const key = "mvcover-" + t.id; uploading++; refreshFlags();
+      try {
+        setBusy(key, "Preparing image 处理图片…", 0.2);
+        const blob = await resizeCover(file, "wide");
+        setBusy(key, isStudio ? "Saving 保存…" : "Uploading 上传中…", 0.6);
+        const r = await putImageWithThumb(blob);
+        t.mvCover = r.src; draft.gallery.thumbs[r.src] = r.thumb;
+        toast("MV cover ready MV 封面已就绪");
+      } catch (e) { dialog(errText(e), { cancel: "" }); }
+      finally { uploading--; setBusy(key, null); refreshFlags(); }
+    }
+    async function uploadSongImages(a, t, files) {
+      const key = "covers-" + t.id; uploading++; refreshFlags();
+      let done = 0;
+      try {
+        for (const f of files) {
+          setBusy(key, `Preparing image 处理图片 ${done + 1}/${files.length}…`, done / files.length);
+          const blob = await resizeCover(f, "free");
+          t.covers = t.covers || [];
+          const r = await putImageWithThumb(blob);
+          t.covers.push(r.src); draft.gallery.thumbs[r.src] = r.thumb;
+          done++;
+        }
+        toast(`${done} image(s) added 已添加 ${done} 张图片`);
+      } catch (e) { dialog(errText(e), { cancel: "" }); }
+      finally { uploading--; setBusy(key, null); renderTrackList(a); refreshFlags(); }
     }
     async function uploadAudio(a, t, file) {
       const key = "audio-" + t.id; uploading++; refreshFlags();
@@ -141,7 +197,7 @@
           <button class="btn primary" id="ed-save">${isStudio ? (canFolder ? "Save to folder 保存到文件夹" : "Export site.zip 导出") : "Save &amp; publish 保存"}</button>
         </div>
         <p class="muted" style="margin:0 0 16px;font-size:14px">${isStudio
-          ? (canFolder ? "Click <b>Open site folder</b> and choose the folder this index.html is in. Then <b>Save to folder</b> writes your songs, covers and the updated page straight into it — upload that folder to your server. 先选择网站文件夹，保存后把整个文件夹上传到服务器。"
+          ? (canFolder ? "Click <b>Open site folder</b> and choose the folder this index.html is in. Then <b>Save to folder</b> writes your songs, covers and song info straight into it — then commit and push in GitHub Desktop. 先选择网站文件夹，保存后在 GitHub Desktop 提交并推送。"
             : "This browser can't write to folders, so use <b>Export site.zip</b>, unzip it over your site folder, then upload. 此浏览器不支持直接写入文件夹，请导出 site.zip，解压覆盖网站文件夹后上传。")
           : "Visitors see the last saved version. Upload covers and audio here, then press <b>Save</b>. 访客看到的是最后保存的版本。"}</p>
         <div class="admin-grid"><aside class="admin-side" id="ed-side"></aside><section id="ed-pane"></section></div>
@@ -161,6 +217,7 @@
       side.innerHTML = `
         <div class="label" style="padding:4px 6px 8px">// SITE 网站</div>
         <div class="side-item ${sel.type === "site" ? "on" : ""}" data-sel="site">⚙ <span class="grow">Site settings 网站设置</span></div>
+        <div class="side-item ${sel.type === "gallery" ? "on" : ""}" data-sel="gallery">▦ <span class="grow">Art Gallery 画廊 <span class="dim mono" style="font-size:11px">${galleryItems(draft).length}</span></span></div>
         <div class="label" style="padding:14px 6px 8px">// ALBUMS 专辑 <span class="dim">${draft.albums.length}</span></div>
         ${draft.albums.map((a, i) => `<div class="side-item ${sel.type === "album" && sel.id === a.id ? "on" : ""}" data-sel="${esc(a.id)}">
           <div class="thumb">${thumb(a)}</div>
@@ -169,7 +226,7 @@
         <div class="actions" style="padding:10px 4px 4px"><button class="btn" id="ed-add-album" style="width:100%;justify-content:center">+ New album 新专辑</button></div>`;
       $$("[data-sel]", side).forEach((el) => el.addEventListener("click", (e) => {
         if (e.target.closest(".mv")) return;
-        sel = el.dataset.sel === "site" ? { type: "site" } : { type: "album", id: el.dataset.sel }; selTrack = null; renderSide(); renderPane();
+        sel = el.dataset.sel === "site" ? { type: "site" } : el.dataset.sel === "gallery" ? { type: "gallery" } : { type: "album", id: el.dataset.sel }; selTrack = null; renderSide(); renderPane();
       }));
       const mv = (i, d) => { const j = i + d; if (j < 0 || j >= draft.albums.length) return; [draft.albums[i], draft.albums[j]] = [draft.albums[j], draft.albums[i]]; renderSide(); refreshFlags(); };
       $$("[data-up]", side).forEach((b) => b.addEventListener("click", () => mv(+b.dataset.up, -1)));
@@ -181,6 +238,7 @@
     }
     function renderPane() {
       const pane = $("#ed-pane"); if (!pane) return;
+      if (sel.type === "gallery") return renderGalleryPane();
       if (sel.type === "album") { const a = draft.albums.find((x) => x.id === sel.id); if (a) return renderAlbum(a); sel = { type: "site" }; }
       const s = draft.site;
       pane.innerHTML = `<div class="panel" id="ed-site"><div class="label">// SITE SETTINGS</div><h2>Site settings 网站设置</h2>
@@ -216,6 +274,89 @@
         refreshFlags();
       });
     }
+    // ---- Art Gallery panel ----
+    function missingThumbs() {
+      const g = draft.gallery; const out = [];
+      galleryItems(draft, true).forEach((it) => { if (it.extra ? !it.extra.thumb : !g.thumbs[it.src]) out.push(it); });
+      return out;
+    }
+    function renderGalleryPane() {
+      const pane = $("#ed-pane"), g = draft.gallery, all = galleryItems(draft, true), st = busy.get("gallery"), miss = missingThumbs().length;
+      const feat = g.featured || (galleryItems(draft)[0] || {}).key;
+      const songs = draft.albums.flatMap((a) => a.tracks.map((t) => ({ id: t.id, label: `${LA(a.title)} — ${LA(t.title) || "Untitled"}` })));
+      const card = (it) => {
+        const t = it.tid ? (draft.albums.find((a) => a.id === it.aid) || { tracks: [] }).tracks.find((x) => x.id === it.tid) : null;
+        const isFeat = it.key === feat, ei = it.extra ? g.extra.indexOf(it.extra) : -1;
+        return `<div class="gcard ${it.hidden ? "off" : ""} ${isFeat ? "feat" : ""}" data-gk="${esc(it.key)}">
+          <div class="gthumb"><img src="${esc(blobUrl(it.extra ? (it.extra.thumb || it.src) : (g.thumbs[it.src] || it.src)))}" alt="" loading="lazy">
+            ${isFeat ? `<span class="badge ok">HERO 首图</span>` : ""}${it.hidden ? `<span class="badge warn">HIDDEN 已隐藏</span>` : ""}</div>
+          <div class="gmeta">${it.extra
+            ? `<input type="text" data-gx="title.en" value="${esc(it.extra.title.en)}" placeholder="Title (English)">
+               <input type="text" data-gx="title.zh" value="${esc(it.extra.title.zh)}" placeholder="标题（中文）">
+               <select data-gx="tid"><option value="">— No song 不关联歌曲 —</option>${songs.map((x) => `<option value="${esc(x.id)}" ${x.id === it.extra.tid ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select>`
+            : `<b>${esc(t ? LA(t.title) : "")}</b><span class="dim">${it.kind === "mv" ? "MV cover MV 封面" : "Song image 单曲图片"} · edit on the song 在歌曲里修改</span>`}</div>
+          <div class="img-acts">
+            ${it.extra ? `<button type="button" data-ga="left" ${ei > 0 ? "" : "disabled"} title="Move earlier 前移">◀</button><button type="button" data-ga="right" ${ei < g.extra.length - 1 ? "" : "disabled"} title="Move later 后移">▶</button>` : ""}
+            <button type="button" data-ga="feat" ${isFeat || it.hidden ? "disabled" : ""} title="Use as the big hero image 设为首图">★</button>
+            ${it.extra ? `<button type="button" data-ga="del" title="Remove 删除">✕</button>` : `<button type="button" data-ga="hide" title="${it.hidden ? "Show in gallery 在画廊显示" : "Hide from gallery 不在画廊显示"}">${it.hidden ? "Show 显示" : "Hide 隐藏"}</button>`}
+          </div></div>`;
+      };
+      pane.innerHTML = `<div class="panel" id="ed-gal"><div class="label">// ART GALLERY</div><h2>Art Gallery 画廊</h2>
+        <p class="muted" style="font-size:14px">Every song's images and MV cover appear here automatically (album covers don't). Hide any you don't want, pick the big hero image with ★, or upload standalone artworks. 每首歌的单曲图片和 MV 封面会自动收录（不含专辑封面）。可以隐藏、用 ★ 设为首图，也可以上传不属于任何歌的独立作品。</p>
+        <div class="actions" style="margin:12px 0">
+          <label class="btn primary">+ Upload artworks 上传独立作品<input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden id="ed-gal-up" ${st ? "disabled" : ""}></label>
+          ${miss ? `<button class="btn" id="ed-gal-thumbs" ${st ? "disabled" : ""}>Make previews 生成缩略图 (${miss})</button>` : ""}
+        </div>
+        ${miss && !st ? `<p class="hint">${miss} image(s) have no small preview yet, so the gallery loads full-size files for them. Click <b>Make previews</b> once. 有 ${miss} 张图还没有缩略图，点一次「生成缩略图」即可。</p>` : ""}
+        <div data-slot="gallery">${st ? `<div class="busy-line">${esc(st.text)}</div><div class="progress"><i style="width:${Math.round((st.p || 0) * 100)}%"></i></div>` : ""}</div>
+        ${all.length ? `<div class="gal-edit">${all.map(card).join("")}</div>` : `<div class="empty">No artworks yet — add song images on a song, or upload here. 还没有作品。</div>`}</div>`;
+      const root = $("#ed-gal");
+      $("#ed-gal-up").addEventListener("change", (e) => { const fs = [...e.target.files]; e.target.value = ""; if (fs.length) uploadArtworks(fs); });
+      const mt = $("#ed-gal-thumbs"); if (mt) mt.onclick = makeMissingThumbs;
+      root.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-ga]"); if (!b) return;
+        const key = b.closest("[data-gk]").dataset.gk, act = b.dataset.ga;
+        const ex = g.extra.find((x) => x.id === key), i = ex ? g.extra.indexOf(ex) : -1;
+        if (act === "feat") g.featured = key;
+        else if (act === "hide") { const h = new Set(g.hide); h.has(key) ? h.delete(key) : h.add(key); g.hide = [...h]; }
+        else if (act === "left" && i > 0) [g.extra[i - 1], g.extra[i]] = [g.extra[i], g.extra[i - 1]];
+        else if (act === "right" && i >= 0 && i < g.extra.length - 1) [g.extra[i + 1], g.extra[i]] = [g.extra[i], g.extra[i + 1]];
+        else if (act === "del" && ex) { g.extra.splice(i, 1); if (g.featured === key) g.featured = ""; }
+        else return;
+        refreshFlags(); renderGalleryPane(); renderSide();
+      });
+      root.addEventListener("input", (e) => {
+        const f = e.target.dataset.gx; if (!f) return;
+        const ex = g.extra.find((x) => x.id === e.target.closest("[data-gk]").dataset.gk); if (!ex) return;
+        setP(ex, f, e.target.value); refreshFlags();
+      });
+      root.addEventListener("change", (e) => { if (e.target.dataset.gx === "tid") renderGalleryPane(); });
+    }
+    async function uploadArtworks(files) {
+      const key = "gallery"; uploading++; refreshFlags(); let n = 0;
+      try {
+        for (const f of files) {
+          setBusy(key, `Preparing image 处理图片 ${n + 1}/${files.length}…`, n / files.length);
+          const r = await putImageWithThumb(await resizeCover(f, "free"));
+          draft.gallery.extra.unshift({ id: uid(), src: r.src, thumb: r.thumb, title: { en: "", zh: "" }, tid: "" }); n++;
+        }
+        toast(`${n} artwork(s) added 已添加 ${n} 幅作品`);
+      } catch (e) { dialog(errText(e), { cancel: "" }); }
+      finally { uploading--; setBusy(key, null); renderSide(); refreshFlags(); }
+    }
+    async function makeMissingThumbs() {
+      const key = "gallery", list = missingThumbs(); uploading++; refreshFlags(); let n = 0, fail = 0;
+      for (const it of list) {
+        setBusy(key, `Making previews 生成缩略图 ${n + fail + 1}/${list.length}…`, (n + fail) / list.length);
+        try {
+          const th = await Store.put(await makeThumb(await loadRefBlob(it.src)), "image/jpeg", "thumb", "jpg");
+          if (it.extra) it.extra.thumb = th; else draft.gallery.thumbs[it.src] = th; n++;
+        } catch { fail++; }
+      }
+      uploading--; setBusy(key, null); refreshFlags();
+      if (fail) dialog(`${fail} image(s) couldn't be read. Open the site folder first (Open site folder), then try again. 有 ${fail} 张图片读取失败，请先「打开网站文件夹」再试。`, { cancel: "" });
+      else toast(`${n} preview(s) made — remember to save 已生成，记得保存`);
+    }
     function renderAlbum(a) {
       const idx = draft.albums.indexOf(a);
       $("#ed-pane").innerHTML = `
@@ -238,7 +379,7 @@
         draft.albums.splice(draft.albums.indexOf(a), 1); sel = { type: "site" }; selTrack = null; renderSide(); renderPane(); refreshFlags();
       };
       $("#ed-add-track").onclick = () => {
-        const t = { id: uid(), title: { en: "", zh: "" }, original: { en: "", zh: "" }, originalArtist: "", duration: 0, audio: "", audioName: "", about: { en: "", zh: "" }, credits: { en: "", zh: "" }, lyrics: "", tags: [] };
+        const t = { id: uid(), title: { en: "", zh: "" }, original: { en: "", zh: "" }, originalArtist: "", duration: 0, audio: "", audioName: "", about: { en: "", zh: "" }, credits: { en: "", zh: "" }, lyrics: "", tags: [], mv: "", mvCover: "", keywords: "", covers: [] };
         a.tracks.push(t); selTrack = t.id; renderTrackList(a); renderTrack(a); refreshFlags(); renderSide();
         $("#ed-track").scrollIntoView({ behavior: "smooth", block: "start" });
       };
@@ -256,12 +397,31 @@
           <div style="min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(LA(t.title) || "Untitled track")}</div>
             <div class="muted" style="font-size:13px">${esc(LA(t.original) || "—")} · <span class="mono">${fmt(t.duration)}</span>
               ${busy.has("audio-" + t.id) ? `<span class="badge">WORKING</span>` : t.audio ? `<span class="badge ok">AUDIO</span>` : `<span class="badge warn">NO AUDIO</span>`}
-              ${LA(t.about) ? `<span class="badge ok">ABOUT</span>` : ""}${t.lyrics ? `<span class="badge ok">LYRICS</span>` : ""}${(t.tags || []).map((g) => `<span class="badge">${esc(tagLabel(g).toUpperCase())}</span>`).join("")}</div></div>
+              ${LA(t.about) ? `<span class="badge ok">ABOUT</span>` : ""}${t.lyrics ? `<span class="badge ok">LYRICS</span>` : ""}${(t.covers || []).length ? `<span class="badge ok">IMG ${t.covers.length}</span>` : ""}${t.mv ? `<span class="badge ok">MV</span>` : ""}${(t.tags || []).map((g) => `<span class="badge">${esc(tagLabel(g).toUpperCase())}</span>`).join("")}</div></div>
           <div class="acts"><button class="icon-btn" data-tup="${i}" title="Move up">▲</button><button class="icon-btn" data-tdown="${i}" title="Move down">▼</button></div></div>`).join("");
       $$(".te", list).forEach((el) => el.addEventListener("click", (e) => { if (e.target.closest(".acts")) return; selTrack = selTrack === el.dataset.t ? null : el.dataset.t; renderTrackList(a); renderTrack(a); }));
       const mv = (i, d) => { const j = i + d; if (j < 0 || j >= a.tracks.length) return; [a.tracks[i], a.tracks[j]] = [a.tracks[j], a.tracks[i]]; renderTrackList(a); refreshFlags(); };
       $$("[data-tup]", list).forEach((b) => b.addEventListener("click", () => mv(+b.dataset.tup, -1)));
       $$("[data-tdown]", list).forEach((b) => b.addEventListener("click", () => mv(+b.dataset.tdown, 1)));
+    }
+    function mvStatus(v) {
+      const id = parseMv(v);
+      if (id) return `<span style="color:var(--ok)">✓ ${esc(id)}</span> — shows on the song's page 会显示在歌曲详情页`;
+      if (/b23\.tv/i.test(v)) return `<span style="color:var(--danger)">b23.tv short links can't be read here.</span> Open it in your browser, then copy the full link from the address bar. 短链接无法识别：请先在浏览器打开，再复制地址栏里的完整链接。`;
+      if (v.trim()) return `<span style="color:var(--danger)">No BV id found 没有识别到 BV 号</span> — paste the video's page link. 请粘贴视频页面的链接。`;
+      return "Paste the video page link (or just the BV id). 粘贴视频页面链接，或直接填 BV 号。";
+    }
+    function imagesField(t) {
+      const key = "covers-" + t.id, st = busy.get(key), c = t.covers || [];
+      return `<div class="field"><span class="flabel">Song images 单曲图片 — the first one is the main cover (player & lock screen); add as many as you like 第一张为主封面，可上传多张</span>
+        <div class="file-box multi" data-slot="${key}">
+          ${c.length ? `<div class="img-list">${c.map((r, i) => `<div class="img-item ${i ? "" : "is-main"}"><img src="${esc(blobUrl(r))}" alt="">
+            ${i ? "" : `<span class="badge ok main-badge">MAIN 主封面</span>`}
+            <div class="img-acts"><button type="button" data-img="left" data-i="${i}" title="Move left 左移" ${i ? "" : "disabled"}>◀</button>${i ? `<button type="button" data-img="main" data-i="${i}" title="Make main cover 设为主封面">★</button>` : ""}<button type="button" data-img="right" data-i="${i}" title="Move right 右移" ${i < c.length - 1 ? "" : "disabled"}>▶</button><button type="button" data-img="del" data-i="${i}" title="Remove 移除">✕</button></div></div>`).join("")}</div>`
+            : `<div class="info"><span class="dim">No images — the album cover is used 未上传，使用专辑封面</span></div>`}
+          <div class="info">${st ? `<div class="busy-line">${esc(st.text)}</div><div class="progress"><i style="width:${Math.round((st.p || 0) * 100)}%"></i></div>` : ""}</div>
+          <div class="actions" style="margin:0"><label class="btn">Add images 添加图片<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden data-pickmulti ${st ? "disabled" : ""}></label></div>
+        </div></div>`;
     }
     function renderTrack(a) {
       const box = $("#ed-track"); if (!box) return;
@@ -276,6 +436,13 @@
         ${pair("Song title 歌名 (your version)", "title", t, { ph: { en: "Hikaru Nara (Jazz ver.)", zh: "光るなら（爵士版）" } })}
         ${pair("Original work 原作 / 出处", "original", t, { ph: { en: "Your Lie in April — OP1", zh: "《四月是你的谎言》OP1" } })}
         ${input("Original artist 原唱", "originalArtist", t, { ph: "Goose house" })}
+        ${imagesField(t)}
+        <div class="field"><label>MV — Bilibili link 哔哩哔哩视频链接 (optional 可选)</label>
+          <input type="text" id="ed-mv" value="${esc(t.mv ? mvLink(t.mv) : "")}" placeholder="https://www.bilibili.com/video/BV1…">
+          <div class="hint" id="ed-mv-st">${mvStatus(t.mv ? mvLink(t.mv) : "")}</div></div>
+        ${slot("mvcover-" + t.id, { label: "MV cover MV 封面 (cropped to 16:9; optional — the song's main image or album cover is used if empty 可选，不传则用单曲主封面或专辑封面)", hasFile: !!t.mvCover, fileLabel: "MV cover ready ✓", accept: "image/png,image/jpeg,image/webp,image/gif",
+          preview: t.mvCover ? `<div class="preview wide"><img class="cover wide" src="${esc(blobUrl(t.mvCover))}" alt=""></div>` : "" })}
+        ${input("Search keywords 搜索关键词 — other names people might type (optional)", "keywords", t, { ph: "e.g. 孤独摇滚, Bocchi, ぼっち・ざ・ろっく" })}
         <div class="field"><span class="flabel">Tags 标签 — Band / Anime / Games are the quick-jump links on the site</span>
           <div class="tagpick">${CATS.map((c) => `<button type="button" class="tagchip big ${hasTag(t, c.key) ? "on" : ""}" data-cat="${c.key}">${c.label}</button>`).join("")}</div>
           <input type="text" id="ed-tags" value="${esc((t.tags || []).filter((g) => !catOf(g)).join(", "))}" placeholder="Other tags, comma separated 其他标签，用逗号分隔 — e.g. Ballad, 抒情, Live" style="margin-top:8px"></div>
@@ -296,7 +463,27 @@
       };
       $$("[data-cat]", box).forEach((b) => b.addEventListener("click", () => { b.classList.toggle("on"); setTags(); }));
       $("#ed-tags").addEventListener("input", setTags);
-      wireSlots($("#ed-tform"), { ["audio-" + t.id]: { pick: (f) => uploadAudio(a, t, f), clear: () => { t.audio = ""; t.audioName = ""; renderTrack(a); renderTrackList(a); refreshFlags(); } } });
+      wireSlots($("#ed-tform"), {
+        ["audio-" + t.id]: { pick: (f) => uploadAudio(a, t, f), clear: () => { t.audio = ""; t.audioName = ""; renderTrack(a); renderTrackList(a); refreshFlags(); } },
+        ["mvcover-" + t.id]: { pick: (f) => uploadMvCover(a, t, f), clear: () => { t.mvCover = ""; renderTrack(a); refreshFlags(); } },
+      });
+      $("#ed-mv").addEventListener("input", (e) => {
+        t.mv = parseMv(e.target.value); $("#ed-mv-st").innerHTML = mvStatus(e.target.value); refreshFlags();
+        clearTimeout(renderTrack._t); renderTrack._t = setTimeout(() => renderTrackList(a), 300);
+      });
+      const mp = $("[data-pickmulti]", box);
+      if (mp) mp.addEventListener("change", () => { const fs = [...mp.files]; mp.value = ""; if (fs.length) uploadSongImages(a, t, fs); });
+      const imgs = $(`[data-slot="covers-${t.id}"]`, box);
+      if (imgs) imgs.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-img]"); if (!b) return;
+        const i = +b.dataset.i, c = t.covers, act = b.dataset.img;
+        if (act === "left" && i > 0) [c[i - 1], c[i]] = [c[i], c[i - 1]];
+        else if (act === "right" && i < c.length - 1) [c[i + 1], c[i]] = [c[i], c[i + 1]];
+        else if (act === "main" && i > 0) c.unshift(...c.splice(i, 1));
+        else if (act === "del") c.splice(i, 1);
+        else return;
+        renderTrack(a); renderTrackList(a); refreshFlags();
+      });
       $("#ed-lrc").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; t.lyrics = await f.text(); renderTrack(a); renderTrackList(a); refreshFlags(); });
       $("#ed-tdone").onclick = () => { selTrack = null; renderTrackList(a); renderTrack(a); };
       $("#ed-tdel").onclick = async () => {
@@ -305,7 +492,11 @@
       };
     }
 
-    const refsOf = (d) => { const s = new Set(); d.albums.forEach((a) => { if (a.cover) s.add(a.cover); a.tracks.forEach((t) => t.audio && s.add(t.audio)); }); return s; };
+    const refsOf = (d) => { const s = new Set(); d.albums.forEach((a) => { if (a.cover) s.add(a.cover); a.tracks.forEach((t) => { if (t.audio) s.add(t.audio); if (t.mvCover) s.add(t.mvCover); (t.covers || []).forEach((c) => c && s.add(c)); }); });
+      const g = d.gallery || { extra: [], thumbs: {} };
+      g.extra.forEach((x) => { s.add(x.src); if (x.thumb) s.add(x.thumb); });
+      Object.entries(g.thumbs).forEach(([k, v]) => { if (s.has(k)) s.add(v); });
+      return s; };
 
     async function renderStorage() {
       const box = $("#ed-storage"); if (!box) return;
@@ -314,9 +505,9 @@
         box.innerHTML = `<h2>Publish 发布</h2>
           <ol class="steps">
             ${canFolder ? `<li><b>Open site folder</b> → choose the folder that contains this <b>index.html</b> (allow editing when asked). 选择包含 index.html 的网站文件夹（允许编辑）。</li>
-            <li>Add or edit albums and songs, then <b>Save to folder</b>. Songs go into <b>media/audio</b>, covers into <b>media/covers</b>. 保存后歌曲在 media/audio，封面在 media/covers。</li>`
+            <li>Add or edit albums and songs, then <b>Save to folder</b>. Songs go into <b>media/audio</b>, covers into <b>media/covers</b>${SPLIT ? ", and all song info into <b>library.js</b> — the page's code is never changed" : ""}. 保存后歌曲在 media/audio，封面在 media/covers${SPLIT ? "，曲目信息写入 library.js（网站代码不会被改动）" : ""}。</li>`
             : `<li>Edit, then <b>Export site.zip</b>, and unzip it over your site folder (replace files). 导出 site.zip 并解压覆盖网站文件夹。</li>`}
-            <li>Upload the whole folder (index.html + media/) to your web server (i6, EdgeOne, …), replacing the old files. 把整个文件夹上传到服务器并覆盖旧文件。</li>
+            <li>Commit and push in GitHub Desktop — Cloudflare updates the site automatically. 在 GitHub Desktop 提交并推送，Cloudflare 会自动更新网站。</li>
             <li>Keep this folder on your computer as the master copy — next time, open its index.html#studio again. 电脑上的这个文件夹就是母版，下次继续在这里编辑。</li>
           </ol>
           <p class="hint">Media in this site: ${refsOf(draft).size} file(s). MP3 is kept as-is; other formats are converted to WebM/Opus under 25 MB.</p>${unusedHtml}`;
@@ -343,6 +534,7 @@
     }
 
     function validate() {
+      pruneGallery(draft);
       for (const a of draft.albums) {
         if (!LA(a.title)) { sel = { type: "album", id: a.id }; render(); dialog("Every album needs a title. 每张专辑都需要标题。", { cancel: "" }); return false; }
         for (const t of a.tracks) if (!LA(t.title)) { sel = { type: "album", id: a.id }; selTrack = t.id; render(); dialog(`A track in "${LA(a.title)}" has no title. 有曲目缺少标题。`, { cancel: "" }); return false; }
@@ -397,9 +589,10 @@
           n++; const st = $("#ed-status"); if (st) st.textContent = `WRITING 写入 ${ref}`;
           await writeFile(dirHandle, ref, lf.blob); lf.saved = true;
         }
-        await writeFile(dirHandle, "index.html", new Blob([buildHtml(draft)], { type: "text/html" }));
+        const mainFile = SPLIT ? "library.js" : "index.html";
+        await writeFile(dirHandle, mainFile, SPLIT ? new Blob([buildLibraryJs(draft)], { type: "text/javascript" }) : new Blob([buildHtml(draft)], { type: "text/html" }));
         lastExport = snapshot(); savedHow = "folder";
-        toast(`Saved to "${dirHandle.name}" — ${n} new file(s) + index.html 已保存`, 4500);
+        toast(`Saved to "${dirHandle.name}" — ${n} new file(s) + ${mainFile} 已保存`, 4500);
         renderStorage();
       } catch (e) { dialog("Save failed: " + (e.message || e), { cancel: "" }); }
       finally { saving = false; refreshFlags(); }
@@ -430,7 +623,8 @@ ${unused.slice(0, 6).map((u) => u.path).join("\n")}${unused.length > 6 ? "\n…"
       saving = true; refreshFlags();
       const status = (txt) => { const st = $("#ed-status"); if (st) st.textContent = txt; };
       try {
-        const files = [{ name: "index.html", data: new TextEncoder().encode(buildHtml(draft)) }];
+        const files = SPLIT ? [{ name: "library.js", data: new TextEncoder().encode(buildLibraryJs(draft)) }]
+          : [{ name: "index.html", data: new TextEncoder().encode(buildHtml(draft)) }];
         const missing = []; const refs = [...refsOf(draft)]; let n = 0;
         for (const ref of refs) {
           n++; status(`COLLECTING FILES 收集文件 ${n}/${refs.length}`);
@@ -443,25 +637,32 @@ ${unused.slice(0, 6).map((u) => u.path).join("\n")}${unused.length > 6 ? "\n…"
         }
         if (missing.length && !(await dialog(`${missing.length} existing file(s) couldn't be loaded, so they'd be missing from this export:\n${missing.slice(0, 6).join("\n")}${missing.length > 6 ? "\n…" : ""}\n\nOpen the Studio from your site folder (Open site folder), from your live site, or Import your last site.zip first.\n有 ${missing.length} 个旧文件无法读取。请在线打开工作室，或先导入上次的 site.zip。`, { ok: "Export anyway 仍然导出", danger: true }))) return;
         const big = files.find((f) => (f.data.size || f.data.length) > 25 * 1024 * 1024);
-        if (big) { dialog(`"${big.name}" is over EdgeOne's 25 MB per-file limit. Replace it with a smaller file. 文件超过 25 MB。`, { cancel: "" }); return; }
+        if (big) { dialog(`"${big.name}" is over Cloudflare's 25 MB per-file limit. Replace it with a smaller file. 文件超过 25 MB。`, { cancel: "" }); return; }
         status("ZIPPING 打包中…");
         const zip = await Zip.build(files);
         const a = document.createElement("a"); a.href = URL.createObjectURL(zip); a.download = "site.zip";
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
         lastExport = snapshot(); savedHow = "zip";
-        toast(`site.zip ready (${(zip.size / 1048576).toFixed(1)} MB) 已导出`, 5000);
+        toast(SPLIT ? `site.zip ready (${(zip.size / 1048576).toFixed(1)} MB) — unzip it over your site folder 已导出，请解压覆盖网站文件夹` : `site.zip ready (${(zip.size / 1048576).toFixed(1)} MB) 已导出`, 6000);
       } catch (e) { dialog("Export failed: " + (e.message || e), { cancel: "" }); }
       finally { saving = false; refreshFlags(); }
     }
     async function importZip(file) {
       try {
         const entries = await Zip.read(file);
-        const key = [...entries.keys()].find((k) => /(^|\/)index\.html$/.test(k));
-        if (!key) throw new Error("No index.html in this zip 压缩包里没有 index.html");
-        const prefix = key.replace(/index\.html$/, "");
-        const html = await entries.get(key).text();
-        const m = html.match(/<script type="application\/json" id="library">([\s\S]*?)<\/script>/);
-        if (!m) throw new Error("This index.html doesn't contain a library 未找到曲库数据");
+        const keys = [...entries.keys()];
+        const libKey = keys.find((k) => /(^|\/)library\.js$/.test(k));
+        const key = libKey || keys.find((k) => /(^|\/)index\.html$/.test(k));
+        if (!key) throw new Error("No library.js or index.html in this zip 压缩包里没有 library.js 或 index.html");
+        const prefix = key.replace(/(library\.js|index\.html)$/, "");
+        const text = await entries.get(key).text();
+        let libData;
+        if (libKey) libData = parseLibraryJs(text);
+        else {
+          const m = text.match(/<script type="application\/json" id="library">([\s\S]*?)<\/script>/);
+          if (!m) throw new Error("This index.html doesn't contain a library 未找到曲库数据");
+          libData = JSON.parse(m[1]);
+        }
         let count = 0;
         for (const [name, blob] of entries) {
           if (!name.startsWith(prefix + "media/")) continue;
@@ -470,7 +671,7 @@ ${unused.slice(0, 6).map((u) => u.path).join("\n")}${unused.length > 6 ? "\n…"
           const b = new Blob([blob], { type });
           localFiles.set(path, { blob: b, url: URL.createObjectURL(b) }); count++;
         }
-        draft = normalize(JSON.parse(m[1])); lastExport = snapshot(); sel = { type: "site" }; selTrack = null;
+        draft = normalize(libData); lastExport = snapshot(); sel = { type: "site" }; selTrack = null;
         render(); toast(`Imported ${draft.albums.length} album(s), ${count} file(s) 已导入`, 4000);
       } catch (e) { dialog("Import failed: " + (e.message || e), { cancel: "" }); }
     }
