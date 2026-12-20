@@ -136,7 +136,7 @@
       notFound: "Not found", ownerOnly: "Only the owner can edit this site.", archive: "Archive", selected: "Selected works",
       search: "Search", searchPh: "Song, anime / game, artist or a lyric…", searchHint: "Search by song title, original work, artist, album, tag or a line of lyrics.", noResults: "No matches. Try another name or a shorter word.", results: "results", inLyrics: "Lyrics", albumsFound: "Albums", clear: "Clear", tryTags: "Or browse a tag",
       playMv: "Play MV", watchOnBili: "Watch on Bilibili",
-      gallery: "Gallery", galleryTitle: "Art Gallery", galleryEmpty: "No artworks yet.", works: "works", slideshow: "Slideshow", watchMv: "MV", galleryLead: "Stills and artwork made for the music videos.",
+      gallery: "Gallery", latestUpdate: "Latest update", galleryTitle: "Art Gallery", galleryEmpty: "No artworks yet.", works: "works", slideshow: "Slideshow", watchMv: "MV", galleryLead: "Stills and artwork made for the music videos.",
       shPrev: "Previous image", shNext: "Next image", shPause: "Pause slideshow", shPlay: "Resume slideshow", shMusicOn: "Music: on", shMusicOff: "Music: off", shPrevSong: "Previous song", shNextSong: "Next song", shExit: "Exit", shSpeed: "Speed", shRotate: "Turn your phone sideways for the best view",
     },
     zh: {
@@ -153,7 +153,7 @@
       notFound: "未找到", ownerOnly: "只有站长可以编辑本站。", archive: "档案", selected: "精选作品",
       search: "搜索", searchPh: "歌名、动画 / 游戏、歌手或一句歌词…", searchHint: "可以搜索歌名、原作、歌手、专辑、标签，或者任意一句歌词。", noResults: "没有找到匹配的曲目，换个名字或短一点的关键词试试。", results: "条结果", inLyrics: "歌词", albumsFound: "专辑", clear: "清除", tryTags: "或者按标签浏览",
       playMv: "播放 MV", watchOnBili: "在 B 站观看",
-      gallery: "画廊", galleryTitle: "画廊", galleryEmpty: "还没有作品。", works: "幅作品", slideshow: "放映模式", watchMv: "看 MV", galleryLead: "为每首曲目的 MV 绘制的画面与插图。",
+      gallery: "画廊", latestUpdate: "最新作品", galleryTitle: "画廊", galleryEmpty: "还没有作品。", works: "幅作品", slideshow: "放映模式", watchMv: "看 MV", galleryLead: "为每首曲目的 MV 绘制的画面与插图。",
       shPrev: "上一张", shNext: "下一张", shPause: "暂停放映", shPlay: "继续放映", shMusicOn: "音乐：开", shMusicOff: "音乐：关", shPrevSong: "上一首", shNextSong: "下一首", shExit: "退出", shSpeed: "速度", shRotate: "把手机横过来观看效果更好",
     },
   };
@@ -662,7 +662,7 @@
       ${!items.length ? `<div class="block empty">${T("galleryEmpty")}</div>` : `
       <section class="gal-hero-wrap"><button class="gal-hero" data-gi="0">
           <img src="${esc(blobUrl(hero.src))}" alt="">
-          <span class="gal-hero-cap"><span class="micro">No. 01</span><b>${esc(galCaption(hero).title)}</b>${galCaption(hero).sub ? `<span>${esc(galCaption(hero).sub)}</span>` : ""}</span></button></section>
+          <span class="gal-hero-cap"><span class="micro">${T("latestUpdate")}</span><b>${esc(galCaption(hero).title)}</b>${galCaption(hero).sub ? `<span>${esc(galCaption(hero).sub)}</span>` : ""}</span></button></section>
       ${rest.length ? `<section class="gal-grid">${rest.map((it, k) => tile(it, k + 1)).join("")}</section>` : ""}`}`;
     $$("[data-gi]", view).forEach((b) => b.addEventListener("click", () => Lightbox.open(items, +b.dataset.gi, { caption: true, slideshow: true })));
     const gs = $("#gal-show"); if (gs) gs.onclick = () => Show.open();
@@ -779,8 +779,8 @@
         const it = items.find((x) => x.key === startKey);
         if (it) { idx = items.indexOf(it); if (music) { if (it.tid) { gi = songGroups().findIndex((g) => g.ref.tid === it.tid); ii = songGroups()[gi].imgs.indexOf(it); } else music = false; } }
       }
-      el = document.createElement("div"); el.className = "show"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", T("slideshow"));
-      document.body.appendChild(el); document.documentElement.classList.add("show-open");
+      el = document.createElement("div"); el.className = "slideshow"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", T("slideshow"));
+      document.body.appendChild(el); document.documentElement.classList.add("slideshow-open");
       frame(); syncUI();
       el.addEventListener("click", (e) => {
         const b = e.target.closest("[data-sh]");
@@ -807,7 +807,7 @@
       if (!el) return;
       clearTimeout(timer); clearTimeout(idleT); clearInterval(poll);
       document.removeEventListener("keydown", onKey, true); document.removeEventListener("fullscreenchange", onFs);
-      const node = el; el = null; node.remove(); document.documentElement.classList.remove("show-open");
+      const node = el; el = null; node.remove(); document.documentElement.classList.remove("slideshow-open");
       try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
     }
     return { open, close, isOpen: () => !!el, musicOn: () => !!el && music };
