@@ -14,7 +14,16 @@ window.IFJ_LIBRARY = {
    "en": "All original songs belong to their respective composers, lyricists and rights holders. These are non-commercial fan covers.",
    "zh": "所有原曲版权归原作曲、作词及版权方所有。本站作品为非商业性质的爱好者翻奏。"
   },
-  "links": [],
+  "links": [
+   {
+    "label": "https://github.com/yangadiemus-png/Music-Website",
+    "url": ""
+   },
+   {
+    "label": "https://b23.tv/ErANl5B",
+    "url": ""
+   }
+  ],
   "theme": "gold",
   "statement": {
    "en": "Familiar melodies, a different kind of romance.",
@@ -73,7 +82,7 @@ window.IFJ_LIBRARY = {
       "Ave Mujica"
      ],
      "mv": "",
-     "mvCover": "media/covers/x13rxp0m7.jpg",
+     "mvCover": "",
      "keywords": "",
      "covers": [
       "media/covers/f850pooex.jpg",
@@ -553,7 +562,6 @@ window.IFJ_LIBRARY = {
   "thumbs": {
    "media/covers/f850pooex.jpg": "media/thumbs/5lluwoofu.jpg",
    "media/covers/nl9zzoohd.jpg": "media/thumbs/h4zu6oohy.jpg",
-   "media/covers/x13rxp0m7.jpg": "media/thumbs/1dz1jp0mx.jpg",
    "media/covers/amj0fqdpf.jpg": "media/thumbs/9f72lqdq4.jpg",
    "media/covers/bqmrfulkp.jpg": "media/thumbs/vhvz7ullc.jpg",
    "media/covers/kfdq0ulms.jpg": "media/thumbs/1iq5lulnd.jpg",
@@ -563,6 +571,6 @@ window.IFJ_LIBRARY = {
    "media/covers/hlkkzv7gz.jpg": "media/thumbs/5s6ggv7hk.jpg",
    "media/covers/yvb10v7iw.jpg": "media/thumbs/yoj5lv7jg.jpg"
   },
-  "featured": ""
+  "featured": "media/covers/xcyedv7d6.jpg"
  }
 };
