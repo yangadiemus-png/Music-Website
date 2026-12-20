@@ -44,7 +44,7 @@ Each song can have several images. The first becomes the song's own cover, used 
 A gallery page for the MV artwork. It collects every song's images and MV cover automatically, plus standalone artworks uploaded in the Studio; album covers are excluded because they are official art. Layout: one large hero image, then a 16:9 grid (3 / 2 / 1 columns by screen width). The grid loads 800 px previews, and the viewer loads the full image. Each image's caption links to its song with **Play**, **MV** and **Slideshow** buttons.
 
 ### ✅ Slideshow Mode
-A full‑screen "screening" of the gallery. Images crossfade with a slow zoom, and each stays 5, 8 or 12 seconds. With music on, the slideshow plays each song while that song's images cycle, then follows the music to the next song. With music off, it cycles through all images. Controls hide after a moment of inactivity. Keyboard: ←/→ change image, Space pauses, Esc exits. It uses the Fullscreen API on desktop and suggests turning the phone sideways in portrait.
+A full‑screen "screening" of the gallery. Each image is shown as a static frame for 10, 15 or 30 seconds, and images change with a dip to black (like DaVinci Resolve's Dip to Color Dissolve): the current image fades to black, holds for a moment, and the next one fades in, drawn on a `<canvas>`. With music on, the slideshow plays each song in gallery order while that song's images cycle, follows the music to the next song, and returns to the first (latest) song after the last one, whatever the shuffle and repeat settings. With music off, it cycles through all images. Controls hide after a moment of inactivity. The play/pause button (or Space) pauses both the pictures and the music, and pausing from the lock screen or headphones pauses the show too. Keyboard: ←/→ change image, Esc exits. It uses the Fullscreen API on desktop and suggests turning the phone sideways in portrait.
 
 ### ✅ Search
 A search page (topbar icon or the `/` key) that matches song titles, original works, artists, albums, tags, custom keywords and lyrics. Text is normalized (full‑width/half‑width, case, punctuation), several words narrow the results, and lyric matches show the matching line. The query is kept in the URL (`#search-…`), so results can be shared.
@@ -118,7 +118,7 @@ The source code is committed to the GitHub repository `Music-Website`.
 展示 MV 画面的页面。它会自动收录每首歌的单曲图片和 MV 封面，再加上在工作室里上传的独立作品；专辑封面是官方图片，所以不收录。排版是一张大首图加 16:9 网格（随屏幕宽度显示 3 / 2 / 1 列）。网格加载 800 像素的缩略图，点开再加载原图。每张图的说明都关联到对应歌曲，有**播放**、**看 MV**和**放映模式**按钮。
 
 ### ✅ 放映模式
-全屏"放映"画廊作品。画面交叉淡入并缓慢推近，每张停留 5、8 或 12 秒。开启音乐时，放哪首歌就轮播那首歌的图片，歌曲结束后画面跟着音乐进入下一首；关闭音乐时，依次轮播所有图片。一段时间不操作，控制栏会自动隐藏。键盘：←/→ 切换图片，空格暂停，Esc 退出。电脑上使用 Fullscreen API 全屏；手机竖屏时会提示横过来观看。
+全屏"放映"画廊作品。每张图静止显示 10、15 或 30 秒，切换时使用浸入颜色叠化（类似达芬奇的 Dip to Color Dissolve）：当前画面先淡出到全黑，稍作停留，再淡入下一张，由 `<canvas>` 绘制。开启音乐时，按画廊顺序播放歌曲并轮播对应的图片，歌曲结束后画面跟着音乐进入下一首，最后一首播完会回到第一首（最新作品），不受随机播放和循环设置影响；关闭音乐时，依次轮播所有图片。一段时间不操作，控制栏会自动隐藏。播放 / 暂停按钮（或空格键）会同时暂停图片和音乐；在锁屏或耳机上暂停音乐，放映也会跟着暂停。键盘：←/→ 切换图片，Esc 退出。电脑上使用 Fullscreen API 全屏；手机竖屏时会提示横过来观看。
 
 ### ✅ 搜索
 搜索页（顶栏放大镜或按 `/` 键）可以搜歌名、原作、歌手、专辑、标签、自定义关键词和歌词。文字会统一处理（全角 / 半角、大小写、标点），输入多个词可以缩小范围，命中歌词时会显示对应的那一句。搜索词保存在网址里（`#search-…`），可以直接分享结果。

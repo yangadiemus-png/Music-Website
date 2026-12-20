@@ -34,7 +34,7 @@ I built it as the final project for my web design course, working with Claude Co
 - **Typography:** Michroma for display headings gives the sci‑fi mood, Manrope for body text, and JetBrains Mono for numbers and times. Chinese fallbacks keep bilingual text on the same rhythm. Fonts load without blocking, so the site still works where Google Fonts is unreachable.
 - **Layout:** Album cards and the gallery use CSS Grid that reflows by screen width; the nav, player and controls use Flexbox. Vertical side rails and numbered sections give the "control panel" feel.
 - **Visual identity:** An animated planet in the hero and a slowly moving wireframe background tie together "deep space" and "late‑night jazz."
-- **Cinematic artwork:** The MV art is 16:9, so the gallery uses a large hero image and a 16:9 grid, and the slideshow plays like film stills with a slow zoom.
+- **Cinematic artwork:** The MV art is 16:9, so the gallery uses a large hero image and a 16:9 grid, and the slideshow shows each still as a static frame, switching with a dip to black like a film edit.
 
 ### Getting Started
 
@@ -71,7 +71,7 @@ python3 -m http.server 8000
 - ✅ **MV embeds**: Bilibili MVs play inside the song page, and the site audio pauses automatically
 - ✅ **Song images**: several images per song, a thumbnail strip, and a full‑screen viewer
 - ✅ **Art Gallery**: a hero image and 16:9 grid of the MV artwork, with play / MV links for each image
-- ✅ **Slideshow mode**: full‑screen crossfading stills that follow the music, song by song
+- ✅ **Slideshow mode**: full‑screen stills with a dip‑to‑black transition, following the music song by song and looping
 - ✅ **Search**: titles, original works, artists, albums, tags, keywords and lyrics
 - ✅ **Tags & Liked**: quick‑jump tags (Band / Anime / Games) and a Liked list saved on the device
 - ✅ **Bilingual interface (EN / 中文)**: one toggle switches all UI text and song notes
@@ -152,7 +152,7 @@ Music-Website/
 - **字体：** 标题用 Michroma 营造科幻感，正文用 Manrope，数字和时间用 JetBrains Mono，并设置中文后备字体，让中英文排版节奏一致。字体不阻塞加载，即使访问不了 Google Fonts，网站也能正常使用。
 - **布局：** 专辑卡片和画廊用 CSS Grid 排列，会随屏幕宽度自动调整；导航栏、播放器和控件用 Flexbox。两侧的竖排导航和带编号的区块营造"控制台"的感觉。
 - **视觉标识：** 首屏的动态星球和缓慢流动的线框背景，把"深空"和"深夜爵士"两个意象连在一起。
-- **电影感画面：** MV 图片都是 16:9，所以画廊用大首图加 16:9 网格，放映模式像电影画面一样缓慢推近。
+- **电影感画面：** MV 图片都是 16:9，所以画廊用大首图加 16:9 网格，放映模式用静态画面展示，并像剪辑一样以浸入颜色叠化（先变黑再显示下一张）切换。
 
 ### 快速开始
 
@@ -189,7 +189,7 @@ python3 -m http.server 8000
 - ✅ **MV 嵌入**：B 站 MV 直接在歌曲页里播放，网站音乐会自动暂停
 - ✅ **单曲图片**：每首歌可放多张图，有缩略图切换和全屏看图
 - ✅ **画廊**：MV 画面以大首图加 16:9 网格展示，每张图都能直接播放对应歌曲或观看 MV
-- ✅ **放映模式**：全屏交叉淡入的画面，跟随音乐一首接一首播放
+- ✅ **放映模式**：全屏静态画面，以浸入颜色叠化（先变黑再显示下一张）转场，跟随音乐一首接一首循环播放
 - ✅ **搜索**：可搜歌名、原作、歌手、专辑、标签、关键词和歌词
 - ✅ **标签与喜欢**：快速跳转标签（Band / Anime / Games）和保存在本设备上的"喜欢"列表
 - ✅ **中英双语界面**：一键切换全部界面文字和歌曲介绍

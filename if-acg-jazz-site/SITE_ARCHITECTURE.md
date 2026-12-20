@@ -2,7 +2,7 @@
 
 **[English](#english) | [中文](#中文)**
 
-*Last updated: 2026‑12‑20 (v2.0.0)*
+*Last updated: 2026‑12‑20 (v2.2.0)*
 
 ---
 
@@ -16,7 +16,7 @@ Version numbers follow the site's own scheme, `major.minor.patch`:
 - **0.x.0, minor:** bug fixes and small changes
 - **0.0.x, patch:** new songs added
 
-The current version is **v2.0.0** (2026‑12‑20). Earlier releases were Update 1.0.1 – 1.4.1.
+The current version is **v2.2.0** (2026‑12‑20). Earlier releases were Update 1.0.1 – 1.4.1, v2.0.0 and v2.1.0.
 
 ### Hosting
 - **Main site:** GitHub repo `yangadiemus-png/Music-Website` → Cloudflare Pages, output directory `if-acg-jazz-site`, no build command. Pushing to GitHub redeploys automatically.
@@ -80,7 +80,7 @@ The current version is **v2.0.0** (2026‑12‑20). Earlier releases were Update
 ### Feature notes
 - **Gallery contents:** every song's `covers` and `mvCover`, plus `gallery.extra`. Album covers are excluded on purpose (they are official art). Order: standalone works, then songs in album order; the featured image goes first.
 - **Gallery layout:** hero image + 16:9 grid (3 / 2 / 1 columns). The grid uses thumbnails; the viewer loads full images.
-- **Slideshow:** crossfade + slow zoom, 5 / 8 / 12 s per image. With music on, images are grouped by song, the matching song plays, and the show follows the player to the next song. With music off, it cycles through all images.
+- **Slideshow:** static frames (10 / 15 / 30 s each, default 15) on a `<canvas>`, changing with a dip to black (0.65 s fade out, 0.18 s black, 0.75 s fade in; the first image just fades up from black). With music on, images are grouped by song, songs play in gallery order (`Player.playList(refs, i, ordered=true)` ignores shuffle), the show follows the player, and it loops back to the first song after the last one even when repeat is off. With music off, it cycles through all images.
 - **MV:** a click‑to‑load iframe (`player.bilibili.com`). MV playback and site audio pause each other.
 - **Search:** runs in the browser over `library.js` (no server). Text is normalized with NFKC, lowercased and stripped of punctuation.
 - **Visitor data** (theme, language, liked songs, settings) lives in the visitor's `localStorage` only.
@@ -103,7 +103,7 @@ The current version is **v2.0.0** (2026‑12‑20). Earlier releases were Update
 - **0.x.0 小版本：** 修复 bug 和小改动
 - **0.0.x 补丁：** 添加曲目
 
-当前版本 **v2.0.0**（2026‑12‑20）。之前的版本为 Update 1.0.1 – 1.4.1。
+当前版本 **v2.2.0**（2026‑12‑20）。之前的版本为 Update 1.0.1 – 1.4.1、v2.0.0 和 v2.1.0。
 
 ### 托管
 - **主站：** GitHub 仓库 `yangadiemus-png/Music-Website` → Cloudflare Pages，输出目录 `if-acg-jazz-site`，不填构建命令。推送到 GitHub 后自动重新部署。
@@ -167,7 +167,7 @@ The current version is **v2.0.0** (2026‑12‑20). Earlier releases were Update
 ### 功能说明
 - **画廊内容：** 每首歌的 `covers` 和 `mvCover`，加上 `gallery.extra`。专辑封面是官方图片，特意不收录。顺序：独立作品在前，然后按专辑顺序排列歌曲图片；首图排在最前面。
 - **画廊排版：** 大首图 + 16:9 网格（3 / 2 / 1 列）。网格用缩略图，看图器加载原图。
-- **放映模式：** 交叉淡入 + 缓慢推近，每张 5 / 8 / 12 秒。开音乐时按歌曲分组，播放对应的歌，并跟随播放器进入下一首；关音乐时依次轮播所有图片。
+- **放映模式：** 在 `<canvas>` 上静态显示，每张 10 / 15 / 30 秒（默认 15 秒），切换时使用浸入颜色叠化（淡出 0.65 秒、全黑 0.18 秒、淡入 0.75 秒；第一张直接从黑色淡入）。开音乐时按歌曲分组，按画廊顺序播放（`Player.playList(refs, i, ordered=true)` 会忽略随机播放），并跟随播放器进入下一首；最后一首播完即使循环关闭也会回到第一首；关音乐时依次轮播所有图片。
 - **MV：** 点击后才加载的 iframe（`player.bilibili.com`）。MV 和网站音乐会互相暂停。
 - **搜索：** 在浏览器里直接搜索 `library.js`，不需要服务器。文字经过 NFKC 规范化、转小写并去掉标点。
 - **访客数据**（配色、语言、喜欢的歌、设置）只保存在访客自己浏览器的 `localStorage` 里。

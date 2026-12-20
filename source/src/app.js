@@ -137,7 +137,7 @@
       search: "Search", searchPh: "Song, anime / game, artist or a lyric…", searchHint: "Search by song title, original work, artist, album, tag or a line of lyrics.", noResults: "No matches. Try another name or a shorter word.", results: "results", inLyrics: "Lyrics", albumsFound: "Albums", clear: "Clear", tryTags: "Or browse a tag",
       playMv: "Play MV", watchOnBili: "Watch on Bilibili",
       gallery: "Gallery", latestUpdate: "Latest update", galleryTitle: "Art Gallery", galleryEmpty: "No artworks yet.", works: "works", slideshow: "Slideshow", watchMv: "MV", galleryLead: "Stills and artwork made for the music videos.",
-      shPrev: "Previous image", shNext: "Next image", shPause: "Pause slideshow", shPlay: "Resume slideshow", shMusicOn: "Music: on", shMusicOff: "Music: off", shPrevSong: "Previous song", shNextSong: "Next song", shExit: "Exit", shSpeed: "Speed", shRotate: "Turn your phone sideways for the best view",
+      shPrev: "Previous image", shNext: "Next image", shPause: "Pause", shPlay: "Play", shMusicOn: "Music: on", shMusicOff: "Music: off", shPrevSong: "Previous song", shNextSong: "Next song", shExit: "Exit", shSpeed: "Speed", shRotate: "Turn your phone sideways for the best view",
     },
     zh: {
       discover: "发现", albums: "专辑", liked: "喜欢", about: "关于", edit: "编辑", studio: "工作室", handle: "ACG × 爵士翻奏", railText: "ACG × 爵士 — 向虚空漂流",
@@ -154,7 +154,7 @@
       search: "搜索", searchPh: "歌名、动画 / 游戏、歌手或一句歌词…", searchHint: "可以搜索歌名、原作、歌手、专辑、标签，或者任意一句歌词。", noResults: "没有找到匹配的曲目，换个名字或短一点的关键词试试。", results: "条结果", inLyrics: "歌词", albumsFound: "专辑", clear: "清除", tryTags: "或者按标签浏览",
       playMv: "播放 MV", watchOnBili: "在 B 站观看",
       gallery: "画廊", latestUpdate: "最新作品", galleryTitle: "画廊", galleryEmpty: "还没有作品。", works: "幅作品", slideshow: "放映模式", watchMv: "看 MV", galleryLead: "为每首曲目的 MV 绘制的画面与插图。",
-      shPrev: "上一张", shNext: "下一张", shPause: "暂停放映", shPlay: "继续放映", shMusicOn: "音乐：开", shMusicOff: "音乐：关", shPrevSong: "上一首", shNextSong: "下一首", shExit: "退出", shSpeed: "速度", shRotate: "把手机横过来观看效果更好",
+      shPrev: "上一张", shNext: "下一张", shPause: "暂停", shPlay: "播放", shMusicOn: "音乐：开", shMusicOff: "音乐：关", shPrevSong: "上一首", shNextSong: "下一首", shExit: "退出", shSpeed: "速度", shRotate: "把手机横过来观看效果更好",
     },
   };
   const store = {
@@ -639,7 +639,7 @@
     refs() { const seen = new Set(), out = []; galleryItems().forEach((it) => { if (it.tid && !seen.has(it.tid)) { seen.add(it.tid); out.push({ aid: it.aid, tid: it.tid }); } }); return out; },
     play(it) {
       if (!it || !it.tid) return;
-      const cur = Player.current(); if (cur && cur.tid === it.tid) { if (!Player.isPlaying()) Player.toggle(); return; }
+      const cur = Player.current(); if (cur && cur.tid === it.tid) { Player.toggle(); return; }
       const refs = this.refs(); Player.playList(refs, Math.max(0, refs.findIndex((r) => r.tid === it.tid)));
     },
   };
@@ -671,9 +671,9 @@
   // ---- Slideshow ("放映模式"): full screen, cross-fading stills. With music on, each song's images
   // play while that song plays, and the show moves on with the music. ----
   const Show = (() => {
-    let el = null, items = [], groups = [], music = true, gi = 0, ii = 0, idx = 0, timer = null, poll = null, paused = false, idleT = null, lastTid = "", front = 0;
-    const SPEEDS = [5, 8, 12];
-    let speed = store.get("showSpeed", 8); if (!SPEEDS.includes(speed)) speed = 8;
+    let el = null, items = [], groups = [], music = true, gi = 0, ii = 0, idx = 0, timer = null, poll = null, paused = false, idleT = null, lastTid = "";
+    const SPEEDS = [10, 15, 30];
+    let speed = store.get("showSpeed", 15); if (!SPEEDS.includes(speed)) speed = 15;
     const songGroups = () => groups.filter((g) => g.ref);
     const cur = () => music ? songGroups()[gi].imgs[ii % songGroups()[gi].imgs.length] : items[idx];
     function build() {
@@ -689,7 +689,7 @@
       nextSong: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
     };
     function frame() {
-      el.innerHTML = `<div class="sh-layer"></div><div class="sh-layer"></div>
+      el.innerHTML = `<canvas class="sh-canvas"></canvas>
         <div class="sh-bar"><i></i></div>
         <div class="sh-ui">
           <div class="sh-cap"><div class="micro sh-n"></div><b class="sh-t"></b><span class="sh-s"></span></div>
@@ -716,23 +716,85 @@
       $('[data-sh="speed"]', el).textContent = speed + "s";
       el.classList.toggle("paused", paused);
     }
-    function show() {
+    // ---- canvas renderer: each slide is drawn once into a "frame" (blurred backdrop + whole image),
+    // and slides change with a Dip to Black: fade out to black, hold briefly, fade the next image in ----
+    let cv = null, cx = null, W = 0, H = 0, curFrame = null, curImg = null, anim = 0, seq = 0;
+    const FADE_OUT = 650, HOLD = 180, FADE_IN = 750;
+    function sizeCanvas() {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      W = Math.max(2, Math.round(innerWidth * dpr)); H = Math.max(2, Math.round(innerHeight * dpr));
+      cv.width = W; cv.height = H;
+    }
+    function makeFrame(img) {
+      const f = document.createElement("canvas"); f.width = W; f.height = H;
+      const g = f.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+      if (img) {
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        // blurred backdrop: shrink to a tiny image, then scale it up smoothly (works in every browser)
+        const s1 = document.createElement("canvas"); s1.width = 32; s1.height = 18; s1.getContext("2d").drawImage(img, 0, 0, 32, 18);
+        const s2 = document.createElement("canvas"); s2.width = 128; s2.height = 72; const g2 = s2.getContext("2d"); g2.imageSmoothingQuality = "high"; g2.drawImage(s1, 0, 0, 128, 72);
+        const cover = Math.max(W / 128, H / 72) * 1.08;
+        g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+        g.drawImage(s2, (W - 128 * cover) / 2, (H - 72 * cover) / 2, 128 * cover, 72 * cover);
+        g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(0, 0, W, H);
+        const k = Math.min(W / iw, H / ih), dw = iw * k, dh = ih * k;
+        g.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      }
+      return f;
+    }
+    const ease = (t) => t * t * (3 - 2 * t);
+    function paint(frame, dark) {
+      cx.globalCompositeOperation = "copy";
+      if (frame) cx.drawImage(frame, 0, 0); else { cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H); }
+      if (dark > 0) { cx.globalCompositeOperation = "source-over"; cx.fillStyle = `rgba(0,0,0,${dark})`; cx.fillRect(0, 0, W, H); }
+    }
+    function dissolve(to) {
+      cancelAnimationFrame(anim);
+      const from = curFrame; curFrame = to;
+      // first slide: no fade-out, just come up from black
+      const out = from ? FADE_OUT : 0, hold = from ? HOLD : 0, total = out + hold + FADE_IN;
+      const t0 = performance.now();
+      const tick = (now) => {
+        if (!el) return;
+        const t = now - t0;
+        if (t < out) paint(from, ease(t / out));
+        else if (t < out + hold) paint(null, 1);
+        else if (t < total) paint(to, 1 - ease((t - out - hold) / FADE_IN));
+        else { paint(to, 0); return; }
+        anim = requestAnimationFrame(tick);
+      };
+      anim = requestAnimationFrame(tick);
+    }
+    const loadImg = (src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+    function onResize() {
+      if (!el) return;
+      cancelAnimationFrame(anim); sizeCanvas();
+      curFrame = makeFrame(curImg); cx.globalCompositeOperation = "copy"; cx.drawImage(curFrame, 0, 0);
+    }
+    async function show() {
       const it = cur(); if (!it) return;
-      front = 1 - front;
-      const layers = $$(".sh-layer", el), L1 = layers[front], L0 = layers[1 - front];
-      const u = esc(blobUrl(it.src));
-      L1.innerHTML = `<img class="sh-bg" src="${u}" alt=""><img class="sh-img" src="${u}" alt="">`;
-      L1.style.setProperty("--dur", speed * 1.4 + "s");
-      void L1.offsetWidth; L1.classList.add("on"); L0.classList.remove("on");
+      const my = ++seq;
       const c = galCaption(it);
       $(".sh-t", el).textContent = c.title; $(".sh-s", el).textContent = c.sub;
       $(".sh-n", el).textContent = music ? `${pad((ii % songGroups()[gi].imgs.length) + 1)} / ${pad(songGroups()[gi].imgs.length)}` : `${pad(idx + 1)} / ${pad(items.length)}`;
       const bar = $(".sh-bar i", el); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = `shbar ${speed}s linear forwards`;
+      arm();
+      const img = await loadImg(blobUrl(it.src));
+      if (!el || my !== seq) return;
+      curImg = img; dissolve(makeFrame(img));
       const nx = music ? songGroups()[gi].imgs[(ii + 1) % songGroups()[gi].imgs.length] : items[(idx + 1) % items.length];
       if (nx) { const im = new Image(); im.src = blobUrl(nx.src); }
-      arm();
     }
     function arm() { clearTimeout(timer); if (!paused) timer = setTimeout(() => step(1), speed * 1000); }
+    // One pause/play for both the pictures and the music
+    function setPaused(v) {
+      paused = v; syncUI(); arm();
+      if (!music) return;
+      if (v) Player.audio.pause(); else if (!Player.isPlaying()) { if (Player.current()) Player.audio.play().catch(() => {}); else startSong(); }
+    }
+    // Pausing from the lock screen / headphones pauses the show too (and the other way round)
+    function onAudioPause() { if (el && music && !paused && !Player.audio.ended) { paused = true; syncUI(); arm(); } }
+    function onAudioPlay() { if (el && music && paused) { paused = false; syncUI(); arm(); } }
     function step(d) {
       if (music) { const n = songGroups()[gi].imgs.length; ii = (ii + d + n) % n; }
       else idx = (idx + d + items.length) % items.length;
@@ -742,7 +804,7 @@
       const sg = songGroups(); if (!sg.length) return;
       const refs = sg.map((g) => g.ref), c = Player.current();
       lastTid = refs[gi].tid;
-      if (!c || c.tid !== refs[gi].tid) Player.playList(refs, gi);
+      if (!c || c.tid !== refs[gi].tid || !Player.ordered) Player.playList(refs, gi, true);
       else if (!Player.isPlaying()) Player.toggle();
     }
     function checkTrack() {
@@ -754,7 +816,7 @@
     }
     function setMusic(on) {
       const it = cur(); music = on && songGroups().length > 0; store.set("showMusic", music);
-      if (music) { gi = Math.max(0, songGroups().findIndex((g) => g.ref.tid === (it && it.tid))); ii = Math.max(0, songGroups()[gi].imgs.indexOf(it)); startSong(); }
+      if (music) { gi = Math.max(0, songGroups().findIndex((g) => g.ref.tid === (it && it.tid))); ii = Math.max(0, songGroups()[gi].imgs.indexOf(it)); if (!paused) startSong(); }
       else { idx = Math.max(0, items.indexOf(it)); Player.audio.pause(); }
       syncUI(); show();
     }
@@ -765,7 +827,7 @@
       if (k === "Escape") close();
       else if (k === "ArrowRight") step(1);
       else if (k === "ArrowLeft") step(-1);
-      else if (k === " ") { paused = !paused; syncUI(); arm(); }
+      else if (k === " ") setPaused(!paused);
       else return;
       e.preventDefault(); e.stopImmediatePropagation(); wake();
     }
@@ -782,12 +844,15 @@
       el = document.createElement("div"); el.className = "slideshow"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", T("slideshow"));
       document.body.appendChild(el); document.documentElement.classList.add("slideshow-open");
       frame(); syncUI();
+      cv = $(".sh-canvas", el); cx = cv.getContext("2d"); curFrame = null; curImg = null; sizeCanvas();
+      addEventListener("resize", onResize);
+      Player.audio.addEventListener("pause", onAudioPause); Player.audio.addEventListener("play", onAudioPlay);
       el.addEventListener("click", (e) => {
         const b = e.target.closest("[data-sh]");
         if (!b) { if (e.pointerType === "touch" || "ontouchstart" in window) { el.classList.toggle("idle"); clearTimeout(idleT); } return; }
         const a = b.dataset.sh;
         if (a === "prev") step(-1); else if (a === "next") step(1);
-        else if (a === "pause") { paused = !paused; syncUI(); arm(); }
+        else if (a === "pause") setPaused(!paused);
         else if (a === "prevSong") Player.prev(); else if (a === "nextSong") Player.next();
         else if (a === "music") setMusic(!music);
         else if (a === "speed") { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; store.set("showSpeed", speed); syncUI(); show(); }
@@ -805,7 +870,9 @@
     }
     function close() {
       if (!el) return;
-      clearTimeout(timer); clearTimeout(idleT); clearInterval(poll);
+      clearTimeout(timer); clearTimeout(idleT); clearInterval(poll); cancelAnimationFrame(anim); seq++;
+      removeEventListener("resize", onResize); curFrame = curImg = null;
+      Player.audio.removeEventListener("pause", onAudioPause); Player.audio.removeEventListener("play", onAudioPlay);
       document.removeEventListener("keydown", onKey, true); document.removeEventListener("fullscreenchange", onFs);
       const node = el; el = null; node.remove(); document.documentElement.classList.remove("slideshow-open");
       try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
@@ -906,14 +973,21 @@
         ${list.length > 1 ? `<button class="icon-btn lb-nav prev" data-lbp aria-label="${T("shPrev")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 6-6 6 6 6"/></svg></button>
         <button class="icon-btn lb-nav next" data-lbn aria-label="${T("shNext")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></button>` : ""}
         ${c && (c.title || opts.slideshow) ? `<div class="lb-cap"><div class="lb-t"><div class="micro">${list.length > 1 ? `${pad(i + 1)} / ${pad(list.length)}` : ""}</div><b>${esc(c.title)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ""}</div>
-          <div class="lb-acts">${c.t ? `<button class="btn primary" data-lbplay>${SVG.play} ${T("play")}</button>` : ""}${c.t && c.t.mv ? `<button class="btn" data-lbmv>${T("watchMv")}</button>` : ""}${opts.slideshow ? `<button class="btn" data-lbshow>${T("slideshow")}</button>` : ""}</div></div>`
+          <div class="lb-acts">${c.t ? `<button class="btn primary" data-lbplay></button>` : ""}${c.t && c.t.mv ? `<button class="btn" data-lbmv>${T("watchMv")}</button>` : ""}${opts.slideshow ? `<button class="btn" data-lbshow>${T("slideshow")}</button>` : ""}</div></div>`
           : list.length > 1 ? `<div class="lb-count micro">${i + 1} / ${list.length}</div>` : ""}`;
       [list[i + 1], list[i - 1]].forEach((n) => { if (n) { const im = new Image(); im.src = blobUrl(n.src); } });
+      syncPlay();
+    }
+    function syncPlay() {
+      const b = el && $("[data-lbplay]", el); if (!b) return;
+      const it = list[i], cur = Player.current(), on = !!(cur && it && cur.tid === it.tid && Player.isPlaying());
+      b.innerHTML = on ? `${SVG.pause} ${T("pause")}` : `${SVG.play} ${T("play")}`;
     }
     const go = (d) => { if (!el || list.length < 2) return; i = (i + d + list.length) % list.length; draw(); };
     function open(l, at, o = {}) {
       if (!l.length) return; close(); list = l; opts = o; i = Math.max(0, Math.min(at || 0, l.length - 1));
       el = document.createElement("div"); el.className = "lightbox"; document.body.appendChild(el); draw();
+      Player.audio.addEventListener("play", syncPlay); Player.audio.addEventListener("pause", syncPlay);
       let sx = null;
       el.addEventListener("click", (e) => {
         if (e.target.closest("[data-lbp]")) return go(-1);
@@ -926,7 +1000,7 @@
       el.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
       el.addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); sx = null; });
     }
-    function close() { if (el) { el.remove(); el = null; } }
+    function close() { if (el) { el.remove(); el = null; Player.audio.removeEventListener("play", syncPlay); Player.audio.removeEventListener("pause", syncPlay); } }
     document.addEventListener("keydown", (e) => { if (!el) return; if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); if (e.key === "Escape") { e.stopImmediatePropagation(); close(); } }, true);
     return { open, close, isOpen: () => !!el };
   })();
@@ -1091,14 +1165,14 @@
     isPlaying() { return !this.audio.paused && !this.audio.ended; },
     buildOrder(startIdx) {
       this.order = this.list.map((_, i) => i);
-      if (this.shuffle) {
+      if (this.shuffle && !this.ordered) {
         for (let i = this.order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [this.order[i], this.order[j]] = [this.order[j], this.order[i]]; }
         const at = this.order.indexOf(startIdx); if (at > 0) { this.order.splice(at, 1); this.order.unshift(startIdx); }
         return 0;
       }
       return startIdx;
     },
-    playList(refs, idx) { if (!refs.length) return; this.source = DATA; this.list = refs.slice(); this.pos = this.buildOrder(Math.max(0, idx)); this.load(true); },
+    playList(refs, idx, ordered = false) { if (!refs.length) return; this.ordered = ordered; this.source = DATA; this.list = refs.slice(); this.pos = this.buildOrder(Math.max(0, idx)); this.load(true); },
     load(autoplay, dir = 1, tries = 0) {
       const cur = this.current(); if (!cur) return;
       const t = this.track(cur);
@@ -1113,7 +1187,7 @@
     step(dir, autoplay = true, tries = 0) {
       if (!this.list.length) return;
       let p = this.pos + dir;
-      if (p >= this.order.length) { if (this.repeat === "off" && tries === 0) { this.audio.pause(); return; } p = 0; }
+      if (p >= this.order.length) { if (this.repeat === "off" && tries === 0 && !Show.musicOn()) { this.audio.pause(); return; } p = 0; }
       if (p < 0) p = this.order.length - 1;
       this.pos = p; this.load(autoplay, dir, tries);
     },
@@ -1164,7 +1238,7 @@
   $("#p-play").onclick = () => Player.toggle();
   $("#p-next").onclick = () => Player.next();
   $("#p-prev").onclick = () => Player.prev();
-  $("#p-shuffle").onclick = () => { Player.shuffle = !Player.shuffle; store.set("shuffle", Player.shuffle); if (Player.list.length) { const ci = Player.order[Player.pos]; Player.pos = Player.buildOrder(ci); } toast(T(Player.shuffle ? "shuffleOn" : "shuffleOff")); Player.updateUI(); };
+  $("#p-shuffle").onclick = () => { Player.shuffle = !Player.shuffle; Player.ordered = false; store.set("shuffle", Player.shuffle); if (Player.list.length) { const ci = Player.order[Player.pos]; Player.pos = Player.buildOrder(ci); } toast(T(Player.shuffle ? "shuffleOn" : "shuffleOff")); Player.updateUI(); };
   $("#p-repeat").onclick = () => { Player.repeat = { off: "all", all: "one", one: "off" }[Player.repeat]; store.set("repeat", Player.repeat); toast(T({ off: "repeatOff", all: "repeatAll", one: "repeatOne" }[Player.repeat])); Player.updateUI(); };
   $("#p-like").onclick = () => { const c = Player.current(); if (c) toggleLike(c.aid, c.tid); };
   $("#p-queue").onclick = (e) => { e.stopPropagation(); $("#queue").classList.toggle("open"); renderQueue(); };
