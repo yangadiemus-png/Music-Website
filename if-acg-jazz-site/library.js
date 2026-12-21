@@ -30,7 +30,7 @@ window.IFJ_LIBRARY = {
    "zh": "熟悉的旋律，另一种浪漫"
   },
   "custom": {
-   "accent": "#a855f7",
+   "accent": "#d65179",
    "base": "light"
   }
  },
@@ -64,7 +64,7 @@ window.IFJ_LIBRARY = {
      "audio": "media/audio/pfsx8gjk8.mp3",
      "audioName": "KiLLKiSS(Orchestral Ver.).wav",
      "about": {
-      "en": "",
+      "en": "If? ACG in Jazz | Vol.02 KiLLKiSS — Orchestral Ver.\nWhat if, as the crimson curtain slowly parts, what awaits us is a masquerade ball in the name of jazz?\nThe second entry in If? ACG in Jazz goes to Ave Mujica's \"KiLLKiSS.\"\nTo me, \"KiLLKiSS\" has always carried a distinct kind of theatricality—lavish yet dangerous, elegant almost to the point of madness, as if every note were confessing unspoken desires and secrets behind a mask.\nFor this arrangement, I woven elements of musical theater and opera into jazz. Through layered orchestral builds and sharper emotional shifts, I wanted to amplify the hypnotic tension already pulsing inside the original track.\nThen, as the final note falls—just as you think the curtain is about to come down—an immediate saxophone solo reignites the lingering emotion, driving the performance to one last climax.\nFor the artwork, I moved the stage from a late-night jazz lounge into a classical opera house: crimson velvet curtains, an audience tucked in the shadows, instruments waiting under the spotlights, and a mask quietly slipped off. From a backstage vantage point, I wanted to freeze the moment just before showtime—a girl gently parting the curtain and looking back with a smile, inviting you across the screen into a dream as gorgeous as it is perilous.\nOnce the mask comes off, what you see—is it really her, or just another carefully staged act?\nShh—\nThe real show has only just begun.\n\n——\nOriginal Music | Ave Mujica — \"KiLLKiSS\"\nMusic Arrangement & Generation | Suno AI\nIllustration | ComfyUI × Krea 2\nProject | If? ACG in Jazz\n\n🎷 For more tracks, artwork, and project updates, visit my music and illustration site:\nhttps:// music-website-a13.pages.dev （remove the space before “music”）\nWhat if everything sounded a little more like Jazz?\nWelcome in—the night is still young.",
       "zh": ""
      },
      "credits": {
@@ -82,6 +82,7 @@ window.IFJ_LIBRARY = {
       "Ave Mujica"
      ],
      "mv": "",
+     "mvYt": "7JD6u3xf4To",
      "mvCover": "",
      "keywords": "",
      "covers": [
@@ -120,6 +121,7 @@ window.IFJ_LIBRARY = {
       "Guitar"
      ],
      "mv": "",
+     "mvYt": "",
      "mvCover": "",
      "keywords": "",
      "covers": []
@@ -155,6 +157,7 @@ window.IFJ_LIBRARY = {
       "Strings"
      ],
      "mv": "",
+     "mvYt": "",
      "mvCover": "",
      "keywords": "",
      "covers": []
@@ -192,6 +195,7 @@ window.IFJ_LIBRARY = {
       "Ave Mujica"
      ],
      "mv": "",
+     "mvYt": "",
      "mvCover": "",
      "keywords": "",
      "covers": []
@@ -244,6 +248,7 @@ window.IFJ_LIBRARY = {
       "MyGO!!!!!"
      ],
      "mv": "",
+     "mvYt": "",
      "mvCover": "",
      "keywords": "",
      "covers": []
@@ -279,6 +284,7 @@ window.IFJ_LIBRARY = {
       "Guitar"
      ],
      "mv": "BV11VUVzDEjx",
+     "mvYt": "cmsZN7Y7Ol8",
      "mvCover": "",
      "keywords": "",
      "covers": [
@@ -317,6 +323,7 @@ window.IFJ_LIBRARY = {
       "MyGO!!!!!"
      ],
      "mv": "",
+     "mvYt": "",
      "mvCover": "",
      "keywords": "",
      "covers": []
@@ -355,6 +362,7 @@ window.IFJ_LIBRARY = {
       "MyGO!!!!!"
      ],
      "mv": "",
+     "mvYt": "",
      "mvCover": "",
      "keywords": "",
      "covers": []
@@ -390,7 +398,7 @@ window.IFJ_LIBRARY = {
      "audio": "media/audio/y31mrfs82.mp3",
      "audioName": "远航星的告别(Sax Ver.).wav",
      "about": {
-      "en": "",
+      "en": "If? ACG in Jazz | Vol.03 Farewell of the Voyaging Star — Romantic Saxophone Ver.\nWhat if longing could travel at the speed of light—how many seasons would it take to reach the star where you are?\nThe third entry in If? ACG in Jazz brings Farewell of the Voyaging Star.\nI’ve always felt that the night sky is both the most romantic and the most poignant thing in the world. The starlight we look up to tonight may have set out centuries ago—and by the time it finally crosses the years into our eyes, that distant star may already be gone.\nLonging is much the same.\n\nFor this arrangement, I set out to capture a Kenny G–inspired romance, letting a warm, soaring saxophone carry the entire piece. I wanted the melody to breathe and drift through each phrase, pouring unspoken longing, the ache of goodbye, and the quiet sorrow tucked deep inside tenderness into every note.\nSaxophone has always felt uniquely suited to farewells. It holds a warmth close to the human voice, along with a wistfulness that stops just short of words—like someone standing beneath an endless sky, softly speaking a letter that can never be mailed.\n\nFor the artwork, I placed the scene inside a near-eternal sea of stars. A crystal-clear spiral staircase stretches toward the edge of the light, with scattered shards refracting faint, shifting colors—like memories shattered by time yet still shining.\nA girl sits alone on the steps, cradling starlight in her palms. When she lowers her gaze, it’s attachment to the past; when she looks up, it’s a silent blessing for whoever has gone ahead.\n\nI hoped this bright yet solitary image could hold a gentle grief. Even across a vast universe and unbridgeable light-years, the moment we met is still worth remembering for the rest of our lives.\nAfter all, even after a star departs, the light it leaves behind stays with us for a very, very long time.\n\nSafe travels.\nMay the beauty of this moment one day become the starlight that guides you home.\n\n——\nOriginal Music |\nMusic Arrangement & Generation | Suno AI\nIllustration | ComfyUI × Krea 2\nProject | If? ACG in Jazz\n🎷 For more tracks, artwork, and project updates, visit my music and illustration site:\nhttps:// music-website-a13.pages.dev （remove the space before “music”）\nWhat if everything sounded a little more like Jazz?",
       "zh": ""
      },
      "credits": {
@@ -405,6 +413,7 @@ window.IFJ_LIBRARY = {
       "Wuthering Waves"
      ],
      "mv": "",
+     "mvYt": "wQCgHp71KXM",
      "mvCover": "",
      "keywords": "",
      "covers": [
@@ -444,6 +453,7 @@ window.IFJ_LIBRARY = {
       "Saxophone"
      ],
      "mv": "",
+     "mvYt": "",
      "mvCover": "",
      "keywords": "",
      "covers": []
@@ -495,6 +505,7 @@ window.IFJ_LIBRARY = {
       "Saxophone"
      ],
      "mv": "",
+     "mvYt": "",
      "mvCover": "",
      "keywords": "",
      "covers": [
@@ -549,6 +560,7 @@ window.IFJ_LIBRARY = {
       "Fusion Jazz"
      ],
      "mv": "",
+     "mvYt": "",
      "mvCover": "",
      "keywords": "",
      "covers": []

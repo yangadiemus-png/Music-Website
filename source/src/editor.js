@@ -379,7 +379,7 @@
         draft.albums.splice(draft.albums.indexOf(a), 1); sel = { type: "site" }; selTrack = null; renderSide(); renderPane(); refreshFlags();
       };
       $("#ed-add-track").onclick = () => {
-        const t = { id: uid(), title: { en: "", zh: "" }, original: { en: "", zh: "" }, originalArtist: "", duration: 0, audio: "", audioName: "", about: { en: "", zh: "" }, credits: { en: "", zh: "" }, lyrics: "", tags: [], mv: "", mvCover: "", keywords: "", covers: [] };
+        const t = { id: uid(), title: { en: "", zh: "" }, original: { en: "", zh: "" }, originalArtist: "", duration: 0, audio: "", audioName: "", about: { en: "", zh: "" }, credits: { en: "", zh: "" }, lyrics: "", tags: [], mv: "", mvYt: "", mvCover: "", keywords: "", covers: [] };
         a.tracks.push(t); selTrack = t.id; renderTrackList(a); renderTrack(a); refreshFlags(); renderSide();
         $("#ed-track").scrollIntoView({ behavior: "smooth", block: "start" });
       };
@@ -397,7 +397,7 @@
           <div style="min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(LA(t.title) || "Untitled track")}</div>
             <div class="muted" style="font-size:13px">${esc(LA(t.original) || "—")} · <span class="mono">${fmt(t.duration)}</span>
               ${busy.has("audio-" + t.id) ? `<span class="badge">WORKING</span>` : t.audio ? `<span class="badge ok">AUDIO</span>` : `<span class="badge warn">NO AUDIO</span>`}
-              ${LA(t.about) ? `<span class="badge ok">ABOUT</span>` : ""}${t.lyrics ? `<span class="badge ok">LYRICS</span>` : ""}${(t.covers || []).length ? `<span class="badge ok">IMG ${t.covers.length}</span>` : ""}${t.mv ? `<span class="badge ok">MV</span>` : ""}${(t.tags || []).map((g) => `<span class="badge">${esc(tagLabel(g).toUpperCase())}</span>`).join("")}</div></div>
+              ${LA(t.about) ? `<span class="badge ok">ABOUT</span>` : ""}${t.lyrics ? `<span class="badge ok">LYRICS</span>` : ""}${(t.covers || []).length ? `<span class="badge ok">IMG ${t.covers.length}</span>` : ""}${t.mv ? `<span class="badge ok">MV · B</span>` : ""}${t.mvYt ? `<span class="badge ok">MV · YT</span>` : ""}${(t.tags || []).map((g) => `<span class="badge">${esc(tagLabel(g).toUpperCase())}</span>`).join("")}</div></div>
           <div class="acts"><button class="icon-btn" data-tup="${i}" title="Move up">▲</button><button class="icon-btn" data-tdown="${i}" title="Move down">▼</button></div></div>`).join("");
       $$(".te", list).forEach((el) => el.addEventListener("click", (e) => { if (e.target.closest(".acts")) return; selTrack = selTrack === el.dataset.t ? null : el.dataset.t; renderTrackList(a); renderTrack(a); }));
       const mv = (i, d) => { const j = i + d; if (j < 0 || j >= a.tracks.length) return; [a.tracks[i], a.tracks[j]] = [a.tracks[j], a.tracks[i]]; renderTrackList(a); refreshFlags(); };
@@ -410,6 +410,12 @@
       if (/b23\.tv/i.test(v)) return `<span style="color:var(--danger)">b23.tv short links can't be read here.</span> Open it in your browser, then copy the full link from the address bar. 短链接无法识别：请先在浏览器打开，再复制地址栏里的完整链接。`;
       if (v.trim()) return `<span style="color:var(--danger)">No BV id found 没有识别到 BV 号</span> — paste the video's page link. 请粘贴视频页面的链接。`;
       return "Paste the video page link (or just the BV id). 粘贴视频页面链接，或直接填 BV 号。";
+    }
+    function ytStatus(v) {
+      const id = parseYt(v);
+      if (id) return `<span style="color:var(--ok)">✓ ${esc(id)}</span> — plays in the English interface 英文界面播放此版本`;
+      if (v.trim()) return `<span style="color:var(--danger)">No video id found 没有识别到视频编号</span> — paste the YouTube video link. 请粘贴 YouTube 视频链接。`;
+      return "Paste the YouTube video link (youtu.be/… or youtube.com/watch?v=…). 粘贴 YouTube 视频链接。";
     }
     function imagesField(t) {
       const key = "covers-" + t.id, st = busy.get(key), c = t.covers || [];
@@ -440,6 +446,10 @@
         <div class="field"><label>MV — Bilibili link 哔哩哔哩视频链接 (optional 可选)</label>
           <input type="text" id="ed-mv" value="${esc(t.mv ? mvLink(t.mv) : "")}" placeholder="https://www.bilibili.com/video/BV1…">
           <div class="hint" id="ed-mv-st">${mvStatus(t.mv ? mvLink(t.mv) : "")}</div></div>
+        <div class="field"><label>MV — YouTube link YouTube 视频链接 (optional 可选)</label>
+          <input type="text" id="ed-yt" value="${esc(t.mvYt ? ytLink(t.mvYt) : "")}" placeholder="https://youtu.be/…">
+          <div class="hint" id="ed-yt-st">${ytStatus(t.mvYt ? ytLink(t.mvYt) : "")}</div>
+          <div class="hint">Chinese interface plays the Bilibili MV, English plays YouTube; if a song has only one, both use it. 中文界面播放 B 站版，英文界面播放 YouTube 版；只填一个时两种界面都播放它。</div></div>
         ${slot("mvcover-" + t.id, { label: "MV cover MV 封面 (cropped to 16:9; optional — the song's main image or album cover is used if empty 可选，不传则用单曲主封面或专辑封面)", hasFile: !!t.mvCover, fileLabel: "MV cover ready ✓", accept: "image/png,image/jpeg,image/webp,image/gif",
           preview: t.mvCover ? `<div class="preview wide"><img class="cover wide" src="${esc(blobUrl(t.mvCover))}" alt=""></div>` : "" })}
         ${input("Search keywords 搜索关键词 — other names people might type (optional)", "keywords", t, { ph: "e.g. 孤独摇滚, Bocchi, ぼっち・ざ・ろっく" })}
@@ -469,6 +479,10 @@
       });
       $("#ed-mv").addEventListener("input", (e) => {
         t.mv = parseMv(e.target.value); $("#ed-mv-st").innerHTML = mvStatus(e.target.value); refreshFlags();
+        clearTimeout(renderTrack._t); renderTrack._t = setTimeout(() => renderTrackList(a), 300);
+      });
+      $("#ed-yt").addEventListener("input", (e) => {
+        t.mvYt = parseYt(e.target.value); $("#ed-yt-st").innerHTML = ytStatus(e.target.value); refreshFlags();
         clearTimeout(renderTrack._t); renderTrack._t = setTimeout(() => renderTrackList(a), 300);
       });
       const mp = $("[data-pickmulti]", box);

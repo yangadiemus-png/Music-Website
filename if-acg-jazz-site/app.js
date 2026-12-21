@@ -381,7 +381,7 @@
       discover: "Discover", albums: "Albums", liked: "Liked", about: "About", edit: "Edit", studio: "Studio", handle: "ACG × Jazz Covers", railText: "ACG × JAZZ — INTO THE VOID",
       lyrics: "Lyrics", aboutTrack: "About", idle: "Select a track to begin", settings: "Settings", sTheme: "Color theme", sCustom: "Your custom color", sCustomHint: "Pick any color for the Custom theme. Saved on this device.", sBase: "Background", dark: "Dark", light: "Light", sLang: "Language", sMotion: "Background motion", sMotionHint: "Moving wireframe, orbiting moons and spinning record", on: "On", off: "Off", sText: "Text size", standard: "Standard", large: "Large", sPlay: "Playback", sAutoNext: "Continue to the next track", sReset: "Reset to site defaults", sSaved: "Settings are saved on this device only.", tGold: "Black & gold", tChrome: "Black & silver", tLightgold: "Light gold", tLightsilver: "Light silver", tCustom: "Custom", siteColor: "Use the site\u2019s color", more: "More", tagged: "Tagged", noTagged: "No tracks with this tag yet.", allTags: "All tags", tags: "Tags",
       playAll: "Play all", play: "Play", pause: "Pause", latest: "Latest releases", prevAlbums: "Previous albums", nextAlbums: "More albums", allTracks: "All tracks", tracksCap: "Tracks",
-      statement: "Anime, comic & game themes, re-voiced in jazz", inArchive: "albums in the archive", tracksLabel: "tracks reimagined", runtime: "Total runtime",
+      statement: "Anime, comic & game themes, re-voiced in jazz", inArchive: "albums in the archive", tracksLabel: "tracks reimagined", runtime: "Total runtime", mvArtLabel: "MV illustrations", mvRelLabel: "MVs released", mvListTitle: "Music videos", mvListLead: "Every music video, ready to play right here. The English site plays the YouTube version when there is one.", mvSongPage: "Song page", jumpSongs: "Songs", ytLocal: "YouTube MVs can't play in a local preview (a page opened straight from your computer). They play normally on the live site.",
       tracks: "tracks", album: "Album", original: "Original", originalArtist: "Original artist", duration: "Duration", year: "Year", credits: "Credits",
       like: "Like", unlike: "Unlike", liked_toast: "Added to Liked", unliked_toast: "Removed from Liked",
       noAudio: "Audio for this track hasn't been uploaded yet", loadingAudio: "Loading song…", tapPlay: "Song ready — tap play", noLyrics: "No lyrics for this track.", noAbout: "No notes for this track yet.",
@@ -390,7 +390,7 @@
       repeatAll: "Repeat: all", repeatOne: "Repeat: one", repeatOff: "Repeat: off", shuffleOn: "Shuffle on", shuffleOff: "Shuffle off",
       notFound: "Not found", ownerOnly: "Only the owner can edit this site.", archive: "Archive", selected: "Selected works",
       search: "Search", searchPh: "Song, anime / game, artist or a lyric…", searchHint: "Search by song title, original work, artist, album, tag or a line of lyrics.", noResults: "No matches. Try another name or a shorter word.", results: "results", inLyrics: "Lyrics", albumsFound: "Albums", clear: "Clear", tryTags: "Or browse a tag",
-      playMv: "Play MV", watchOnBili: "Watch on Bilibili",
+      playMv: "Play MV", watchOnBili: "Watch on Bilibili", watchOnYt: "Watch on YouTube",
       gallery: "Gallery", latestUpdate: "Latest update", galleryTitle: "Art Gallery", galleryEmpty: "No artworks yet.", works: "works", slideshow: "Slideshow", watchMv: "MV", galleryLead: "Stills and artwork made for the music videos.",
       shPrev: "Previous image", shNext: "Next image", shPause: "Pause", shPlay: "Play", shMusicOn: "Music: on", shMusicOff: "Music: off", shPrevSong: "Previous song", shNextSong: "Next song", shExit: "Exit", shSpeed: "Speed", shRotate: "Turn your phone sideways for the best view",
     },
@@ -398,7 +398,7 @@
       discover: "发现", albums: "专辑", liked: "喜欢", about: "关于", edit: "编辑", studio: "工作室", handle: "ACG × 爵士翻奏", railText: "ACG × 爵士 — 向虚空漂流",
       lyrics: "歌词", aboutTrack: "关于", idle: "选择一首曲目开始播放", settings: "设置", sTheme: "配色", sCustom: "我的自定义颜色", sCustomHint: "任选一种颜色作为「自定义」配色，只保存在本设备上。", sBase: "背景", dark: "深色", light: "浅色", sLang: "语言", sMotion: "背景动效", sMotionHint: "流动的线框、环绕的卫星和旋转的唱片", on: "开", off: "关", sText: "文字大小", standard: "标准", large: "大", sPlay: "播放", sAutoNext: "自动播放下一首", sReset: "恢复网站默认设置", sSaved: "设置只保存在本设备上。", tGold: "黑金", tChrome: "黑银", tLightgold: "浅金", tLightsilver: "浅银", tCustom: "自定义", siteColor: "使用网站默认颜色", more: "更多", tagged: "标签", noTagged: "还没有带这个标签的曲目。", allTags: "全部标签", tags: "标签",
       playAll: "播放全部", play: "播放", pause: "暂停", latest: "最新发布", prevAlbums: "上一组专辑", nextAlbums: "更多专辑", allTracks: "全部曲目", tracksCap: "曲目",
-      statement: "把动画、漫画与游戏的旋律，重写成爵士", inArchive: "张专辑收录", tracksLabel: "首曲目重新编排", runtime: "总时长",
+      statement: "把动画、漫画与游戏的旋律，重写成爵士", inArchive: "张专辑收录", tracksLabel: "首曲目重新编排", runtime: "总时长", mvArtLabel: "张 MV 插画", mvRelLabel: "支 MV 发布", mvListTitle: "MV 作品", mvListLead: "所有 MV 都可以直接在这里播放。中文界面优先播放 B 站版本。", mvSongPage: "歌曲页", jumpSongs: "歌曲", ytLocal: "本地预览（直接在电脑上打开的页面）无法播放 YouTube MV，上线后的网站可以正常播放。",
       tracks: "首", album: "专辑", original: "原曲", originalArtist: "原唱 / 原作者", duration: "时长", year: "年份", credits: "制作人员",
       like: "喜欢", unlike: "取消喜欢", liked_toast: "已加入喜欢", unliked_toast: "已从喜欢中移除",
       noAudio: "这首曲目的音频还没有上传", loadingAudio: "正在加载歌曲…", tapPlay: "歌曲已就绪，请点击播放", noLyrics: "这首曲目暂无歌词。", noAbout: "这首曲目暂无介绍。",
@@ -407,7 +407,7 @@
       repeatAll: "循环：全部", repeatOne: "循环：单曲", repeatOff: "循环：关闭", shuffleOn: "随机播放：开", shuffleOff: "随机播放：关",
       notFound: "未找到", ownerOnly: "只有站长可以编辑本站。", archive: "档案", selected: "精选作品",
       search: "搜索", searchPh: "歌名、动画 / 游戏、歌手或一句歌词…", searchHint: "可以搜索歌名、原作、歌手、专辑、标签，或者任意一句歌词。", noResults: "没有找到匹配的曲目，换个名字或短一点的关键词试试。", results: "条结果", inLyrics: "歌词", albumsFound: "专辑", clear: "清除", tryTags: "或者按标签浏览",
-      playMv: "播放 MV", watchOnBili: "在 B 站观看",
+      playMv: "播放 MV", watchOnBili: "在 B 站观看", watchOnYt: "在 YouTube 观看",
       gallery: "画廊", latestUpdate: "最新作品", galleryTitle: "画廊", galleryEmpty: "还没有作品。", works: "幅作品", slideshow: "放映模式", watchMv: "看 MV", galleryLead: "为每首曲目的 MV 绘制的画面与插图。",
       shPrev: "上一张", shNext: "下一张", shPause: "暂停", shPlay: "播放", shMusicOn: "音乐：开", shMusicOff: "音乐：关", shPrevSong: "上一首", shNextSong: "下一首", shExit: "退出", shSpeed: "速度", shRotate: "把手机横过来观看效果更好",
     },
@@ -434,6 +434,18 @@
   // Bilibili MV: accepts a full link, a BV id or an av number; stores "BV…" or "av…"
   const parseMv = (v) => { v = String(v || "").trim(); let m = v.match(/BV[0-9A-Za-z]{10}/); if (m) return m[0]; m = v.match(/(?:^|[^a-z0-9])av(\d{1,12})(?![0-9])/i); return m ? "av" + m[1] : ""; };
   const mvLink = (id) => `https://www.bilibili.com/video/${id}/`;
+  // YouTube MV: accepts youtu.be / watch?v= / shorts / embed links or a bare 11-character id
+  const parseYt = (v) => { v = String(v || "").trim(); let m = v.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/); if (m) return m[1]; return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : ""; };
+  const ytLink = (id) => `https://www.youtube.com/watch?v=${id}`;
+  const ytEmbed = (id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+  const hasMv = (t) => !!(t && (t.mv || t.mvYt));
+  // Which MV to play: Chinese interface → Bilibili first; English interface → YouTube first (falls back to the other)
+  const mvPick = (t) => {
+    const bili = t.mv ? { kind: "bili", id: t.mv } : null, yt = t.mvYt ? { kind: "yt", id: t.mvYt } : null;
+    return lang === "zh" ? (bili || yt) : (yt || bili);
+  };
+  const mvOther = (t) => { const p = mvPick(t); if (!p) return null; return p.kind === "bili" ? (t.mvYt ? { kind: "yt", id: t.mvYt } : null) : (t.mv ? { kind: "bili", id: t.mv } : null); };
+  const mvUrl = (p) => (p.kind === "yt" ? ytLink(p.id) : mvLink(p.id));
   const mvEmbed = (id) => `https://player.bilibili.com/player.html?${id.startsWith("BV") ? "bvid=" + id : "aid=" + id.slice(2)}&page=1&autoplay=1&high_quality=1&danmaku=0`;
   const setHash = (h) => { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch {} };
   // file reference -> playable URL
@@ -487,7 +499,7 @@
       tracks: (a.tracks || []).map((t) => ({
         id: t.id || uid(), title: bi(t.title), original: bi(t.original), originalArtist: t.originalArtist || "",
         duration: t.duration || 0, audio: t.audio || "", audioName: t.audioName || "", about: bi(t.about), credits: bi(t.credits), lyrics: t.lyrics || "",
-        tags: cleanTags(t.tags), mv: parseMv(t.mv), mvCover: t.mvCover || "", keywords: t.keywords || "", covers: (Array.isArray(t.covers) ? t.covers : []).filter((x) => typeof x === "string" && x),
+        tags: cleanTags(t.tags), mv: parseMv(t.mv), mvYt: parseYt(t.mvYt), mvCover: t.mvCover || "", keywords: t.keywords || "", covers: (Array.isArray(t.covers) ? t.covers : []).filter((x) => typeof x === "string" && x),
       })),
     }));
     // Art Gallery: song images + MV covers are included automatically (album covers are not);
@@ -507,12 +519,12 @@
     const g = d.gallery, hide = new Set(g.hide), out = [], seen = new Set();
     const songOf = (tid) => { for (const a of d.albums) { const t = a.tracks.find((x) => x.id === tid); if (t) return { a, t }; } return null; };
     g.extra.forEach((x) => { const s = x.tid ? songOf(x.tid) : null; seen.add(x.src);
-      out.push({ key: x.id, src: x.src, thumb: x.thumb || x.src, extra: x, title: x.title, aid: s ? s.a.id : "", tid: s ? s.t.id : "", mv: !!(s && s.t.mv), kind: "extra" }); });
+      out.push({ key: x.id, src: x.src, thumb: x.thumb || x.src, extra: x, title: x.title, aid: s ? s.a.id : "", tid: s ? s.t.id : "", mv: !!(s && hasMv(s.t)), kind: "extra" }); });
     d.albums.forEach((a) => a.tracks.forEach((t) => {
       [...(t.mvCover ? [[t.mvCover, "mv"]] : []), ...(t.covers || []).map((c) => [c, "song"])].forEach(([src, kind]) => {
         if (seen.has(src)) return; seen.add(src);
         const hidden = hide.has(src); if (hidden && !withHidden) return;
-        out.push({ key: src, src, thumb: g.thumbs[src] || src, title: null, aid: a.id, tid: t.id, mv: !!t.mv, kind, hidden });
+        out.push({ key: src, src, thumb: g.thumbs[src] || src, title: null, aid: a.id, tid: t.id, mv: hasMv(t), kind, hidden });
       });
     }));
     if (!withHidden && g.featured) { const i = out.findIndex((x) => x.key === g.featured || x.src === g.featured); if (i > 0) out.unshift(...out.splice(i, 1)); }
@@ -597,7 +609,7 @@
     const sub = [L(t.original), t.originalArtist].filter(Boolean).join(" · ");
     return `<div class="track-row" data-ref="${esc(k)}" tabindex="0">
         <div class="no">${pad(i + 1)}</div>
-        <div class="ti"><div class="n"><span class="nt">${esc(L(t.title))}</span>${t.mv ? `<span class="mvchip">MV</span>` : ""}</div>${sub || (t.tags || []).length ? `<div class="o">${esc(sub)}${tagChips(t)}</div>` : ""}${opts.note ? opts.note(t) : ""}</div>
+        <div class="ti"><div class="n"><span class="nt">${esc(L(t.title))}</span>${hasMv(t) ? `<span class="mvchip">MV</span>` : ""}</div>${sub || (t.tags || []).length ? `<div class="o">${esc(sub)}${tagChips(t)}</div>` : ""}${opts.note ? opts.note(t) : ""}</div>
         ${opts.showAlbum ? `<div class="alb">${esc(L(a.title))}</div>` : "<div></div>"}
         <div class="dur">${fmt(t.duration)}</div>
         <div style="display:flex;align-items:center;padding-right:6px">
@@ -606,6 +618,18 @@
         </div></div>`;
   }
   const trackList = (refs, opts) => `<div class="tracks">${refs.map((r, i) => trackRow(r.aid, findTrack(r.aid, r.tid), i, opts)).join("")}</div>`;
+  // All tracks, grouped by album: a narrow side column shows each album's cover (sticky while its songs scroll by)
+  function groupedTrackList(refs) {
+    let n = 0; const groups = [];
+    refs.forEach((r) => { const g = groups[groups.length - 1]; if (g && g.aid === r.aid) g.refs.push(r); else groups.push({ aid: r.aid, refs: [r] }); });
+    return `<div class="tgroups">${groups.map((g) => {
+      const a = findAlbum(g.aid), total = g.refs.reduce((s2, r) => s2 + ((findTrack(r.aid, r.tid) || {}).duration || 0), 0);
+      return `<div class="tgroup"><a class="tg-side" href="#album-${esc(a.id)}" aria-label="${esc(L(a.title))}">
+          <span class="tg-cover">${coverHTML(a)}</span>
+          <span class="tg-meta"><span class="tg-name">${esc(L(a.title))}</span><span class="micro dim">${esc(a.year || "----")} · ${g.refs.length} ${lang === "zh" ? "首" : "TRK"} · ${fmt(total)}</span></span></a>
+        <div class="tracks">${g.refs.map((r) => trackRow(r.aid, findTrack(r.aid, r.tid), n++, {})).join("")}</div></div>`;
+    }).join("")}</div>`;
+  }
   function bindTrackList(root, refs) {
     $$(".track-row[data-ref]", root).forEach((row) => {
       const [aid, tid] = row.dataset.ref.split("/");
@@ -641,7 +665,8 @@
   function parseRoute() {
     const h = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (!h || h === "home") return { name: "discover" };
-    if (["albums", "liked", "about", "gallery"].includes(h)) return { name: h };
+    if (h === "tracks") return { name: "discover", jump: "all-tracks" };
+    if (["albums", "liked", "about", "gallery", "mv"].includes(h)) return { name: h };
     if (h === "edit" || h === "studio") return { name: "edit" };
     if (h.startsWith("album-")) return { name: "album", aid: h.slice(6) };
     if (h.startsWith("tag-")) return { name: "tag", tag: h.slice(4) };
@@ -649,6 +674,10 @@
     if (h.startsWith("song-")) { const tid = h.slice(5); const a = albumOfTrack(tid); return a ? { name: "album", aid: a.id, tid } : { name: "discover" }; }
     return { name: "discover" };
   }
+  // Quick-jump row for the visual pages (MV, gallery): songs · gallery · MV, current page highlighted
+  const jumprow = (cur, more = true) => `<div class="microrow">${[["tracks", T("jumpSongs")], ["gallery", T("gallery")], ["mv", "MV"]]
+      .map(([k, label]) => `<a class="micro ${k === cur ? "on" : ""}" href="#${k}">${esc(label)}</a>`).join("")}
+      ${more ? `<a class="micro" href="#about">${T("more")}</a>` : ""}</div>`;
   const microrow = () => {
     const curTag = route.name === "tag" ? String(route.tag).toLowerCase() : "";
     return `<div class="microrow">${CATS.map((c) => `<a class="micro" href="#${tagHash(c.key)}" ${curTag === c.key ? 'style="color:var(--accent)"' : ""}>${c.label}</a>`).join("")}
@@ -711,7 +740,7 @@
     const statement = L(s.statement) || T("statement");
     view.innerHTML = `
       <section class="block hero">
-        ${microrow()}
+        ${jumprow("")}
         <div class="art">${INSTR}</div>
         <div class="rule">${G}${G}</div>
         <h1>${titleHTML}</h1>
@@ -723,19 +752,24 @@
       </section>
       <section class="block split">
         <div class="statement">
-          ${microrow()}
+          ${jumprow("")}
           <span class="circle"></span>
           <h2>${esc(statement)}</h2>
           <div class="foot"><div class="rule">${G}</div><p>${esc((L(s.about) || "").slice(0, 220))}${(L(s.about) || "").length > 220 ? "…" : ""}</p></div>
         </div>
         <div class="cols">
           <div class="col g1">
-            <div class="stat"><div class="big">${pad(DATA.albums.length)}</div><div class="rule">${G}</div><p>${T("inArchive")}</p></div>
-            <div class="frame"><span class="label">${T("runtime")}</span><div class="big accent" style="font-size:clamp(26px,3vw,40px)">${fmt(total)}</div></div>
+            <a class="stat stat-link" href="#albums"><div class="big">${pad(DATA.albums.length)}</div><div class="rule">${G}</div><p>${T("inArchive")} ${SVG.arrow}</p></a>
+            <a class="frame stat-link" href="#home" data-jump="all-tracks"><span class="label">${T("runtime")}</span><div class="big accent" style="font-size:clamp(26px,3vw,40px)">${fmt(total)}</div></a>
           </div>
           <div class="col g2">
             <div class="rule">${G}</div>
-            <div class="stat"><div class="big">${pad(refs.length)}</div><div class="rule">${G}</div><p>${T("tracksLabel")}</p></div>
+            <a class="stat stat-link mid" href="#gallery"><div class="big">${pad(galleryItems().length)}</div><div class="rule">${G}</div><p>${T("mvArtLabel")} ${SVG.arrow}</p></a>
+            <a class="stat stat-link" href="#home" data-jump="all-tracks"><div class="big">${pad(refs.length)}</div><div class="rule">${G}</div><p>${T("tracksLabel")} ${SVG.arrow}</p></a>
+          </div>
+          <div class="col g3">
+            <a class="stat stat-link" href="#mv"><div class="big">${pad(DATA.albums.reduce((n, a) => n + a.tracks.filter(hasMv).length, 0))}</div><div class="rule">${G}</div><p>${T("mvRelLabel")} ${SVG.arrow}</p></a>
+            <div class="rule">${G}</div>
           </div>
         </div>
       </section>
@@ -747,10 +781,10 @@
         </div></div>
       <div class="album-rail-wrap"><div class="album-rail" id="album-rail" tabindex="0" aria-label="${T("latest")}">${DATA.albums.map(albumCard).join("")}</div>
         <div class="rail-bar" aria-hidden="true"><i id="rail-thumb"></i></div></div>` : ""}
-      <section class="block ttable" style="margin-top:26px">
-        <div class="lead"><span class="micro">03 <span class="dim">· ${T("tracksCap")}</span></span><h2>${T("allTracks")}</h2>
+      <section class="block ttable" id="all-tracks" style="margin-top:26px">
+        <div class="lead">${jumprow("tracks", false)}<span class="micro">03 <span class="dim">· ${T("tracksCap")}</span></span><h2>${T("allTracks")}</h2>
           ${refs.length ? `<div><button class="btn primary" id="all-play">${SVG.play} ${T("playAll")}</button></div>` : ""}</div>
-        <div class="rows">${refs.length ? trackList(refs, { showAlbum: true }) : `<div class="empty">${T("emptyAlbums")}</div>`}</div>
+        <div class="rows">${refs.length ? groupedTrackList(refs) : `<div class="empty">${T("emptyAlbums")}</div>`}</div>
       </section>`;
     setupRail($("#album-rail"));
     const hp = $("#hero-play"); if (hp) hp.onclick = () => Player.playList(refs, 0);
@@ -758,7 +792,7 @@
     bindAlbumCards(view); bindTrackList(view, refs);
   }
   function renderAlbums() {
-    view.innerHTML = `<section class="block block-pad">${microrow()}
+    view.innerHTML = `<section class="block block-pad">${jumprow("")}
         <div class="sect" style="margin:40px 0 0"><h2><span class="idx">//</span>${T("archive")}</h2><span class="micro dim">${DATA.albums.length} ${lang === "zh" ? "张" : "albums"}</span></div></section>
       ${DATA.albums.length ? `<div class="album-grid">${DATA.albums.map(albumCard).join("")}</div>` : `<div class="block empty">${T("emptyAlbums")}</div>`}`;
     bindAlbumCards(view);
@@ -771,7 +805,7 @@
     const total = a.tracks.reduce((x, t) => x + (t.duration || 0), 0);
     view.innerHTML = `
       <a class="back-link" href="#albums">${SVG.back} ${T("back")}</a>
-      <section class="block block-pad">${microrow()}
+      <section class="block block-pad">${jumprow("")}
         <div class="album-head" style="margin-top:26px">${coverHTML(a)}
           <div>
             <div class="micro">No. ${pad(i + 1)} <span class="dim">· ${esc(a.year || "----")} · ${a.tracks.length} ${T("tracks")} · ${fmt(total)}</span></div>
@@ -812,6 +846,33 @@
     const tp = $("#tag-play"); if (tp) tp.onclick = () => Player.playList(refs, 0);
     bindTrackList(view, refs);
   }
+  // MV wall: every song with an MV as a 16:9 card that plays in place (Bilibili or YouTube, by interface language)
+  function renderMvList() {
+    const list = DATA.albums.flatMap((a) => a.tracks.filter(hasMv).map((t) => ({ a, t })));
+    const plats = (t) => [t.mv ? "Bilibili" : "", t.mvYt ? "YouTube" : ""].filter(Boolean);
+    const card = ({ a, t }, n) => `<article class="mv-card">
+        ${mvBlock(a, t)}
+        <div class="mv-cap">
+          <div class="mv-cap-t"><span class="micro dim">No. ${pad(n + 1)}</span><b>${esc(L(t.title))}</b>
+            <span class="o">${esc([L(t.original), t.originalArtist].filter(Boolean).join(" · "))}</span></div>
+          <div class="mv-cap-r"><span class="mv-plats">${plats(t).map((x) => `<span class="mvchip">${x}</span>`).join("")}</span>
+            <a class="btn ghost mv-song" href="#song-${esc(t.id)}">${T("mvSongPage")} ${SVG.arrow}</a></div>
+        </div></article>`;
+    view.innerHTML = `<section class="block block-pad">${jumprow("mv")}
+        <div class="sect gal-head" style="margin:40px 0 0"><h2><span class="idx">//</span>${T("mvListTitle")}</h2>
+          <span class="micro dim">${list.length} MV</span></div>
+        <p class="muted gal-lead">${T("mvListLead")}</p></section>
+      ${list.length ? `<section class="mv-wall ${list.length === 1 ? "solo" : ""}">${list.map(card).join("")}</section>` : `<div class="block empty">${T("galleryEmpty")}</div>`}`;
+  }
+  // Home stats that jump to a section of the home page
+  document.addEventListener("click", (e) => {
+    // already on the home page: "Songs" (#tracks) scrolls smoothly instead of re-rendering
+    const t = e.target.closest('a[href="#tracks"]');
+    if (t && route.name === "discover" && document.getElementById("all-tracks")) { e.preventDefault(); document.getElementById("all-tracks").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const j = e.target.closest("[data-jump]"); if (!j) return;
+    const el = document.getElementById(j.dataset.jump); if (!el) return;
+    e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   // ===================== search =====================
   // Folds full-width / case / punctuation so "killkiss", "ＭｙＧＯ" or "迷星叫" all match.
   const fold = (v) => String(v || "").normalize("NFKC").toLowerCase().replace(/[\s·・\-_:：'’"“”!！?？.,，、。()（）\[\]【】「」『』~〜/|]+/g, " ").trim();
@@ -851,7 +912,7 @@
     return { terms, tracks, albums };
   }
   function renderSearch(q) {
-    view.innerHTML = `<section class="block block-pad search-page">${microrow()}
+    view.innerHTML = `<section class="block block-pad search-page">${jumprow("")}
         <div class="sect" style="margin:40px 0 18px"><h2><span class="idx">//</span>${T("search")}</h2></div>
         <div class="search-box">${SVG.search}<input type="search" id="search-in" value="${esc(q)}" placeholder="${esc(T("searchPh"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="${T("search")}">
           <button class="icon-btn" id="search-clear" aria-label="${T("clear")}" ${q ? "" : "hidden"}>${SVG.close}</button></div>
@@ -909,7 +970,7 @@
     const tile = (it, n) => { const c = galCaption(it);
       return `<button class="gal-tile" data-gi="${n}" aria-label="${esc(c.title || "Artwork")}"><img src="${esc(blobUrl(it.thumb))}" alt="" loading="lazy">
         <span class="gal-cap"><b>${esc(c.title)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ""}</span>${it.mv ? `<span class="mvchip gal-mv">MV</span>` : ""}</button>`; };
-    view.innerHTML = `<section class="block block-pad">${microrow()}
+    view.innerHTML = `<section class="block block-pad">${jumprow("gallery")}
         <div class="sect gal-head" style="margin:40px 0 0"><h2><span class="idx">//</span>${T("galleryTitle")}</h2>
           <span class="micro dim">${items.length} ${T("works")}</span>
           ${items.length ? `<button class="btn primary" id="gal-show">${SVG.play} ${T("slideshow")}</button>` : ""}</div>
@@ -1137,7 +1198,7 @@
 
   function renderAbout() {
     const s = DATA.site; const links = s.links.filter((l) => l && /^https?:\/\//.test(l.url || ""));
-    view.innerHTML = `<section class="block block-pad about-page">${microrow()}
+    view.innerHTML = `<section class="block block-pad about-page">${jumprow("")}
         <h1>${esc(s.title)}</h1><div class="rule" style="margin-bottom:22px">${G}${G}</div>
         <div class="prose">${prose(L(s.about))}</div>
         ${links.length ? `<div class="links">${links.map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || l.url)} ${SVG.arrow}</a>`).join("")}</div>` : ""}
@@ -1149,7 +1210,7 @@
     if (route.name !== "edit") DATA = LIB;
     $$("[data-nav]").forEach((n) => n.classList.toggle("active", n.dataset.nav === route.name || (route.name === "album" && n.dataset.nav === "albums")));
     if (route.name === "edit") { Editor.render(); return; }
-    if (route.name === "discover") renderDiscover();
+    if (route.name === "discover") { renderDiscover(); if (route.jump) requestAnimationFrame(() => { const el = document.getElementById(route.jump); if (el) el.scrollIntoView({ block: "start" }); }); }
     else if (route.name === "albums") renderAlbums();
     else if (route.name === "album") renderAlbum(route.aid);
     else if (route.name === "liked") renderLiked();
@@ -1157,6 +1218,7 @@
     else if (route.name === "tag") renderTag(route.tag);
     else if (route.name === "search") renderSearch(route.q);
     else if (route.name === "gallery") renderGallery();
+    else if (route.name === "mv") renderMvList();
     if (route.name === "album" && route.tid && findTrack(route.aid, route.tid)) openDrawer(route.aid, route.tid, null, true);
     else closeDrawer(true);
     applySiteTitle();
@@ -1181,13 +1243,14 @@
   function mvBlock(a, t) {
     const cr = (t.covers && t.covers[0]) || a.cover; const cov = cr ? esc(blobUrl(cr)) : "";
     const art = t.mvCover ? `<img class="mv-img" src="${esc(blobUrl(t.mvCover))}" alt="">`
-      : cov ? `<img class="mv-blur" src="${cov}" alt=""><img class="mv-sq" src="${cov}" alt="">` : "";
-    return `<div class="mv-block"><div class="mv-frame" data-mv="${esc(t.mv)}">${art}
+      : cov ? `<img class="mv-blur" src="${cov}" alt=""><img class="mv-sq" src="${cov}" alt="" onload="if(Math.abs(this.naturalWidth/this.naturalHeight-16/9)<0.12)this.classList.add('fill')">` : "";
+    const p = mvPick(t), o = mvOther(t), lbl = (x) => T(x.kind === "yt" ? "watchOnYt" : "watchOnBili");
+    return `<div class="mv-block"><div class="mv-frame" data-mv="${esc(p.kind + ":" + p.id)}">${art}
         <button class="mv-play" data-mvplay><span class="mv-btn">${SVG.play}</span><span class="micro">${T("playMv")}</span></button></div>
-      <a class="mv-link" href="${esc(mvLink(t.mv))}" target="_blank" rel="noopener">${T("watchOnBili")} ${SVG.ext}</a></div>`;
+      <div class="mv-links"><a class="mv-link" href="${esc(mvUrl(p))}" target="_blank" rel="noopener">${lbl(p)} ${SVG.ext}</a>${o ? `<a class="mv-link alt" href="${esc(mvUrl(o))}" target="_blank" rel="noopener">${lbl(o)} ${SVG.ext}</a>` : ""}</div></div>`;
   }
   // Drawer media: MV (if any) + the song's images, with a thumbnail strip and a full-screen viewer
-  function mediaItems(t) { return [...(t.mv ? [{ mv: true }] : []), ...(t.covers || []).map((src) => ({ src }))]; }
+  function mediaItems(t) { return [...(hasMv(t) ? [{ mv: true }] : []), ...(t.covers || []).map((src) => ({ src }))]; }
   function mediaMain(a, t, it) {
     if (it.mv) return mvBlock(a, t);
     const u = esc(blobUrl(it.src)), zi = (t.covers || []).indexOf(it.src);
@@ -1228,7 +1291,7 @@
         ${list.length > 1 ? `<button class="icon-btn lb-nav prev" data-lbp aria-label="${T("shPrev")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 6-6 6 6 6"/></svg></button>
         <button class="icon-btn lb-nav next" data-lbn aria-label="${T("shNext")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></button>` : ""}
         ${c && (c.title || opts.slideshow) ? `<div class="lb-cap"><div class="lb-t"><div class="micro">${list.length > 1 ? `${pad(i + 1)} / ${pad(list.length)}` : ""}</div><b>${esc(c.title)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ""}</div>
-          <div class="lb-acts">${c.t ? `<button class="btn primary" data-lbplay></button>` : ""}${c.t && c.t.mv ? `<button class="btn" data-lbmv>${T("watchMv")}</button>` : ""}${opts.slideshow ? `<button class="btn" data-lbshow>${T("slideshow")}</button>` : ""}</div></div>`
+          <div class="lb-acts">${c.t ? `<button class="btn primary" data-lbplay></button>` : ""}${c.t && hasMv(c.t) ? `<button class="btn" data-lbmv>${T("watchMv")}</button>` : ""}${opts.slideshow ? `<button class="btn" data-lbshow>${T("slideshow")}</button>` : ""}</div></div>`
           : list.length > 1 ? `<div class="lb-count micro">${i + 1} / ${list.length}</div>` : ""}`;
       [list[i + 1], list[i - 1]].forEach((n) => { if (n) { const im = new Image(); im.src = blobUrl(n.src); } });
       syncPlay();
@@ -1269,9 +1332,16 @@
   const MV = {
     start(f) {
       if (!f || f.classList.contains("live")) return;
+      this.stop();
       f._idle = f.innerHTML; f.classList.add("live");
       Player.audio.pause();
-      f.innerHTML = `<iframe src="${esc(mvEmbed(f.dataset.mv))}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen scrolling="no" frameborder="0" title="MV"></iframe>`;
+      const v = f.dataset.mv, yt = v.startsWith("yt:"), id = v.replace(/^(yt|bili):/, "");
+      // YouTube refuses to play inside a page opened straight from the computer (file://, no referrer → "Error 153")
+      if (yt && location.protocol === "file:") {
+        f.innerHTML = `<div class="mv-local"><p>${T("ytLocal")}</p><a class="btn primary" href="${esc(ytLink(id))}" target="_blank" rel="noopener">${T("watchOnYt")} ${SVG.ext}</a></div>`;
+        return;
+      }
+      f.innerHTML = `<iframe src="${esc(yt ? ytEmbed(id) : mvEmbed(id))}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen scrolling="no" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" title="MV"></iframe>`;
     },
     stop() { $$(".mv-frame.live").forEach((f) => { f.classList.remove("live"); f.innerHTML = f._idle || ""; }); },
   };
@@ -1969,7 +2039,7 @@
         draft.albums.splice(draft.albums.indexOf(a), 1); sel = { type: "site" }; selTrack = null; renderSide(); renderPane(); refreshFlags();
       };
       $("#ed-add-track").onclick = () => {
-        const t = { id: uid(), title: { en: "", zh: "" }, original: { en: "", zh: "" }, originalArtist: "", duration: 0, audio: "", audioName: "", about: { en: "", zh: "" }, credits: { en: "", zh: "" }, lyrics: "", tags: [], mv: "", mvCover: "", keywords: "", covers: [] };
+        const t = { id: uid(), title: { en: "", zh: "" }, original: { en: "", zh: "" }, originalArtist: "", duration: 0, audio: "", audioName: "", about: { en: "", zh: "" }, credits: { en: "", zh: "" }, lyrics: "", tags: [], mv: "", mvYt: "", mvCover: "", keywords: "", covers: [] };
         a.tracks.push(t); selTrack = t.id; renderTrackList(a); renderTrack(a); refreshFlags(); renderSide();
         $("#ed-track").scrollIntoView({ behavior: "smooth", block: "start" });
       };
@@ -1987,7 +2057,7 @@
           <div style="min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(LA(t.title) || "Untitled track")}</div>
             <div class="muted" style="font-size:13px">${esc(LA(t.original) || "—")} · <span class="mono">${fmt(t.duration)}</span>
               ${busy.has("audio-" + t.id) ? `<span class="badge">WORKING</span>` : t.audio ? `<span class="badge ok">AUDIO</span>` : `<span class="badge warn">NO AUDIO</span>`}
-              ${LA(t.about) ? `<span class="badge ok">ABOUT</span>` : ""}${t.lyrics ? `<span class="badge ok">LYRICS</span>` : ""}${(t.covers || []).length ? `<span class="badge ok">IMG ${t.covers.length}</span>` : ""}${t.mv ? `<span class="badge ok">MV</span>` : ""}${(t.tags || []).map((g) => `<span class="badge">${esc(tagLabel(g).toUpperCase())}</span>`).join("")}</div></div>
+              ${LA(t.about) ? `<span class="badge ok">ABOUT</span>` : ""}${t.lyrics ? `<span class="badge ok">LYRICS</span>` : ""}${(t.covers || []).length ? `<span class="badge ok">IMG ${t.covers.length}</span>` : ""}${t.mv ? `<span class="badge ok">MV · B</span>` : ""}${t.mvYt ? `<span class="badge ok">MV · YT</span>` : ""}${(t.tags || []).map((g) => `<span class="badge">${esc(tagLabel(g).toUpperCase())}</span>`).join("")}</div></div>
           <div class="acts"><button class="icon-btn" data-tup="${i}" title="Move up">▲</button><button class="icon-btn" data-tdown="${i}" title="Move down">▼</button></div></div>`).join("");
       $$(".te", list).forEach((el) => el.addEventListener("click", (e) => { if (e.target.closest(".acts")) return; selTrack = selTrack === el.dataset.t ? null : el.dataset.t; renderTrackList(a); renderTrack(a); }));
       const mv = (i, d) => { const j = i + d; if (j < 0 || j >= a.tracks.length) return; [a.tracks[i], a.tracks[j]] = [a.tracks[j], a.tracks[i]]; renderTrackList(a); refreshFlags(); };
@@ -2000,6 +2070,12 @@
       if (/b23\.tv/i.test(v)) return `<span style="color:var(--danger)">b23.tv short links can't be read here.</span> Open it in your browser, then copy the full link from the address bar. 短链接无法识别：请先在浏览器打开，再复制地址栏里的完整链接。`;
       if (v.trim()) return `<span style="color:var(--danger)">No BV id found 没有识别到 BV 号</span> — paste the video's page link. 请粘贴视频页面的链接。`;
       return "Paste the video page link (or just the BV id). 粘贴视频页面链接，或直接填 BV 号。";
+    }
+    function ytStatus(v) {
+      const id = parseYt(v);
+      if (id) return `<span style="color:var(--ok)">✓ ${esc(id)}</span> — plays in the English interface 英文界面播放此版本`;
+      if (v.trim()) return `<span style="color:var(--danger)">No video id found 没有识别到视频编号</span> — paste the YouTube video link. 请粘贴 YouTube 视频链接。`;
+      return "Paste the YouTube video link (youtu.be/… or youtube.com/watch?v=…). 粘贴 YouTube 视频链接。";
     }
     function imagesField(t) {
       const key = "covers-" + t.id, st = busy.get(key), c = t.covers || [];
@@ -2030,6 +2106,10 @@
         <div class="field"><label>MV — Bilibili link 哔哩哔哩视频链接 (optional 可选)</label>
           <input type="text" id="ed-mv" value="${esc(t.mv ? mvLink(t.mv) : "")}" placeholder="https://www.bilibili.com/video/BV1…">
           <div class="hint" id="ed-mv-st">${mvStatus(t.mv ? mvLink(t.mv) : "")}</div></div>
+        <div class="field"><label>MV — YouTube link YouTube 视频链接 (optional 可选)</label>
+          <input type="text" id="ed-yt" value="${esc(t.mvYt ? ytLink(t.mvYt) : "")}" placeholder="https://youtu.be/…">
+          <div class="hint" id="ed-yt-st">${ytStatus(t.mvYt ? ytLink(t.mvYt) : "")}</div>
+          <div class="hint">Chinese interface plays the Bilibili MV, English plays YouTube; if a song has only one, both use it. 中文界面播放 B 站版，英文界面播放 YouTube 版；只填一个时两种界面都播放它。</div></div>
         ${slot("mvcover-" + t.id, { label: "MV cover MV 封面 (cropped to 16:9; optional — the song's main image or album cover is used if empty 可选，不传则用单曲主封面或专辑封面)", hasFile: !!t.mvCover, fileLabel: "MV cover ready ✓", accept: "image/png,image/jpeg,image/webp,image/gif",
           preview: t.mvCover ? `<div class="preview wide"><img class="cover wide" src="${esc(blobUrl(t.mvCover))}" alt=""></div>` : "" })}
         ${input("Search keywords 搜索关键词 — other names people might type (optional)", "keywords", t, { ph: "e.g. 孤独摇滚, Bocchi, ぼっち・ざ・ろっく" })}
@@ -2059,6 +2139,10 @@
       });
       $("#ed-mv").addEventListener("input", (e) => {
         t.mv = parseMv(e.target.value); $("#ed-mv-st").innerHTML = mvStatus(e.target.value); refreshFlags();
+        clearTimeout(renderTrack._t); renderTrack._t = setTimeout(() => renderTrackList(a), 300);
+      });
+      $("#ed-yt").addEventListener("input", (e) => {
+        t.mvYt = parseYt(e.target.value); $("#ed-yt-st").innerHTML = ytStatus(e.target.value); refreshFlags();
         clearTimeout(renderTrack._t); renderTrack._t = setTimeout(() => renderTrackList(a), 300);
       });
       const mp = $("[data-pickmulti]", box);

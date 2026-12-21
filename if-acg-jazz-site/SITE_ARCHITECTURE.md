@@ -2,7 +2,7 @@
 
 **[English](#english) | [中文](#中文)**
 
-*Last updated: 2026‑12‑20 (v2.2.0)*
+*Last updated: 2026‑12‑20 (v2.3.0)*
 
 ---
 
@@ -16,7 +16,7 @@ Version numbers follow the site's own scheme, `major.minor.patch`:
 - **0.x.0, minor:** bug fixes and small changes
 - **0.0.x, patch:** new songs added
 
-The current version is **v2.2.0** (2026‑12‑20). Earlier releases were Update 1.0.1 – 1.4.1, v2.0.0 and v2.1.0.
+The current version is **v2.3.0** (2026‑12‑20). Earlier releases were Update 1.0.1 – 1.4.1, v2.0.0, v2.1.0 and v2.2.0.
 
 ### Hosting
 - **Main site:** GitHub repo `yangadiemus-png/Music-Website` → Cloudflare Pages, output directory `if-acg-jazz-site`, no build command. Pushing to GitHub redeploys automatically.
@@ -50,12 +50,13 @@ The current version is **v2.2.0** (2026‑12‑20). Earlier releases were Update
   albums: [ { id, title{en,zh}, artist, year, cover, description{en,zh},
               tracks: [ { id, title{en,zh}, original{en,zh}, originalArtist, duration,
                           audio, audioName, about{en,zh}, credits{en,zh}, lyrics, tags[],
-                          mv, mvCover, covers[], keywords } ] } ],
+                          mv, mvYt, mvCover, covers[], keywords } ] } ],
   gallery: { extra[{id, src, thumb, title{en,zh}, tid}], hide[], thumbs{}, featured }
 }
 ```
 - **Ids** are random strings stored in the data. They don't change when a song is renamed or moved, so they are safe keys for the planned play‑count backend.
 - **`mv`**: Bilibili video id (`BV…` or `av…`), parsed from whatever link is pasted into the Studio.
+- **`mvYt`**: YouTube video id (11 characters), parsed from a youtu.be / watch?v= / shorts link pasted into the Studio.
 - **`mvCover`**: optional 16:9 image shown before the MV loads. It falls back to the song's first image, then the album cover.
 - **`covers`**: the song's images (original ratio, up to 1920 px). `covers[0]` is the song's own cover in the player, the Now Playing view and the lock screen.
 - **`keywords`**: extra search terms (other names, translations).
@@ -68,10 +69,12 @@ The current version is **v2.2.0** (2026‑12‑20). Earlier releases were Update
 ### Routes (hash URLs)
 | Route | View |
 |---|---|
-| `#home` | Discover (hero, album rail, all tracks) |
+| `#home` | Discover (hero, stats, album rail, all tracks grouped by album) |
+| `#tracks` | Discover, scrolled to All tracks |
 | `#albums`, `#album-<id>` | Album grid / album page |
 | `#song-<trackId>` | Album page with the song panel open |
 | `#gallery` | Art Gallery |
+| `#mv` | MV wall: every MV as a 16:9 card that plays in place |
 | `#search`, `#search-<query>` | Search |
 | `#tag-<tag>` | Songs with a tag |
 | `#liked`, `#about` | Liked list / About page |
@@ -81,7 +84,11 @@ The current version is **v2.2.0** (2026‑12‑20). Earlier releases were Update
 - **Gallery contents:** every song's `covers` and `mvCover`, plus `gallery.extra`. Album covers are excluded on purpose (they are official art). Order: standalone works, then songs in album order; the featured image goes first.
 - **Gallery layout:** hero image + 16:9 grid (3 / 2 / 1 columns). The grid uses thumbnails; the viewer loads full images.
 - **Slideshow:** static frames (10 / 15 / 30 s each, default 15) on a `<canvas>`, changing with a dip to black (0.65 s fade out, 0.18 s black, 0.75 s fade in; the first image just fades up from black). With music on, images are grouped by song, songs play in gallery order (`Player.playList(refs, i, ordered=true)` ignores shuffle), the show follows the player, and it loops back to the first song after the last one even when repeat is off. With music off, it cycles through all images.
-- **MV:** a click‑to‑load iframe (`player.bilibili.com`). MV playback and site audio pause each other.
+- **MV:** a click‑to‑load iframe. The Chinese interface plays the Bilibili version (`player.bilibili.com`), the English interface plays the YouTube version (`youtube-nocookie.com`); a song with only one uses it in both. When both exist, a link to the other platform is shown too. MV playback and site audio pause each other, and only one MV plays at a time. YouTube needs the page's address as a referrer (otherwise "Error 153"): `if-acg-jazz-site/_headers` sets `Referrer-Policy: strict-origin-when-cross-origin` on Cloudflare, and a page opened straight from the computer (`file://`) shows a note with a YouTube link instead of the player. Without an `mvCover`, the song's first image is shown at its real shape (near‑16:9 images fill the frame; square or tall ones sit on a blurred background).
+- **MV wall (`#mv`):** one 16:9 card per MV (2–3 per row on desktop, 1 on phones; a single MV gets one narrower card). Each card plays in place and shows the title, original work, platform tags and a link to the song page.
+- **Quick‑jump row:** every page header (home hero, home statement, All tracks, albums, album page, gallery, MV, search, about) shows Songs (`#tracks`) · Gallery · MV, highlighting the current section. On the home page, Songs scrolls smoothly to All tracks. Only tag pages (`#tag-…`) keep BAND / ANIME / GAMES, for moving between tags.
+- **Home stats:** albums, total runtime, MV illustrations (= gallery items, links to `#gallery`), tracks, and MVs released (songs with `mv` or `mvYt`). Three staggered columns; the MV column uses the theme accent colour. Every stat is a link with a hover glow: albums → `#albums`, runtime and tracks → scroll to `#all-tracks`, MV illustrations → `#gallery`, MVs → `#mv`.
+- **All tracks:** grouped by album. Each album is a panel (`--gray-1`) with a cover column (`--gray-2`) on the left that links to the album; groups are spaced apart. Numbering stays continuous (01–n). Each album's first song keeps the dark number block (softened in light themes with `color-mix`). On phones the cover column becomes a header row above the songs.
 - **Search:** runs in the browser over `library.js` (no server). Text is normalized with NFKC, lowercased and stripped of punctuation.
 - **Visitor data** (theme, language, liked songs, settings) lives in the visitor's `localStorage` only.
 
@@ -103,7 +110,7 @@ The current version is **v2.2.0** (2026‑12‑20). Earlier releases were Update
 - **0.x.0 小版本：** 修复 bug 和小改动
 - **0.0.x 补丁：** 添加曲目
 
-当前版本 **v2.2.0**（2026‑12‑20）。之前的版本为 Update 1.0.1 – 1.4.1、v2.0.0 和 v2.1.0。
+当前版本 **v2.3.0**（2026‑12‑20）。之前的版本为 Update 1.0.1 – 1.4.1、v2.0.0、v2.1.0 和 v2.2.0。
 
 ### 托管
 - **主站：** GitHub 仓库 `yangadiemus-png/Music-Website` → Cloudflare Pages，输出目录 `if-acg-jazz-site`，不填构建命令。推送到 GitHub 后自动重新部署。
@@ -137,12 +144,13 @@ The current version is **v2.2.0** (2026‑12‑20). Earlier releases were Update
   albums: [ { id, title{en,zh}, artist, year, cover, description{en,zh},
               tracks: [ { id, title{en,zh}, original{en,zh}, originalArtist, duration,
                           audio, audioName, about{en,zh}, credits{en,zh}, lyrics, tags[],
-                          mv, mvCover, covers[], keywords } ] } ],
+                          mv, mvYt, mvCover, covers[], keywords } ] } ],
   gallery: { extra[{id, src, thumb, title{en,zh}, tid}], hide[], thumbs{}, featured }
 }
 ```
 - **id** 是存在数据里的随机字符串，歌曲改名或调整顺序都不会变，适合作为计划中的播放量后端的键。
 - **`mv`**：B 站视频编号（`BV…` 或 `av…`），由工作室从粘贴的链接中提取。
+- **`mvYt`**：YouTube 视频编号（11 位），由工作室从粘贴的 youtu.be / watch?v= / shorts 链接中提取。
 - **`mvCover`**：MV 加载前显示的 16:9 封面，可选；没有时依次使用歌曲的第一张图、专辑封面。
 - **`covers`**：歌曲的图片（保留原比例，最长边 1920 像素）。`covers[0]` 是这首歌自己的封面，用于播放器、全屏播放页和手机锁屏。
 - **`keywords`**：额外的搜索关键词（别名、译名）。
@@ -155,10 +163,12 @@ The current version is **v2.2.0** (2026‑12‑20). Earlier releases were Update
 ### 页面路由（网址 #）
 | 路由 | 页面 |
 |---|---|
-| `#home` | 发现页（首屏、专辑横栏、全部曲目） |
+| `#home` | 发现页（首屏、统计、专辑横栏、按专辑分组的全部曲目） |
+| `#tracks` | 发现页，直接滚动到全部曲目 |
 | `#albums`、`#album-<id>` | 专辑网格 / 专辑页 |
 | `#song-<曲目id>` | 专辑页并打开歌曲面板 |
 | `#gallery` | 画廊 |
+| `#mv` | MV 作品墙：每支 MV 一张 16:9 卡片，可直接播放 |
 | `#search`、`#search-<关键词>` | 搜索 |
 | `#tag-<标签>` | 某个标签下的歌曲 |
 | `#liked`、`#about` | 喜欢列表 / 关于页 |
@@ -168,7 +178,11 @@ The current version is **v2.2.0** (2026‑12‑20). Earlier releases were Update
 - **画廊内容：** 每首歌的 `covers` 和 `mvCover`，加上 `gallery.extra`。专辑封面是官方图片，特意不收录。顺序：独立作品在前，然后按专辑顺序排列歌曲图片；首图排在最前面。
 - **画廊排版：** 大首图 + 16:9 网格（3 / 2 / 1 列）。网格用缩略图，看图器加载原图。
 - **放映模式：** 在 `<canvas>` 上静态显示，每张 10 / 15 / 30 秒（默认 15 秒），切换时使用浸入颜色叠化（淡出 0.65 秒、全黑 0.18 秒、淡入 0.75 秒；第一张直接从黑色淡入）。开音乐时按歌曲分组，按画廊顺序播放（`Player.playList(refs, i, ordered=true)` 会忽略随机播放），并跟随播放器进入下一首；最后一首播完即使循环关闭也会回到第一首；关音乐时依次轮播所有图片。
-- **MV：** 点击后才加载的 iframe（`player.bilibili.com`）。MV 和网站音乐会互相暂停。
+- **MV：** 点击后才加载的 iframe。中文界面播放 B 站版（`player.bilibili.com`），英文界面播放 YouTube 版（`youtube-nocookie.com`）；只有一个版本时两种界面都播放它。两个都有时，会同时显示另一平台的链接。MV 和网站音乐会互相暂停，同一时间只播一支 MV。YouTube 需要网页地址作为来源（referrer），否则会显示「错误 153」：`if-acg-jazz-site/_headers` 在 Cloudflare 上设置 `Referrer-Policy: strict-origin-when-cross-origin`；直接在电脑上打开的页面（`file://`）会显示提示和 YouTube 链接，而不是播放器。没有 `mvCover` 时，用歌曲第一张图并保持原比例（接近 16:9 的铺满画面，正方形或竖图放在模糊背景上）。
+- **MV 作品墙（`#mv`）：** 每支 MV 一张 16:9 卡片（电脑一行 2–3 张，手机一行一张；只有一支时卡片会窄一些）。卡片可直接播放，显示歌名、原作、平台标签和歌曲页链接。
+- **快速跳转栏：** 所有页面顶部（主页首屏、主页介绍区、全部曲目、专辑列表、专辑页、画廊、MV、搜索、关于）都显示 歌曲（`#tracks`）· 画廊 · MV，当前所在的部分会高亮。在主页点「歌曲」会平滑滚动到全部曲目。只有标签页（`#tag-…`）保留 BAND / ANIME / GAMES，方便在标签之间切换。
+- **主页统计：** 专辑数、总时长、MV 插画（= 画廊图片数，点击进入画廊）、曲目数、MV 发布数（有 `mv` 或 `mvYt` 的歌曲）。三栏错落排列，MV 那一栏使用主题强调色。每项统计都可以点击，鼠标移上去数字会发光：专辑 → `#albums`，总时长和曲目 → 滚动到 `#all-tracks`，MV 插画 → `#gallery`，MV 发布 → `#mv`。
+- **全部曲目：** 按专辑分组。每张专辑是一块面板（`--gray-1`），左侧是封面栏（`--gray-2`），点击进入专辑；专辑之间留出间隔。编号连续（01–n）。每张专辑第一首的编号保持深色（浅色主题下用 `color-mix` 调淡）。手机上封面栏变成歌曲上方的一行标题。
 - **搜索：** 在浏览器里直接搜索 `library.js`，不需要服务器。文字经过 NFKC 规范化、转小写并去掉标点。
 - **访客数据**（配色、语言、喜欢的歌、设置）只保存在访客自己浏览器的 `localStorage` 里。
 

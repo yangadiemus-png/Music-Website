@@ -577,7 +577,7 @@ mark { background: transparent; color: var(--accent-2); font-weight: 700; }
 .mv-frame > img { position: absolute; display: block; }
 .mv-frame .mv-img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mv-frame .mv-blur { inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(20px) brightness(.5); }
-.mv-frame .mv-sq { height: 100%; aspect-ratio: 1; left: 50%; top: 0; transform: translateX(-50%); object-fit: cover; }
+.mv-frame .mv-sq { inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .mv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .mv-play { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px; background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.45)); border: 0; cursor: pointer; color: #fff; }
 .mv-play .micro { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
@@ -703,3 +703,100 @@ mark { background: transparent; color: var(--accent-2); font-weight: 700; }
 .gmeta .dim { font-size: 11px; }
 .gmeta input, .gmeta select { padding: 6px 8px; font-size: 13px; }
 .slideshow-open .toast { z-index: 320; top: 28px; bottom: auto; }
+
+/* ---------- home stats: 3 staggered columns (albums · MV illustrations · tracks · MVs) ---------- */
+.split .cols { grid-template-columns: 1fr 1fr 1fr; }
+.col.g3 { background: var(--gray-2); position: relative; justify-content: flex-start; }
+.col.g3::before { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .06); pointer-events: none; }
+[data-base="light"] .col.g3::before { background: rgba(0, 0, 0, .05); }
+.col.g3 > * { position: relative; }
+.col.g3 .stat { margin-top: 22%; }
+.col.g3 > .rule:last-child { margin-top: auto; }
+.col.g2 .stat.mid { margin: auto 0 0; padding-bottom: 8%; }
+.stat-link { display: block; color: inherit; text-decoration: none; }
+.stat-link p { display: inline-flex; align-items: center; gap: 6px; transition: color .2s; }
+.stat-link p svg { width: 13px; height: 13px; opacity: .55; transition: transform .2s, opacity .2s; }
+.stat-link .big { transition: text-shadow .25s, color .25s; }
+.stat-link:hover p { color: var(--accent); }
+.stat-link:hover p svg { transform: translateX(3px); opacity: 1; }
+.stat-link:hover .big { text-shadow: 0 0 22px var(--glow), 0 0 2px currentColor; }
+.frame.stat-link { transition: box-shadow .25s, background .25s; }
+.frame.stat-link:hover { box-shadow: 0 0 26px var(--glow), inset 0 0 18px var(--glow); }
+.col.g3 .stat-link:hover p { color: var(--on-accent); opacity: 1; }
+.col.g3 .stat-link:hover .big { text-shadow: 0 0 22px rgba(255, 255, 255, .45), 0 0 2px currentColor; }
+.split .cols .big { font-size: clamp(30px, 3.4vw, 52px); }
+@media (max-width: 900px) {
+  .split .cols { grid-template-columns: 1fr 1fr; }
+  .col.g3 { grid-column: 1 / -1; flex-direction: row; align-items: flex-end; justify-content: space-between; min-height: 150px; }
+  .col.g3 .stat { margin-top: 0; flex: 0 0 55%; }
+  .col.g3 > .rule:last-child { margin: 0 0 6px; width: 40%; }
+}
+/* accent column: the "MVs released" column stands out in the theme's accent colour */
+.col.g3 { background: linear-gradient(170deg, var(--accent) 0%, var(--accent-3) 135%); color: var(--on-accent); }
+.col.g3::before { background: radial-gradient(120% 70% at 100% 0%, rgba(255, 255, 255, .22), transparent 60%); }
+[data-base="light"] .col.g3::before { background: radial-gradient(120% 70% at 100% 0%, rgba(255, 255, 255, .25), transparent 60%); }
+.col.g3 .big { color: var(--on-accent); }
+.col.g3 .stat p { color: var(--on-accent); opacity: .78; }
+.col.g3 .rule::before { background: currentColor; opacity: .35; }
+.col.g3 .glyph { --text: var(--on-accent); opacity: .7; }
+/* MV links: the version that plays here, plus the other platform when both exist */
+.mv-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.mv-link.alt { opacity: .7; }
+
+/* ---------- All tracks: grouped by album — each album is a panel with a cover column on the left ---------- */
+#all-tracks { scroll-margin-top: calc(var(--top-h) + 12px); }
+.tgroups { display: flex; flex-direction: column; gap: 18px; }
+.tgroup { display: grid; grid-template-columns: 132px 1fr; align-items: start; background: var(--gray-1); }
+.tg-side { align-self: stretch; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--gray-2); color: inherit; text-decoration: none; }
+.tg-cover { display: block; position: relative; overflow: hidden; border: 1px solid var(--hair-2); transition: border-color .25s, box-shadow .25s; }
+.tg-cover .cover, .tg-cover .cover-ph { transition: transform .4s, filter .3s; }
+.tg-side:hover .tg-cover .cover { transform: scale(1.04); filter: saturate(1.1); }
+.tg-side:hover .tg-cover { border-color: var(--accent); box-shadow: 0 0 22px var(--glow); }
+.tg-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tg-name { font-size: 12.5px; line-height: 1.35; color: var(--text); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; transition: color .2s; }
+.tg-side:hover .tg-name { color: var(--accent); }
+.tg-meta .micro { font-size: 9.5px; letter-spacing: .14em; }
+.tgroup .tracks { border-top: 0; }
+.tgroup .track-row:last-child { border-bottom: 0; }
+@media (max-width: 900px) {
+  /* phones: the album becomes a compact header row above its songs, so titles keep the full width */
+  .tgroup { display: block; }
+  .tgroup .track-row > div:empty { display: none; }
+  .tg-side { flex-direction: row; align-items: center; gap: 12px; padding: 10px; }
+  .tg-cover { width: 52px; flex: none; }
+  .tg-name { -webkit-line-clamp: 1; font-size: 13px; }
+}
+/* light themes: each album's first song keeps a darker number block, softened so the contrast isn't harsh */
+[data-base="light"] .tgroup .track-row:first-child .no { background: color-mix(in srgb, var(--no-first) 68%, var(--no-1)); color: var(--no-first-fg); }
+
+/* ---------- MV wall (#mv): 16:9 cards that play in place ---------- */
+.mv-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 18px; padding: 0 0 30px; }
+.mv-wall.solo { grid-template-columns: minmax(0, 820px); }
+.mv-card { background: var(--gray-1); border: 1px solid var(--hair); display: flex; flex-direction: column; transition: border-color .25s, box-shadow .25s; }
+.mv-card:hover { border-color: var(--accent); box-shadow: 0 0 30px var(--glow); }
+.mv-card .mv-block { margin: 0; }
+.mv-card .mv-frame { border: 0; }
+.mv-card .mv-links { padding: 0 16px; }
+.mv-card .mv-link { margin-top: 10px; }
+.mv-cap { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 12px 16px 16px; }
+.mv-cap-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mv-cap-t b { font-size: 17px; font-weight: 600; color: var(--heading); }
+.mv-cap-t .o { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-cap-r { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex: none; }
+.mv-plats { display: flex; gap: 6px; }
+.mv-song { padding: 8px 12px; font-size: 10px; }
+@media (max-width: 900px) {
+  .mv-wall { gap: 14px; }
+  .mv-cap { flex-direction: column; align-items: stretch; }
+  .mv-cap-r { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+.mv-frame .mv-sq.fill { object-fit: cover; }
+.microrow a.micro.on { color: var(--accent); }
+.microrow a.micro.on::before { content: "● "; font-size: .8em; }
+/* quick-jump row at the top of the All tracks header */
+.ttable .lead > .microrow:first-child { gap: 26px; margin-bottom: 26px; }
+.ttable .lead > .microrow:first-child .micro:last-child { margin-left: 0; }
+/* "Songs" on the home page scrolls in place (same page) */
+@media (max-width: 900px) { .ttable .lead > .microrow:first-child { margin-bottom: -18px; } }
+.mv-local { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; background: rgba(0,0,0,.72); color: #eee; font-size: 14px; line-height: 1.6; }
+.mv-local p { max-width: 460px; margin: 0; }
