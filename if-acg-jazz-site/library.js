@@ -16,12 +16,16 @@ window.IFJ_LIBRARY = {
   },
   "links": [
    {
-    "label": "https://github.com/yangadiemus-png/Music-Website",
-    "url": ""
+    "label": "Website Source 网站源代码",
+    "url": "https://github.com/yangadiemus-png/Music-Website"
    },
    {
-    "label": "https://b23.tv/ErANl5B",
-    "url": ""
+    "label": "Bilibili 哔哩哔哩",
+    "url": "https://b23.tv/ErANl5B"
+   },
+   {
+    "label": "Youtube 油管",
+    "url": "https://youtube.com/@pollaris0803?si=z_Ej1HorsmTEE6O2"
    }
   ],
   "theme": "gold",
@@ -30,11 +34,113 @@ window.IFJ_LIBRARY = {
    "zh": "熟悉的旋律，另一种浪漫"
   },
   "custom": {
-   "accent": "#d65179",
-   "base": "light"
+   "accent": "#e33166",
+   "base": "dark"
   }
  },
  "albums": [
+  {
+   "id": "a47f7cb03",
+   "title": {
+    "en": "A-SOUL",
+    "zh": "灵境少女（A-SOUL）"
+   },
+   "artist": "A-SOUL",
+   "year": "2020",
+   "cover": "media/covers/388y2ch96.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "0imijds5x",
+     "title": {
+      "en": "Hopeful Dreamer (Jazz Ver.)",
+      "zh": "Hopeful Dreamer (Jazz Ver.)"
+     },
+     "original": {
+      "en": "A-SOUL",
+      "zh": "A-SOUL"
+     },
+     "originalArtist": "嘉然Diana, 中国绊爱",
+     "duration": 192,
+     "audio": "media/audio/503ohyjyj.webm",
+     "audioName": "Hopeful Dreamer (Jazz Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "Kira kira 的夢境 和你\n一起衝向前方劃破那夜空的寂靜\n偷偷的 收拾起 行李\n現在 就啟程帶着 冒險的勇氣\nFollow me （yeah）\n\n乘着浪 奔向你的憧憬\n迎着風 心就無所畏懼\n別再猶豫別停留\n機會要溜走\n\n幸福 不能佔為己有\n分享 才收穫更多\n唯有屬於自己的未來\n才能佔為己有\n\n緊握着 的雙手能獲得什麼\n不需要去在乎太多\n就跟我奮力向前衝\n\nKira kira 的夢境 和你\n一起衝向前方劃破那 夜空的寂靜\n那最初的信仰 從來不曾忘記\n說好的不分離 堅持的勇氣\n就算流淚 也要和你一起\n\n辛苦 就未曾間斷過\n悲傷 也一直跟着我\n未曾想過 逃避或閃躲\n持續對峙中\n困難 不曾讓我垂頭喪氣\n放棄 從來 不在我的選項里\n放縱和猶豫 一向不會是\n到達未來的方式\n汗和淚 都不能澆熄的炙熱\n憑藉心中的那份勇氣\nLet's go 衝向外太空\n\n盛開 綻放 那希望的花\n那是你給我的勇氣它所萌的芽\n要將那道光\n照向你的臉龐\n在未來一起追夢的路上\n成為那引導眾人的燈塔\n\n偷偷的 收拾起 行李\n現在 就啟程帶着 冒險的勇氣\nFollow me （yeah）\n\n收拾起 行李\n現在 就啟程帶着 冒險的勇氣\nFollow me （Follow me）\n\nKira kira 的夢境 和你\n一起衝向前方劃破那 夜空的寂靜\n那最初的信仰 從來不曾忘記\n說好的不分離 堅持的勇氣\n就算流淚 也要和你一起",
+     "tags": [
+      "Saxophone",
+      "Idol",
+      "Fusion Jazz"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": "Idol，A-soul, Asoul, A-SOUL",
+     "covers": []
+    }
+   ]
+  },
+  {
+   "id": "jito79dey",
+   "title": {
+    "en": "Arknights",
+    "zh": "明日方舟"
+   },
+   "artist": "Multiple",
+   "year": "2019",
+   "cover": "media/covers/m41bpc27d.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "i83b2v3et",
+     "title": {
+      "en": "In Your Blue Eyes(Jazz Ver.)",
+      "zh": "In Your Blue Eyes(Jazz Ver.)"
+     },
+     "original": {
+      "en": "Arknights",
+      "zh": "Arknights"
+     },
+     "originalArtist": "Ave Mujica",
+     "duration": 306,
+     "audio": "media/audio/p96wvvk5w.webm",
+     "audioName": "In Your Blue Eyes(Jazz Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "虜になっていた 光 うつらうつら\n幻を見ていた 儚い夢の中\n\nこの天(そら)の狭間に彷徨(さまよ)って 堕ちてゆく\n[気づいて 気づいて このままじゃいけない]\nそうね 知っているわ\n\nWake up wake up babe don't fear\n君の碧い瞳の中に ああ わたしはいたい\nWake up wake up babe さあ いま\nもういちど 自分を越えて 越えて\n\n信じて\n\n聖なる人も皆 生きる罪深さに苛まれ\nやがて伝説は ただの土に\n\nこの愛のあとにも また 忘却が続くのかしら\n\nLa la la la, la la la la la la, ha ha la la la\n\nこのぬくもり 失えない\n\nWake up wake up babe don't fear\n君の碧い瞳が やさしく微笑む未来\nWake up wake up babe さあ いま\n奏でるの 世界を ともに描いて\n\nWake up wake up babe don't fear\n君の碧い瞳の中に ああ わたしはいたい\nWake up wake up babe さあ いま\nもういちど 自分を越えて 越えて",
+     "tags": [
+      "band",
+      "games",
+      "Saxophone",
+      "Smooth Jazz",
+      "Arknights"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    }
+   ]
+  },
   {
    "id": "gkyyaaa01",
    "title": {
@@ -91,42 +197,6 @@ window.IFJ_LIBRARY = {
      ]
     },
     {
-     "id": "nsirfeyxq",
-     "title": {
-      "en": "Musica Caelestis(Jazz Ver.)",
-      "zh": "天球のMusica(Jazz Ver.)"
-     },
-     "original": {
-      "en": "BanG Dream: Ave Mujica",
-      "zh": "BanG Dream: Ave Mujica(颂乐人偶）"
-     },
-     "originalArtist": "Ave Mujica",
-     "duration": 263,
-     "audio": "media/audio/musica-caelestis-v2.mp3",
-     "audioName": "天球のMusica（Sax Ver.).wav",
-     "about": {
-      "en": "",
-      "zh": ""
-     },
-     "credits": {
-      "en": "",
-      "zh": ""
-     },
-     "lyrics": "ゆこう明日へと\n美しい時代(とき)よ\n人は忘れてく\n\n心が闘ってた そう 受け入れるため\n向こう側はあるのか\n嘘にも真実にもなれるだろう 歪みとは\n\"らしさ\" なのかもしれない\n\n目前にして押し寄せてくる\n最後の痛みを 嗚呼\n越えたら\n\nぼくらいま 流れてく\nLet's sing along, let's sing along\n鮮やかな夜明けとともに\nさあ ゆこう明日へと\n美しい時代よ\n人は忘れてく\nいつかは消えてく\n\n想いを綴るようになったのは なぜ\n光と闇を司るその命\nきっと すべてに物語がある\nTell me a story, tell me a story 叶うなら\nこんなに誰かを想うのは 嗚呼 なぜ\n光と闇を抱いたまま 胸焦がし\nそうさ すべてに物語がある\nTell me more, tell me more, don't stop\n\n巡り逢うノイズの中 魂の overdrive\n輝くよ 何度も\n崩れてく 失ってく 嗚呼 ずっと探してた\n刹那の遠い色\n\nもしもこの詩が 天球に夢のつづきを描くのなら\n見つめて\n\nぼくらいま 解き放つ\nLet's sing along, let's sing along\n張り裂ける 心 奏でて\nさあ ゆこう明日へと\n美しい時代よ\n人は忘れてく\nいつかは消えてく\n\nゆこう世界へと\n美しい時代よ\n人は忘れてく\nいつかは消えてく",
-     "tags": [
-      "band",
-      "anime",
-      "Saxophone",
-      "Fusion Jazz",
-      "Guitar"
-     ],
-     "mv": "",
-     "mvYt": "",
-     "mvCover": "",
-     "keywords": "",
-     "covers": []
-    },
-    {
      "id": "8vhcclhk0",
      "title": {
       "en": "Angles(Orchestral Ver.)",
@@ -153,7 +223,7 @@ window.IFJ_LIBRARY = {
       "band",
       "anime",
       "Orchestra",
-      "Saxophones",
+      "Saxophone",
       "Strings"
      ],
      "mv": "",
@@ -198,6 +268,268 @@ window.IFJ_LIBRARY = {
      "mvYt": "",
      "mvCover": "",
      "keywords": "",
+     "covers": []
+    },
+    {
+     "id": "nsirfeyxq",
+     "title": {
+      "en": "Musica Caelestis(Jazz Ver.)",
+      "zh": "天球のMusica(Jazz Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: Ave Mujica",
+      "zh": "BanG Dream: Ave Mujica(颂乐人偶）"
+     },
+     "originalArtist": "Ave Mujica",
+     "duration": 263,
+     "audio": "media/audio/musica-caelestis-v2.mp3",
+     "audioName": "天球のMusica（Sax Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "ゆこう明日へと\n美しい時代(とき)よ\n人は忘れてく\n\n心が闘ってた そう 受け入れるため\n向こう側はあるのか\n嘘にも真実にもなれるだろう 歪みとは\n\"らしさ\" なのかもしれない\n\n目前にして押し寄せてくる\n最後の痛みを 嗚呼\n越えたら\n\nぼくらいま 流れてく\nLet's sing along, let's sing along\n鮮やかな夜明けとともに\nさあ ゆこう明日へと\n美しい時代よ\n人は忘れてく\nいつかは消えてく\n\n想いを綴るようになったのは なぜ\n光と闇を司るその命\nきっと すべてに物語がある\nTell me a story, tell me a story 叶うなら\nこんなに誰かを想うのは 嗚呼 なぜ\n光と闇を抱いたまま 胸焦がし\nそうさ すべてに物語がある\nTell me more, tell me more, don't stop\n\n巡り逢うノイズの中 魂の overdrive\n輝くよ 何度も\n崩れてく 失ってく 嗚呼 ずっと探してた\n刹那の遠い色\n\nもしもこの詩が 天球に夢のつづきを描くのなら\n見つめて\n\nぼくらいま 解き放つ\nLet's sing along, let's sing along\n張り裂ける 心 奏でて\nさあ ゆこう明日へと\n美しい時代よ\n人は忘れてく\nいつかは消えてく\n\nゆこう世界へと\n美しい時代よ\n人は忘れてく\nいつかは消えてく",
+     "tags": [
+      "band",
+      "anime",
+      "Saxophone",
+      "Fusion Jazz",
+      "Guitar"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    },
+    {
+     "id": "lbsa5p1k2",
+     "title": {
+      "en": "Alter Ego(Orchestral Ver.)",
+      "zh": "顔(Orchestral Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: Ave Mujica",
+      "zh": "BanG Dream: Ave Mujica(颂乐人偶）"
+     },
+     "originalArtist": " Ave Mujica",
+     "duration": 286,
+     "audio": "media/audio/csxxop6fp.webm",
+     "audioName": "颜(Orchestral Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "事を 事を拗らせてるの せてるのアルレッキーノ\nコルセットを調整してよ\nちょいと顎上げたりして 鏡の私\n同じに見える違う顔\n化粧映え 誰 double 化け\nCharmin' チェーミン チューミン\nハート見せないわ ほんとんとこ\n平気 平気で そう 涙も流してみせましょ\n正気かしら? 正気よ\n\n偽る日々滑らかに (滑らかに)\n無関心でいるために (1-2)\nI am a pretender, up, up, up, up\nShake, shake, shake it up\nうしろ姿 なじるあなた (hey!)\nThe pretender up, up, up, up\nShake, shake, shake it up, it up\n(あらら) バカね さよなら\nLoser, loser, loser (bye-bye and bye)\n私 make up, make up, make up, babe\nあなたを跨ぐ\nHey!\n\nうそ うそ七色うそ 笑顔ならポンピンビート\nくすぐるこのこころ\nやり過ごすためのアルゴリズム冷淡に\nでも何か足りない\nわからない ないけれど\nAh もはや慣れたわ (cool-cool)\nI am a pretender, up, up, up, up\nShake, shake, shake it up\nうしろ姿 なじるあなた (hey!)\nThe pretender up, up, up, up\nShake, shake, shake it up, it up\n(あらら) バカね さよなら\nLoser, loser, loser\n\nえ? (あらら) え? (あらら) え? え?\nまあ まあ まあ\nとかなんとか言っちゃってさ (言っちゃってさ)\n空虚な自己防衛さ\n(Hate)\n\nYou're just a pretender あっぷ あっぷ あっぷ あっぷ\nShake, shake, shake it up\nどこまでそう気取るのかしら (hate!)\n嫌 pretender あっぷ あっぷ あっぷ あっぷ\nShake, shake, shake it up, it up, (あらら)\nいつまでやるの\n閉 pretender あっぷ あっぷ あっぷ あっぷ\nShake, shake, shake it up\n誤魔化さずに ほら向き合えば (hate!)\n嫌 pretender あっぷ あっぷ あっぷ あっぷ\nShake, shake, shake it up, it up (あらら)\nこっちがほんもの\n勝者 勝者 勝者 (bye-bye and bye)\nI'm a pretender\nHater, hater, hate the fake\n鏡の中のおまえを暴く",
+     "tags": [
+      "band",
+      "anime",
+      "Orchestra",
+      "Opera",
+      "Saxophone"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": " Ave Mujica",
+     "covers": []
+    },
+    {
+     "id": "u4acfelks",
+     "title": {
+      "en": "Octagram Dance (Orchestral Ver.)",
+      "zh": "八芒星ダンス(八芒星之舞  Orchestral Ver.)"
+     },
+     "original": {
+      "en": "BanG Dream: Ave Mujica",
+      "zh": "BanG Dream: Ave Mujica(颂乐人偶)"
+     },
+     "originalArtist": "Ave Mujica",
+     "duration": 238,
+     "audio": "media/audio/doj4kfowg.webm",
+     "audioName": "八芒星ダンス(Orchestral Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "赤の象 獅子 熊 go-go insane\nクラッカー 首謀者\nWelcome to the house of pain\n\n夜はサーカス ヴェールの道化\n傍観してないで\nMake it hot\nアクロバティック・キスで\n運命の啓示に火を点けて\n\n無い 成さない style 災いじゃ従わない\n哀 嘲笑い yea'p, till I die\nBuddy, alright?\n\nYes, ya gonna jump, yes, ya gonna jump 突き抜けてく\nLet me be the one, let me be the one 'yes' 八芒星へ\nYes, ya gonna jump, yes, ya gonna jump 笑い 叫ぶ\n本当の人生(life)なんざ忘れて\n\n赤の象 獅子 熊 go-go insane\nクラッカー 首謀者\nWelcome to the house of pain\n\nあなた息切らし 炎の中\n私と泳いで so dream\n絵画的ダンス ooh-la-la\nThis the drama セリフはいらない\n\n'Ruff' もうもう enough, snuff, so nervous, just got to be tuff\n僅かに透かす かます yea'p, bluff a buzz-buzz\nTricky you puff\n\nYes, ya gonna jump, yes, ya gonna jump 夢中になる\nLet me be the one, let me be the one 火花散らして\nYes, ya gonna jump, yes, ya gonna jump 天に踊る\n逆さまに覗く angel\n\n左回りよ 描く軌道が虜にするわ\n唯一無二の芸術(アート)\n\n連れてって\nYes, ya gonna jump, yes, ya gonna jump 突き抜けてく\nLet me be the one, let me be the one 'yes' 八芒星へ\nYes, ya gonna jump, yes, ya gonna jump 笑い 叫ぶ\n本当の人生(life)なんざ忘れて\n\n赤の象 獅子 熊 go-go insane\nクラッカー 首謀者\nWelcome to the house of pain",
+     "tags": [
+      "band",
+      "anime",
+      "Orchestra",
+      "Opera",
+      "Saxophone",
+      "Ave Mujica"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
+    }
+   ]
+  },
+  {
+   "id": "flc5u6e40",
+   "title": {
+    "en": "Goblin Slayer",
+    "zh": "哥布林杀手"
+   },
+   "artist": "Mili",
+   "year": "2018",
+   "cover": "media/covers/pi4zf6l78.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "hsbyz1stc",
+     "title": {
+      "en": "Rightfully",
+      "zh": "归我所属(Rightfully)"
+     },
+     "original": {
+      "en": "Goblin Slayer",
+      "zh": "哥布林杀手"
+     },
+     "originalArtist": "Mili",
+     "duration": 214,
+     "audio": "media/audio/n39vt6x93.webm",
+     "audioName": "Rightfully(Orchestral Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "Chained onto me\nMy adolescent dreams\nPulling, dragged me deep\nAll my body exposed\nMarked up by your shadows\n\nTighten up\nNumb your senses\nNo fairness is needed for pigs\nLaughters above\nPlayful smiles\nDie gets rolled\n\nBathe in sorrow\nMy tomorrow is built upon your flesh\nSlay the last of your kind\nTo reclaim what’s rightfully mine\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nDhyadalis en tomm pandore\nFuea sol a de montre\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nTyalla mon d’au fess e marha\nE mallum y venema\n\nI still dream of you\n\nWill you be disappointed that I’m not who I used to be\nWill you hold me tightly\n\nChained onto me\nMy adolescent dreams\nPulling, dragged me deep\nAll my body exposed\nMarked up by your shadows\n\nPiece by piece the tables turn and turn again\nIn this eternal game\n\nBiscuits with clotted cream and milk tea\nTime to roll your d20\nGods nor demons ready to admit defeat\n\nEat up\nGrind your teeth\nThey’re not that much smarter than us\nLaughters above\nPlayful smiles\nDie gets rolled\n\nSwallow your fate\nLubricate our blades with blood and tears\nAnd your piercing screams are music to celebrate\n\nInfiltrate, penetrate\nSoon we’ll have you destroyed\nBack to the old days\nSlay the last of your kind\nTo reclaim what’s rightfully mine\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nDhyadalis en tomm pandore\nFuea sol a de montre\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nTyalla mon d’au fess e marha\nE mallum y venema\nDalla dalla katrera",
+     "tags": [
+      "anime"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": "Goblin Slayer, Orchestra, Strings, Brass, Saxophone, Marches",
+     "covers": []
+    }
+   ]
+  },
+  {
+   "id": "w5urjribg",
+   "title": {
+    "en": "Lycoris Recoil",
+    "zh": "Lycoris Recoil(莉可丽丝)"
+   },
+   "artist": "Sayuri",
+   "year": "2022",
+   "cover": "media/covers/nhpokrpa6.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "2st7ksufr",
+     "title": {
+      "en": "Tower of Flower(Orchestral Ver.)",
+      "zh": "花の塔(Orchestral Ver.)"
+     },
+     "original": {
+      "en": "Lycoris Recoil",
+      "zh": "Lycoris Recoil"
+     },
+     "originalArtist": "Sayuri",
+     "duration": 273,
+     "audio": "media/audio/asldrt6xb.mp3",
+     "audioName": "花の塔(Orchestral Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "君が持ってきた漫画\nくれた知らない名前のお花\n今日はまだ来ないかな?\n初めての感情知ってしまった\n\n窓に飾った絵画をなぞってひとりで宇宙を旅して\nそれだけでいいはずだったのに\n\n君の手を握ってしまったら\n孤独を知らないこの街には\nもう二度と帰ってくることはできないのでしょう\n君が手を差し伸べた 光で影が生まれる\n歌って聞かせて この話の続き\n連れて行って見たことない星まで\n\n誰の手も声も届かない\n高く聳え立った塔の上へ\n飛ばすフウセンカズラ\n僕は君に笑って欲しいんだ\n\n満たされない穴は惰性の会話や澄ましたポーズで\nこれまでは埋めてきたけど\n\n退屈な日々を蹴散らして\n君と二人でこの街中を泳げたら\nそれはどれだけ素敵なことでしょう?\n出したことないほど大きな声でやっと君に伝わる\n歪なくらいがさ きっとちょうどいいね\n世界の端と端を結んで\n\n窓に飾った絵画をなぞってひとりで宇宙を旅して\nそれだけでも不自由ないけど\n僕は選んでみたいの\n高鳴る心 謎だらけの空を\n安全なループを今 書き換えて!\n\n君の手を握ってしまったら\n孤独を知らないこの街にはもう二度と\n帰ってくることはできないのでしょう\nいくらでも迷いながら光も影も見に行こう\n歌って聞かせてこの話の続き\n連れて行って見たことない星まで\n世界の端と端を結んで",
+     "tags": [
+      "anime",
+      "Orchestra",
+      "Woodwind",
+      "Strings",
+      "Saxophone"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": [
+      "media/covers/xcyedv7d6.jpg",
+      "media/covers/15i4dv7f3.jpg",
+      "media/covers/hlkkzv7gz.jpg",
+      "media/covers/yvb10v7iw.jpg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g9ltq7vat",
+   "title": {
+    "en": "No Game No Life",
+    "zh": "新专辑"
+   },
+   "artist": "If?",
+   "year": "2026",
+   "cover": "media/covers/svsm293a6.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "8vqd3oapt",
+     "title": {
+      "en": "This Game",
+      "zh": ""
+     },
+     "original": {
+      "en": "No Game No Life",
+      "zh": "No Game No Life"
+     },
+     "originalArtist": "鈴木このみ (Konomi Suzuki)",
+     "duration": 236,
+     "audio": "media/audio/i7q12wq96.webm",
+     "audioName": "This Game(Jazz Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "回り続ける 歯車には成り下がらない\n平均演じる 誕生から始まった地獄\n\n遊び半分で 神が導いた 盤上の世界\nNo, no, no game, no life\nぬるい平穏を ばっさり切り捨てて\n栄光への階段に 存在刻むんだ\n\n目に映るのは 完全勝利の運命\n何もかも 計算どおり\n変えてやる 染まらない空白で\n\nWe are maverick 救済なんていらない\nどんな理不尽 襲おうとも\n勝てばいいだけの話だろう\n駆け引きと 才能が 無敗誘う\n生まれ直した命で 楽しむさ\n二人(じぶん)だけは 二人(じぶん)信じてる\n\n心に潜む闇より 強い相手はいない\n挫けぬ限り そこに敗北は あり得ない\n\n上辺の個性で 安心と引き換えに プライド殺すな\nNo, no, no sense of life\n野蛮な雑音を きっぱり蹴飛ばして\n誰より純粋な 声上げるんだ\n\n戦うことは きっと間違いじゃない\n手応えが 教えてくれた\n全て失っても 勝ち残れ\n\nWe are maverick 常識なんていらない\n前へならえ 向かう先に\n待ってるのは退屈だろう\n言いなりじゃ つまらない 挑んでやる\n生まれ直した命も 駒にして\n二人(じぶん)だけの道を 最後まで\n\n迷わない 選ばれし者\n真っ赤なうぬぼれでも\n誇らしく生き抜くための方法を\n一つしか知らないから\n\nWe are maverick 救済なんていらない\nどんな理不尽 襲おうとも\n勝てばいいだけの話だろう\n駆け引きと 才能が 無敗誘う\n生まれ直した命で 楽しむさ\nこの世界 手にして 笑うんだ\n\nWe are maverick 最強の maverick gamers\n空白ならば 何者にもなれる\n二人(じぶん)だけは 二人(じぶん)信じてる",
+     "tags": [
+      "anime"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": "Saxophone, Bebop, Fusion Jazz",
      "covers": []
     }
    ]
@@ -457,63 +789,6 @@ window.IFJ_LIBRARY = {
      "mvCover": "",
      "keywords": "",
      "covers": []
-    }
-   ]
-  },
-  {
-   "id": "w5urjribg",
-   "title": {
-    "en": "Lycoris Recoil",
-    "zh": "Lycoris Recoil(莉可丽丝)"
-   },
-   "artist": "Sayuri",
-   "year": "2022",
-   "cover": "media/covers/nhpokrpa6.jpg",
-   "description": {
-    "en": "",
-    "zh": ""
-   },
-   "tracks": [
-    {
-     "id": "2st7ksufr",
-     "title": {
-      "en": "Tower of Flower(Orchestral Ver.)",
-      "zh": "花の塔(Orchestral Ver.)"
-     },
-     "original": {
-      "en": "Lycoris Recoil",
-      "zh": "Lycoris Recoil"
-     },
-     "originalArtist": "Sayuri",
-     "duration": 273,
-     "audio": "media/audio/asldrt6xb.mp3",
-     "audioName": "花の塔(Orchestral Ver.).wav",
-     "about": {
-      "en": "",
-      "zh": ""
-     },
-     "credits": {
-      "en": "",
-      "zh": ""
-     },
-     "lyrics": "君が持ってきた漫画\nくれた知らない名前のお花\n今日はまだ来ないかな?\n初めての感情知ってしまった\n\n窓に飾った絵画をなぞってひとりで宇宙を旅して\nそれだけでいいはずだったのに\n\n君の手を握ってしまったら\n孤独を知らないこの街には\nもう二度と帰ってくることはできないのでしょう\n君が手を差し伸べた 光で影が生まれる\n歌って聞かせて この話の続き\n連れて行って見たことない星まで\n\n誰の手も声も届かない\n高く聳え立った塔の上へ\n飛ばすフウセンカズラ\n僕は君に笑って欲しいんだ\n\n満たされない穴は惰性の会話や澄ましたポーズで\nこれまでは埋めてきたけど\n\n退屈な日々を蹴散らして\n君と二人でこの街中を泳げたら\nそれはどれだけ素敵なことでしょう?\n出したことないほど大きな声でやっと君に伝わる\n歪なくらいがさ きっとちょうどいいね\n世界の端と端を結んで\n\n窓に飾った絵画をなぞってひとりで宇宙を旅して\nそれだけでも不自由ないけど\n僕は選んでみたいの\n高鳴る心 謎だらけの空を\n安全なループを今 書き換えて!\n\n君の手を握ってしまったら\n孤独を知らないこの街にはもう二度と\n帰ってくることはできないのでしょう\nいくらでも迷いながら光も影も見に行こう\n歌って聞かせてこの話の続き\n連れて行って見たことない星まで\n世界の端と端を結んで",
-     "tags": [
-      "anime",
-      "Orchestra",
-      "Woodwind",
-      "Strings",
-      "Saxophone"
-     ],
-     "mv": "",
-     "mvYt": "",
-     "mvCover": "",
-     "keywords": "",
-     "covers": [
-      "media/covers/xcyedv7d6.jpg",
-      "media/covers/15i4dv7f3.jpg",
-      "media/covers/hlkkzv7gz.jpg",
-      "media/covers/yvb10v7iw.jpg"
-     ]
     }
    ]
   },
