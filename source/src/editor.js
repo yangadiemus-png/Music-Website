@@ -3,6 +3,34 @@
   const Editor = (() => {
     let draft = null, sel = { type: "site" }, selTrack = null, uploading = 0, saving = false, lastExport = null, savedHow = "";
     let dirHandle = null; const canFolder = typeof window.showDirectoryPicker === "function";
+    // Remember the site folder between visits (the browser keeps the folder handle in IndexedDB).
+    // Next time the Studio reconnects on its own when Chrome still allows it, or with one "Allow" click.
+    let savedDir = null, savedDirChecked = false;
+    const dirDb = (mode, fn) => new Promise((res, rej) => {
+      const r = indexedDB.open("ifj-studio", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("kv");
+      r.onerror = () => rej(r.error);
+      r.onsuccess = () => { const tx = r.result.transaction("kv", mode); const q = fn(tx.objectStore("kv")); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); };
+    });
+    const rememberDir = (h) => dirDb("readwrite", (st) => st.put(h, "siteDir")).catch(() => {});
+    async function restoreDir() {
+      if (savedDirChecked || !canFolder) return; savedDirChecked = true;
+      try {
+        savedDir = (await dirDb("readonly", (st) => st.get("siteDir"))) || null;
+        if (savedDir && savedDir.queryPermission && (await savedDir.queryPermission({ mode: "readwrite" })) === "granted") {
+          dirHandle = savedDir; toast(`📁 ${savedDir.name} — reconnected 已自动连接网站文件夹`, 3500); renderStorage();
+        }
+      } catch { savedDir = null; }
+      refreshFlags();
+    }
+    // One click: ask the browser to allow the remembered folder again (no folder picker)
+    async function reconnectDir() {
+      if (!savedDir) return false;
+      try {
+        if ((await savedDir.requestPermission({ mode: "readwrite" })) === "granted") { dirHandle = savedDir; toast(`📁 ${savedDir.name} — connected 已连接`); refreshFlags(); renderStorage(); return true; }
+      } catch {}
+      return false;
+    }
     const busy = new Map();
     const isStudio = MODE !== "claude";
     const snapshot = () => JSON.stringify(draft);
@@ -28,7 +56,9 @@
         : uploading ? `<span class="dot pulse"></span> ${isStudio ? "PROCESSING 处理中" : "UPLOADING 上传中"} (${uploading})`
         : dirty() ? `<span class="dot pulse" style="background:var(--danger)"></span> ${isStudio ? "NOT EXPORTED YET 尚未导出" : "UNSAVED CHANGES 未保存"}`
         : `<span class="dim">${isStudio ? (lastExport ? (savedHow === "folder" ? "SAVED TO FOLDER — READY TO UPLOAD 已保存到文件夹" : "EXPORTED — READY TO UPLOAD 已导出") : "NO CHANGES 无更改") : "ALL SAVED 已保存"}</span>`;
-      const fb = $("#ed-folder"); if (fb) fb.textContent = dirHandle ? `📁 ${dirHandle.name}` : "Open site folder 打开网站文件夹";
+      const fb = $("#ed-folder");
+      if (fb) fb.textContent = dirHandle ? `📁 ${dirHandle.name}` : savedDir ? `📁 Reconnect ${savedDir.name} 重新连接` : "Open site folder 打开网站文件夹";
+      const fc = $("#ed-folder-change"); if (fc) fc.hidden = !(dirHandle || savedDir);
       const dc = $("#ed-discard"); if (dc) dc.disabled = !dirty() || saving;
     }
 
@@ -190,14 +220,14 @@
       view.innerHTML = `
         <div class="edit-bar">
           <h1>${isStudio ? "STUDIO 工作室" : "EDIT 编辑"}</h1><span class="micro" id="ed-status"></span><span class="spacer"></span>
-          ${isStudio && canFolder ? `<button class="btn" id="ed-folder">Open site folder 打开网站文件夹</button>` : ""}
+          ${isStudio && canFolder ? `<button class="btn" id="ed-folder">Open site folder 打开网站文件夹</button><button class="btn ghost" id="ed-folder-change" hidden title="Choose a different folder 选择其他文件夹">Change 更换</button>` : ""}
           ${isStudio ? `<label class="btn">Import site.zip 导入<input type="file" accept=".zip,application/zip" hidden id="ed-import"></label>` : ""}
           <button class="btn" id="ed-discard">Discard 放弃更改</button>
           ${isStudio ? `<button class="btn" id="ed-export">Export site.zip 导出</button>` : ""}
           <button class="btn primary" id="ed-save">${isStudio ? (canFolder ? "Save to folder 保存到文件夹" : "Export site.zip 导出") : "Save &amp; publish 保存"}</button>
         </div>
         <p class="muted" style="margin:0 0 16px;font-size:14px">${isStudio
-          ? (canFolder ? "Click <b>Open site folder</b> and choose the folder this index.html is in. Then <b>Save to folder</b> writes your songs, covers and song info straight into it — then commit and push in GitHub Desktop. 先选择网站文件夹，保存后在 GitHub Desktop 提交并推送。"
+          ? (canFolder ? "Click <b>Open site folder</b> and choose the folder this index.html is in (only the first time — the Studio remembers it). Then <b>Save to folder</b> writes your songs, covers and song info straight into it — then commit and push in GitHub Desktop. 先选择网站文件夹（只需第一次，之后会自动记住），保存后在 GitHub Desktop 提交并推送。"
             : "This browser can't write to folders, so use <b>Export site.zip</b>, unzip it over your site folder, then upload. 此浏览器不支持直接写入文件夹，请导出 site.zip，解压覆盖网站文件夹后上传。")
           : "Visitors see the last saved version. Upload covers and audio here, then press <b>Save</b>. 访客看到的是最后保存的版本。"}</p>
         <div class="admin-grid"><aside class="admin-side" id="ed-side"></aside><section id="ed-pane"></section></div>
@@ -208,7 +238,9 @@
         draft = clone(LIB); lastExport = null; render();
       };
       const ef = $("#ed-export"); if (ef) ef.onclick = () => { if (!uploading && !saving && validate()) exportZip(); };
-      const fo = $("#ed-folder"); if (fo) fo.onclick = pickFolder;
+      const fo = $("#ed-folder"); if (fo) fo.onclick = async () => { if (dirHandle) return; if (savedDir && (await reconnectDir())) return; pickFolder(); };
+      const fcb = $("#ed-folder-change"); if (fcb) fcb.onclick = () => pickFolder();
+      restoreDir();
       const imp = $("#ed-import"); if (imp) imp.addEventListener("change", () => { const f = imp.files[0]; imp.value = ""; if (f) importZip(f); });
       renderSide(); renderPane(); renderStorage(); refreshFlags();
     }
@@ -579,7 +611,7 @@
         let hasIndex = true; try { await h.getFileHandle("index.html"); } catch { hasIndex = false; }
         if (!hasIndex && !(await dialog(`"${h.name}" has no index.html. Use it as the site folder anyway?
 该文件夹里没有 index.html，仍然使用它吗？`, { ok: "Use it 使用" }))) return;
-        dirHandle = h; toast(`Folder: ${h.name} 已选择文件夹`); refreshFlags(); renderStorage();
+        dirHandle = h; savedDir = h; rememberDir(h); toast(`Folder: ${h.name} 已选择文件夹（下次会自动记住）`, 3500); refreshFlags(); renderStorage();
       } catch (e) { if (e && e.name !== "AbortError") dialog("Couldn't open that folder: " + (e.message || e), { cancel: "" }); }
     }
     async function subdir(root, path) { let d = root; for (const part of path) d = await d.getDirectoryHandle(part, { create: true }); return d; }
@@ -590,6 +622,7 @@
       const w = await fh.createWritable(); await w.write(data); await w.close();
     }
     async function saveToFolder() {
+      if (!dirHandle && savedDir) await reconnectDir();
       if (!dirHandle) { await pickFolder(); if (!dirHandle) return; }
       try {
         if (dirHandle.requestPermission && (await dirHandle.requestPermission({ mode: "readwrite" })) !== "granted") throw new Error("Permission to edit the folder was not given 未获得文件夹写入权限");

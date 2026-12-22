@@ -2,7 +2,7 @@
 
 **[English](#english) | [中文](#中文)**
 
-*Last updated: 2026‑12‑20 (v2.3.0)*
+*Last updated: 2026‑12‑22 (v2.4.0)*
 
 ---
 
@@ -16,7 +16,7 @@ Version numbers follow the site's own scheme, `major.minor.patch`:
 - **0.x.0, minor:** bug fixes and small changes
 - **0.0.x, patch:** new songs added
 
-The current version is **v2.3.0** (2026‑12‑20). Earlier releases were Update 1.0.1 – 1.4.1, v2.0.0, v2.1.0 and v2.2.0.
+The current version is **v2.4.0** (2026‑12‑22). Earlier releases were Update 1.0.1 – 1.4.1, v2.0.0 – v2.3.1.
 
 ### Hosting
 - **Main site:** GitHub repo `yangadiemus-png/Music-Website` → Cloudflare Pages, output directory `if-acg-jazz-site`, no build command. Pushing to GitHub redeploys automatically.
@@ -89,6 +89,9 @@ The current version is **v2.3.0** (2026‑12‑20). Earlier releases were Update
 - **Quick‑jump row:** every page header (home hero, home statement, All tracks, albums, album page, gallery, MV, search, about) shows Songs (`#tracks`) · Gallery · MV, highlighting the current section. On the home page, Songs scrolls smoothly to All tracks. Only tag pages (`#tag-…`) keep BAND / ANIME / GAMES, for moving between tags.
 - **Home stats:** albums, total runtime, MV illustrations (= gallery items, links to `#gallery`), tracks, and MVs released (songs with `mv` or `mvYt`). Three staggered columns; the MV column uses the theme accent colour. Every stat is a link with a hover glow: albums → `#albums`, runtime and tracks → scroll to `#all-tracks`, MV illustrations → `#gallery`, MVs → `#mv`.
 - **All tracks:** grouped by album. Each album is a panel (`--gray-1`) with a cover column (`--gray-2`) on the left that links to the album; groups are spaced apart. Numbering stays continuous (01–n). Each album's first song keeps the dark number block (softened in light themes with `color-mix`). On phones the cover column becomes a header row above the songs.
+- **Slideshow fullscreen button** (bottom right): real fullscreen where the browser supports it (computers, Android, iPad); leaving fullscreen with the button keeps the show running, Esc / Back still closes it. iPhone Safari has no fullscreen for web pages, so there the page underneath stays scrollable during the show (`html.sh-free`) — one upward swipe on the picture makes Safari hide its address bar in landscape — and the site shows that hint when the phone is turned sideways with the bar visible. The slideshow is pinned to the visible area (`visualViewport`) and horizontal overflow is blocked, so the controls stay on screen even if Safari widens the page. The scroll position is restored when the show closes.
+- **Gallery search:** a search box under the gallery heading filters artworks by song title, artwork title, album, original work, artist, tags and keywords (both languages, same text folding as site search). While searching, the hero image is hidden and results fill the grid; the slideshow plays only the results.
+- **Studio folder memory:** after the site folder is chosen once, the Studio stores the folder handle in IndexedDB (`ifj-studio` → `siteDir`). On the next visit it reconnects automatically when Chrome still grants access, or with one "Reconnect" click / on Save (a permission prompt, no folder picker). "Change" picks a different folder.
 - **Search:** runs in the browser over `library.js` (no server). Text is normalized with NFKC, lowercased and stripped of punctuation.
 - **Visitor data** (theme, language, liked songs, settings) lives in the visitor's `localStorage` only.
 
@@ -110,7 +113,7 @@ The current version is **v2.3.0** (2026‑12‑20). Earlier releases were Update
 - **0.x.0 小版本：** 修复 bug 和小改动
 - **0.0.x 补丁：** 添加曲目
 
-当前版本 **v2.3.0**（2026‑12‑20）。之前的版本为 Update 1.0.1 – 1.4.1、v2.0.0、v2.1.0 和 v2.2.0。
+当前版本 **v2.4.0**（2026‑12‑22）。之前的版本为 Update 1.0.1 – 1.4.1、v2.0.0 – v2.3.1。
 
 ### 托管
 - **主站：** GitHub 仓库 `yangadiemus-png/Music-Website` → Cloudflare Pages，输出目录 `if-acg-jazz-site`，不填构建命令。推送到 GitHub 后自动重新部署。
@@ -183,6 +186,9 @@ The current version is **v2.3.0** (2026‑12‑20). Earlier releases were Update
 - **快速跳转栏：** 所有页面顶部（主页首屏、主页介绍区、全部曲目、专辑列表、专辑页、画廊、MV、搜索、关于）都显示 歌曲（`#tracks`）· 画廊 · MV，当前所在的部分会高亮。在主页点「歌曲」会平滑滚动到全部曲目。只有标签页（`#tag-…`）保留 BAND / ANIME / GAMES，方便在标签之间切换。
 - **主页统计：** 专辑数、总时长、MV 插画（= 画廊图片数，点击进入画廊）、曲目数、MV 发布数（有 `mv` 或 `mvYt` 的歌曲）。三栏错落排列，MV 那一栏使用主题强调色。每项统计都可以点击，鼠标移上去数字会发光：专辑 → `#albums`，总时长和曲目 → 滚动到 `#all-tracks`，MV 插画 → `#gallery`，MV 发布 → `#mv`。
 - **全部曲目：** 按专辑分组。每张专辑是一块面板（`--gray-1`），左侧是封面栏（`--gray-2`），点击进入专辑；专辑之间留出间隔。编号连续（01–n）。每张专辑第一首的编号保持深色（浅色主题下用 `color-mix` 调淡）。手机上封面栏变成歌曲上方的一行标题。
+- **放映模式全屏按钮**（右下角）：浏览器支持时（电脑、安卓、iPad）是真正的全屏；用按钮退出全屏时放映继续，按 Esc / 返回键仍会关闭放映。iPhone 的 Safari 不支持网页全屏，所以放映时下面的页面保持可滚动（`html.sh-free`），横屏时在画面上向上轻扫一下，Safari 就会收起地址栏；手机横过来且地址栏还在时，网站会提示这个操作。放映画面会固定在屏幕可见区域（`visualViewport`）内，并禁止横向溢出，即使 Safari 把页面撑宽，控制按钮也不会跑出屏幕。关闭放映后恢复原来的滚动位置。
+- **画廊搜索：** 画廊标题下的搜索框，可按歌名、作品名、专辑、原作、原唱、标签和关键词筛选（中英文都可以，文字处理方式和全站搜索相同）。搜索时隐藏首图，结果直接排成网格；此时放映模式只放映搜索结果。
+- **工作室记住文件夹：** 第一次选择网站文件夹后，工作室会把文件夹句柄存在 IndexedDB（`ifj-studio` → `siteDir`）。下次打开时，如果 Chrome 仍保留权限会自动连接；否则点一下「重新连接」或直接点保存，确认一次权限即可，不用再选文件夹。「更换」可以选别的文件夹。
 - **搜索：** 在浏览器里直接搜索 `library.js`，不需要服务器。文字经过 NFKC 规范化、转小写并去掉标点。
 - **访客数据**（配色、语言、喜欢的歌、设置）只保存在访客自己浏览器的 `localStorage` 里。
 

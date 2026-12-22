@@ -392,7 +392,7 @@
       search: "Search", searchPh: "Song, anime / game, artist or a lyric…", searchHint: "Search by song title, original work, artist, album, tag or a line of lyrics.", noResults: "No matches. Try another name or a shorter word.", results: "results", inLyrics: "Lyrics", albumsFound: "Albums", clear: "Clear", tryTags: "Or browse a tag",
       playMv: "Play MV", watchOnBili: "Watch on Bilibili", watchOnYt: "Watch on YouTube",
       gallery: "Gallery", latestUpdate: "Latest update", galleryTitle: "Art Gallery", galleryEmpty: "No artworks yet.", works: "works", slideshow: "Slideshow", watchMv: "MV", galleryLead: "Stills and artwork made for the music videos.",
-      shPrev: "Previous image", shNext: "Next image", shPause: "Pause", shPlay: "Play", shMusicOn: "Music: on", shMusicOff: "Music: off", shPrevSong: "Previous song", shNextSong: "Next song", shExit: "Exit", shSpeed: "Speed", shRotate: "Turn your phone sideways for the best view",
+      shPrev: "Previous image", shNext: "Next image", shPause: "Pause", shPlay: "Play", shMusicOn: "Music: on", shMusicOff: "Music: off", shPrevSong: "Previous song", shNextSong: "Next song", shExit: "Exit", shSpeed: "Speed", shFsOn: "Full screen", shFsOff: "Exit full screen", shFsTipT: "Full screen on iPhone", shFsTip: "iPhone Safari can't make web pages full screen. Turn your phone sideways, then swipe up once on the picture: Safari hides its address bar.", shSwipeUp: "Swipe up on the picture to hide the address bar", galSearchPh: "Search the gallery: song, album, anime or game…", galNoMatch: "No artworks match this search.", clear: "Clear", ok: "Got it", shRotate: "Turn your phone sideways for the best view",
     },
     zh: {
       discover: "发现", albums: "专辑", liked: "喜欢", about: "关于", edit: "编辑", studio: "工作室", handle: "ACG × 爵士翻奏", railText: "ACG × 爵士 — 向虚空漂流",
@@ -409,7 +409,7 @@
       search: "搜索", searchPh: "歌名、动画 / 游戏、歌手或一句歌词…", searchHint: "可以搜索歌名、原作、歌手、专辑、标签，或者任意一句歌词。", noResults: "没有找到匹配的曲目，换个名字或短一点的关键词试试。", results: "条结果", inLyrics: "歌词", albumsFound: "专辑", clear: "清除", tryTags: "或者按标签浏览",
       playMv: "播放 MV", watchOnBili: "在 B 站观看", watchOnYt: "在 YouTube 观看",
       gallery: "画廊", latestUpdate: "最新作品", galleryTitle: "画廊", galleryEmpty: "还没有作品。", works: "幅作品", slideshow: "放映模式", watchMv: "看 MV", galleryLead: "为每首曲目的 MV 绘制的画面与插图。",
-      shPrev: "上一张", shNext: "下一张", shPause: "暂停", shPlay: "播放", shMusicOn: "音乐：开", shMusicOff: "音乐：关", shPrevSong: "上一首", shNextSong: "下一首", shExit: "退出", shSpeed: "速度", shRotate: "把手机横过来观看效果更好",
+      shPrev: "上一张", shNext: "下一张", shPause: "暂停", shPlay: "播放", shMusicOn: "音乐：开", shMusicOff: "音乐：关", shPrevSong: "上一首", shNextSong: "下一首", shExit: "退出", shSpeed: "速度", shFsOn: "全屏", shFsOff: "退出全屏", shFsTipT: "在 iPhone 上全屏", shFsTip: "iPhone 的 Safari 不支持网页全屏。把手机横过来，在画面上向上轻扫一下，Safari 就会收起地址栏。", shSwipeUp: "在画面上向上轻扫，即可收起地址栏", galSearchPh: "搜索画廊：歌名、专辑、动画或游戏…", galNoMatch: "没有找到匹配的作品。", clear: "清除", ok: "知道了", shRotate: "把手机横过来观看效果更好",
     },
   };
   const store = {
@@ -964,24 +964,46 @@
     const title = (it.title && L(it.title)) || (t ? L(t.title) : "");
     return { title, sub: t ? L(t.original) : "" };
   }
+  // Gallery search: matches song / artwork titles (both languages), album, original work, artist, tags and keywords
+  let galQuery = "";
+  function galText(it) {
+    const a = it.aid ? findAlbum(it.aid) : null, t = it.tid ? findTrack(it.aid, it.tid) : null;
+    const bits = [];
+    if (it.title) bits.push(it.title.en, it.title.zh);
+    if (t) bits.push(t.title.en, t.title.zh, t.original.en, t.original.zh, t.originalArtist, t.keywords, ...(t.tags || []));
+    if (a) bits.push(a.title.en, a.title.zh, a.artist);
+    if (it.mv) bits.push("mv");
+    return fold(bits.filter(Boolean).join(" "));
+  }
   function renderGallery() {
-    const items = galleryItems();
-    const hero = items[0], rest = items.slice(1);
+    const all = galleryItems(), q = fold(galQuery);
+    const items = q ? all.filter((it) => q.split(" ").every((w) => galText(it).includes(w))) : all;
+    const hero = q ? null : items[0], rest = q ? items : items.slice(1);
     const tile = (it, n) => { const c = galCaption(it);
       return `<button class="gal-tile" data-gi="${n}" aria-label="${esc(c.title || "Artwork")}"><img src="${esc(blobUrl(it.thumb))}" alt="" loading="lazy">
         <span class="gal-cap"><b>${esc(c.title)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ""}</span>${it.mv ? `<span class="mvchip gal-mv">MV</span>` : ""}</button>`; };
     view.innerHTML = `<section class="block block-pad">${jumprow("gallery")}
         <div class="sect gal-head" style="margin:40px 0 0"><h2><span class="idx">//</span>${T("galleryTitle")}</h2>
-          <span class="micro dim">${items.length} ${T("works")}</span>
-          ${items.length ? `<button class="btn primary" id="gal-show">${SVG.play} ${T("slideshow")}</button>` : ""}</div>
-        <p class="muted gal-lead">${T("galleryLead")}</p></section>
-      ${!items.length ? `<div class="block empty">${T("galleryEmpty")}</div>` : `
-      <section class="gal-hero-wrap"><button class="gal-hero" data-gi="0">
+          <span class="micro dim" id="gal-count">${q ? `${items.length} / ${all.length}` : all.length} ${T("works")}</span>
+          ${all.length ? `<button class="btn primary" id="gal-show">${SVG.play} ${T("slideshow")}</button>` : ""}</div>
+        <p class="muted gal-lead">${T("galleryLead")}</p>
+        ${all.length ? `<label class="gal-search">${SVG.search || ""}<input type="search" id="gal-q" value="${esc(galQuery)}" placeholder="${T("galSearchPh")}" autocomplete="off" spellcheck="false">
+          <button class="gal-clear" id="gal-clear" ${galQuery ? "" : "hidden"} aria-label="${T("clear")}">${SVG.close}</button></label>` : ""}</section>
+      ${!all.length ? `<div class="block empty">${T("galleryEmpty")}</div>` : !items.length ? `<div class="block empty gal-none">${T("galNoMatch")}</div>` : `
+      ${hero ? `<section class="gal-hero-wrap"><button class="gal-hero" data-gi="0">
           <img src="${esc(blobUrl(hero.src))}" alt="">
-          <span class="gal-hero-cap"><span class="micro">${T("latestUpdate")}</span><b>${esc(galCaption(hero).title)}</b>${galCaption(hero).sub ? `<span>${esc(galCaption(hero).sub)}</span>` : ""}</span></button></section>
-      ${rest.length ? `<section class="gal-grid">${rest.map((it, k) => tile(it, k + 1)).join("")}</section>` : ""}`}`;
+          <span class="gal-hero-cap"><span class="micro">${T("latestUpdate")}</span><b>${esc(galCaption(hero).title)}</b>${galCaption(hero).sub ? `<span>${esc(galCaption(hero).sub)}</span>` : ""}</span></button></section>` : ""}
+      ${rest.length ? `<section class="gal-grid">${rest.map((it, k) => tile(it, k + (hero ? 1 : 0))).join("")}</section>` : ""}`}`;
     $$("[data-gi]", view).forEach((b) => b.addEventListener("click", () => Lightbox.open(items, +b.dataset.gi, { caption: true, slideshow: true })));
-    const gs = $("#gal-show"); if (gs) gs.onclick = () => Show.open();
+    // the slideshow plays the search results when a search is active
+    const gs = $("#gal-show"); if (gs) gs.onclick = () => Show.open(undefined, q && items.length ? items.map((x) => x.key) : null);
+    const gq = $("#gal-q");
+    if (gq) {
+      let tmr = 0;
+      gq.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(() => { galQuery = gq.value; const pos = gq.selectionStart; renderGallery(); const n = $("#gal-q"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } }, 180); });
+      gq.addEventListener("keydown", (e) => { if (e.key === "Escape" && gq.value) { e.stopPropagation(); galQuery = ""; renderGallery(); const n = $("#gal-q"); if (n) n.focus(); } });
+    }
+    const gc = $("#gal-clear"); if (gc) gc.onclick = (e) => { e.preventDefault(); galQuery = ""; renderGallery(); const n = $("#gal-q"); if (n) n.focus(); };
   }
 
   // ---- Slideshow ("放映模式"): full screen, cross-fading stills. With music on, each song's images
@@ -992,8 +1014,9 @@
     let speed = store.get("showSpeed", 15); if (!SPEEDS.includes(speed)) speed = 15;
     const songGroups = () => groups.filter((g) => g.ref);
     const cur = () => music ? songGroups()[gi].imgs[ii % songGroups()[gi].imgs.length] : items[idx];
+    let only = null;
     function build() {
-      items = galleryItems(); groups = []; const m = new Map();
+      items = galleryItems(); if (only) { const keep = new Set(only); items = items.filter((x) => keep.has(x.key)); } groups = []; const m = new Map();
       items.forEach((it) => { const k = it.tid || ""; if (!m.has(k)) { const g = { ref: it.tid ? { aid: it.aid, tid: it.tid } : null, imgs: [] }; m.set(k, g); groups.push(g); } m.get(k).imgs.push(it); });
     }
     const ico = {
@@ -1003,7 +1026,39 @@
       noteOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>',
       prevSong: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
       nextSong: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
+      fsOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+      fsOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
     };
+    // Fullscreen: real fullscreen where the browser allows it (computers, Android, iPad).
+    // iPhone Safari only allows it for videos, so there the button explains "Add to Home Screen" instead.
+    const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+    const fsOk = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    const standalone = () => { try { return matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone === true; } catch { return false; } };
+    function fsEnter() {
+      const f = el.requestFullscreen || el.webkitRequestFullscreen; if (!f) return;
+      try { const r = f.call(el); if (r && r.then) r.then(() => { if (el) el.dataset.fs = "1"; syncUI(); }).catch(() => {}); else { el.dataset.fs = "1"; } } catch {}
+    }
+    function fsExit() { if (!el) return; el.dataset.fsBtn = "1"; try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {} }
+    // iPhone landscape with Safari's bars still showing → suggest the swipe (once per rotation)
+    let freeScroll = false, savedY = 0, hintedFor = "";
+    function barsShowing() { const short = Math.min(screen.width, screen.height); return innerWidth > innerHeight && short - innerHeight > 30; }
+    // iPhone: pin the slideshow to exactly the area on screen, even if the page underneath is wider or scrolled
+    function fitView() {
+      if (!el || !freeScroll || !window.visualViewport) return;
+      const v = visualViewport, st = el.style;
+      st.left = v.offsetLeft + "px"; st.top = v.offsetTop + "px"; st.width = v.width + "px"; st.height = v.height + "px"; st.right = st.bottom = "auto";
+      if (cv && curImg) onResize();
+    }
+    function barHint() {
+      if (!el || !freeScroll) return;
+      const o = innerWidth > innerHeight ? "land" : "port";
+      if (o === "land" && barsShowing() && hintedFor !== o) { hintedFor = o; toast(T("shSwipeUp"), 3500); }
+      if (o === "port") hintedFor = "";
+    }
+    function fsToggle() {
+      if (fsOk()) { if (fsEl()) fsExit(); else fsEnter(); return; }
+      const tip = $(".sh-tip", el); if (tip) { tip.hidden = !tip.hidden; return; }
+    }
     function frame() {
       el.innerHTML = `<canvas class="sh-canvas"></canvas>
         <div class="sh-bar"><i></i></div>
@@ -1019,9 +1074,11 @@
           <div class="sh-opt">
             <button class="icon-btn" data-sh="music"></button>
             <button class="btn ghost sh-speed" data-sh="speed" title="${T("shSpeed")}"></button>
+            <button class="icon-btn" data-sh="fs"></button>
             <button class="icon-btn" data-sh="exit" title="${T("shExit")}">${SVG.close}</button>
           </div>
-        </div>`;
+        </div>
+        <div class="sh-tip" hidden><b>${T("shFsTipT")}</b><p>${T("shFsTip")}</p><button class="btn" data-sh="tipClose">${T("ok")}</button></div>`;
     }
     function syncUI() {
       if (!el) return;
@@ -1030,6 +1087,8 @@
       $$('[data-sh="prevSong"], [data-sh="nextSong"]', el).forEach((b) => (b.hidden = !music));
       const pb = $('[data-sh="pause"]', el); pb.innerHTML = paused ? SVG.play : SVG.pause; pb.title = T(paused ? "shPlay" : "shPause");
       $('[data-sh="speed"]', el).textContent = speed + "s";
+      const fb = $('[data-sh="fs"]', el), on = !!fsEl();
+      fb.innerHTML = on ? ico.fsOff : ico.fsOn; fb.title = T(on ? "shFsOff" : "shFsOn"); fb.hidden = standalone() && !fsOk();
       el.classList.toggle("paused", paused);
     }
     // ---- canvas renderer: each slide is drawn once into a "frame" (blurred backdrop + whole image),
@@ -1147,8 +1206,17 @@
       else return;
       e.preventDefault(); e.stopImmediatePropagation(); wake();
     }
-    function onFs() { if (el && !document.fullscreenElement && el.dataset.fs === "1") close(); }
-    function open(startKey) {
+    function onFs() {
+      if (!el) return;
+      if (!fsEl()) {
+        // leaving fullscreen with the button keeps the slideshow open; leaving it with Esc / Back closes it as before
+        if (el.dataset.fsBtn === "1") { el.dataset.fsBtn = ""; el.dataset.fs = ""; }
+        else if (el.dataset.fs === "1") return close();
+      }
+      syncUI();
+    }
+    function open(startKey, subset) {
+      only = subset && subset.length ? subset : null;
       build(); if (!items.length) return;
       close();
       music = store.get("showMusic", true) && songGroups().length > 0;
@@ -1159,9 +1227,16 @@
       }
       el = document.createElement("div"); el.className = "slideshow"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", T("slideshow"));
       document.body.appendChild(el); document.documentElement.classList.add("slideshow-open");
+      // iPhone (no fullscreen API): Safari only tucks its address bar away when the page itself is scrolled.
+      // So the page underneath stays scrollable here, and one upward swipe on the picture hides the bar in landscape.
+      freeScroll = !fsOk() && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
+      if (freeScroll) {
+        savedY = scrollY; document.documentElement.classList.add("sh-free"); barHint();
+        if (window.visualViewport) { visualViewport.addEventListener("resize", fitView); visualViewport.addEventListener("scroll", fitView); fitView(); }
+      }
       frame(); syncUI();
       cv = $(".sh-canvas", el); cx = cv.getContext("2d"); curFrame = null; curImg = null; sizeCanvas();
-      addEventListener("resize", onResize);
+      addEventListener("resize", onResize); addEventListener("resize", barHint);
       Player.audio.addEventListener("pause", onAudioPause); Player.audio.addEventListener("play", onAudioPlay);
       el.addEventListener("click", (e) => {
         const b = e.target.closest("[data-sh]");
@@ -1172,12 +1247,14 @@
         else if (a === "prevSong") Player.prev(); else if (a === "nextSong") Player.next();
         else if (a === "music") setMusic(!music);
         else if (a === "speed") { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; store.set("showSpeed", speed); syncUI(); show(); }
+        else if (a === "fs") fsToggle();
+        else if (a === "tipClose") { const tip = $(".sh-tip", el); if (tip) tip.hidden = true; }
         else if (a === "exit") return close();
         wake();
       });
       el.addEventListener("mousemove", wake);
       document.addEventListener("keydown", onKey, true);
-      document.addEventListener("fullscreenchange", onFs);
+      document.addEventListener("fullscreenchange", onFs); document.addEventListener("webkitfullscreenchange", onFs);
       try { if (el.requestFullscreen && !matchMedia("(hover: none)").matches) el.requestFullscreen().then(() => { if (el) el.dataset.fs = "1"; }).catch(() => {}); } catch {}
       if (music) startSong();
       show(); wake();
@@ -1187,11 +1264,15 @@
     function close() {
       if (!el) return;
       clearTimeout(timer); clearTimeout(idleT); clearInterval(poll); cancelAnimationFrame(anim); seq++;
-      removeEventListener("resize", onResize); curFrame = curImg = null;
+      removeEventListener("resize", onResize); removeEventListener("resize", barHint); curFrame = curImg = null;
       Player.audio.removeEventListener("pause", onAudioPause); Player.audio.removeEventListener("play", onAudioPlay);
-      document.removeEventListener("keydown", onKey, true); document.removeEventListener("fullscreenchange", onFs);
-      const node = el; el = null; node.remove(); document.documentElement.classList.remove("slideshow-open");
-      try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
+      document.removeEventListener("keydown", onKey, true); document.removeEventListener("fullscreenchange", onFs); document.removeEventListener("webkitfullscreenchange", onFs);
+      const node = el; el = null; node.remove(); document.documentElement.classList.remove("slideshow-open", "sh-free");
+      if (freeScroll) {
+        freeScroll = false; scrollTo(0, savedY);
+        if (window.visualViewport) { visualViewport.removeEventListener("resize", fitView); visualViewport.removeEventListener("scroll", fitView); }
+      }
+      try { if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {}
     }
     return { open, close, isOpen: () => !!el, musicOn: () => !!el && music };
   })();
@@ -1663,6 +1744,34 @@
   const Editor = (() => {
     let draft = null, sel = { type: "site" }, selTrack = null, uploading = 0, saving = false, lastExport = null, savedHow = "";
     let dirHandle = null; const canFolder = typeof window.showDirectoryPicker === "function";
+    // Remember the site folder between visits (the browser keeps the folder handle in IndexedDB).
+    // Next time the Studio reconnects on its own when Chrome still allows it, or with one "Allow" click.
+    let savedDir = null, savedDirChecked = false;
+    const dirDb = (mode, fn) => new Promise((res, rej) => {
+      const r = indexedDB.open("ifj-studio", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("kv");
+      r.onerror = () => rej(r.error);
+      r.onsuccess = () => { const tx = r.result.transaction("kv", mode); const q = fn(tx.objectStore("kv")); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); };
+    });
+    const rememberDir = (h) => dirDb("readwrite", (st) => st.put(h, "siteDir")).catch(() => {});
+    async function restoreDir() {
+      if (savedDirChecked || !canFolder) return; savedDirChecked = true;
+      try {
+        savedDir = (await dirDb("readonly", (st) => st.get("siteDir"))) || null;
+        if (savedDir && savedDir.queryPermission && (await savedDir.queryPermission({ mode: "readwrite" })) === "granted") {
+          dirHandle = savedDir; toast(`📁 ${savedDir.name} — reconnected 已自动连接网站文件夹`, 3500); renderStorage();
+        }
+      } catch { savedDir = null; }
+      refreshFlags();
+    }
+    // One click: ask the browser to allow the remembered folder again (no folder picker)
+    async function reconnectDir() {
+      if (!savedDir) return false;
+      try {
+        if ((await savedDir.requestPermission({ mode: "readwrite" })) === "granted") { dirHandle = savedDir; toast(`📁 ${savedDir.name} — connected 已连接`); refreshFlags(); renderStorage(); return true; }
+      } catch {}
+      return false;
+    }
     const busy = new Map();
     const isStudio = MODE !== "claude";
     const snapshot = () => JSON.stringify(draft);
@@ -1688,7 +1797,9 @@
         : uploading ? `<span class="dot pulse"></span> ${isStudio ? "PROCESSING 处理中" : "UPLOADING 上传中"} (${uploading})`
         : dirty() ? `<span class="dot pulse" style="background:var(--danger)"></span> ${isStudio ? "NOT EXPORTED YET 尚未导出" : "UNSAVED CHANGES 未保存"}`
         : `<span class="dim">${isStudio ? (lastExport ? (savedHow === "folder" ? "SAVED TO FOLDER — READY TO UPLOAD 已保存到文件夹" : "EXPORTED — READY TO UPLOAD 已导出") : "NO CHANGES 无更改") : "ALL SAVED 已保存"}</span>`;
-      const fb = $("#ed-folder"); if (fb) fb.textContent = dirHandle ? `📁 ${dirHandle.name}` : "Open site folder 打开网站文件夹";
+      const fb = $("#ed-folder");
+      if (fb) fb.textContent = dirHandle ? `📁 ${dirHandle.name}` : savedDir ? `📁 Reconnect ${savedDir.name} 重新连接` : "Open site folder 打开网站文件夹";
+      const fc = $("#ed-folder-change"); if (fc) fc.hidden = !(dirHandle || savedDir);
       const dc = $("#ed-discard"); if (dc) dc.disabled = !dirty() || saving;
     }
 
@@ -1850,14 +1961,14 @@
       view.innerHTML = `
         <div class="edit-bar">
           <h1>${isStudio ? "STUDIO 工作室" : "EDIT 编辑"}</h1><span class="micro" id="ed-status"></span><span class="spacer"></span>
-          ${isStudio && canFolder ? `<button class="btn" id="ed-folder">Open site folder 打开网站文件夹</button>` : ""}
+          ${isStudio && canFolder ? `<button class="btn" id="ed-folder">Open site folder 打开网站文件夹</button><button class="btn ghost" id="ed-folder-change" hidden title="Choose a different folder 选择其他文件夹">Change 更换</button>` : ""}
           ${isStudio ? `<label class="btn">Import site.zip 导入<input type="file" accept=".zip,application/zip" hidden id="ed-import"></label>` : ""}
           <button class="btn" id="ed-discard">Discard 放弃更改</button>
           ${isStudio ? `<button class="btn" id="ed-export">Export site.zip 导出</button>` : ""}
           <button class="btn primary" id="ed-save">${isStudio ? (canFolder ? "Save to folder 保存到文件夹" : "Export site.zip 导出") : "Save &amp; publish 保存"}</button>
         </div>
         <p class="muted" style="margin:0 0 16px;font-size:14px">${isStudio
-          ? (canFolder ? "Click <b>Open site folder</b> and choose the folder this index.html is in. Then <b>Save to folder</b> writes your songs, covers and song info straight into it — then commit and push in GitHub Desktop. 先选择网站文件夹，保存后在 GitHub Desktop 提交并推送。"
+          ? (canFolder ? "Click <b>Open site folder</b> and choose the folder this index.html is in (only the first time — the Studio remembers it). Then <b>Save to folder</b> writes your songs, covers and song info straight into it — then commit and push in GitHub Desktop. 先选择网站文件夹（只需第一次，之后会自动记住），保存后在 GitHub Desktop 提交并推送。"
             : "This browser can't write to folders, so use <b>Export site.zip</b>, unzip it over your site folder, then upload. 此浏览器不支持直接写入文件夹，请导出 site.zip，解压覆盖网站文件夹后上传。")
           : "Visitors see the last saved version. Upload covers and audio here, then press <b>Save</b>. 访客看到的是最后保存的版本。"}</p>
         <div class="admin-grid"><aside class="admin-side" id="ed-side"></aside><section id="ed-pane"></section></div>
@@ -1868,7 +1979,9 @@
         draft = clone(LIB); lastExport = null; render();
       };
       const ef = $("#ed-export"); if (ef) ef.onclick = () => { if (!uploading && !saving && validate()) exportZip(); };
-      const fo = $("#ed-folder"); if (fo) fo.onclick = pickFolder;
+      const fo = $("#ed-folder"); if (fo) fo.onclick = async () => { if (dirHandle) return; if (savedDir && (await reconnectDir())) return; pickFolder(); };
+      const fcb = $("#ed-folder-change"); if (fcb) fcb.onclick = () => pickFolder();
+      restoreDir();
       const imp = $("#ed-import"); if (imp) imp.addEventListener("change", () => { const f = imp.files[0]; imp.value = ""; if (f) importZip(f); });
       renderSide(); renderPane(); renderStorage(); refreshFlags();
     }
@@ -2239,7 +2352,7 @@
         let hasIndex = true; try { await h.getFileHandle("index.html"); } catch { hasIndex = false; }
         if (!hasIndex && !(await dialog(`"${h.name}" has no index.html. Use it as the site folder anyway?
 该文件夹里没有 index.html，仍然使用它吗？`, { ok: "Use it 使用" }))) return;
-        dirHandle = h; toast(`Folder: ${h.name} 已选择文件夹`); refreshFlags(); renderStorage();
+        dirHandle = h; savedDir = h; rememberDir(h); toast(`Folder: ${h.name} 已选择文件夹（下次会自动记住）`, 3500); refreshFlags(); renderStorage();
       } catch (e) { if (e && e.name !== "AbortError") dialog("Couldn't open that folder: " + (e.message || e), { cancel: "" }); }
     }
     async function subdir(root, path) { let d = root; for (const part of path) d = await d.getDirectoryHandle(part, { create: true }); return d; }
@@ -2250,6 +2363,7 @@
       const w = await fh.createWritable(); await w.write(data); await w.close();
     }
     async function saveToFolder() {
+      if (!dirHandle && savedDir) await reconnectDir();
       if (!dirHandle) { await pickFolder(); if (!dirHandle) return; }
       try {
         if (dirHandle.requestPermission && (await dirHandle.requestPermission({ mode: "readwrite" })) !== "granted") throw new Error("Permission to edit the folder was not given 未获得文件夹写入权限");
