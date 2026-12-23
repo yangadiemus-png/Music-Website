@@ -490,10 +490,10 @@ window.IFJ_LIBRARY = {
    "id": "g9ltq7vat",
    "title": {
     "en": "No Game No Life",
-    "zh": "新专辑"
+    "zh": "游戏人生"
    },
-   "artist": "If?",
-   "year": "2026",
+   "artist": "铃木木乃美（Konomi Suzuki）",
+   "year": "2014",
    "cover": "media/covers/svsm293a6.jpg",
    "description": {
     "en": "",
