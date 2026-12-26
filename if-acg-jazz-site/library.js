@@ -86,6 +86,101 @@ window.IFJ_LIBRARY = {
      "mvCover": "",
      "keywords": "Idol，A-soul, Asoul, A-SOUL",
      "covers": []
+    },
+    {
+     "id": "pktoctxa1",
+     "title": {
+      "en": "Quiet(Jazz Ver.)",
+      "zh": "Quiet(Jazz Ver.)"
+     },
+     "original": {
+      "en": "A-SOUL",
+      "zh": "A-SOUL"
+     },
+     "originalArtist": "A-SOUL",
+     "duration": 191,
+     "audio": "media/audio/gy95bui7p.webm",
+     "audioName": "Quiet(Jazz Ver.).wav",
+     "about": {
+      "en": "If? ACG in Jazz | Vol.05 Quiet — Jazz Ver.\n\nWhat if that melody from six years ago played once more—would you still remember the winter you first met them?\n\nAs the fifth entry in If? ACG in Jazz, and arriving right on A-SOUL’s sixth debut anniversary, I wanted to offer them a special birthday gift in my own way through the song where the dream began: Quiet.\n\nSix years is plenty of time for many things to quietly change. Yet the most romantic thing about music is that, no matter how time slips by, just a few familiar notes can take you straight back to the very first page of the story.\n\nThis time, I tried reinterpreting their debut track in the language of jazz—weaving together soaring saxophone lines, flowing harmonies across the keys, and light, nimble percussion to add a touch of grace and poise born of time to that youthful first encounter.\n\nFor the artwork, I imagined a jazz concert made just for the three of them.\n\nCrimson velvet curtains slowly part as warm golden light spills across the stage. Diana picks up the saxophone, Eileen takes her seat before the black-and-white keys, and Bella strikes the opening beat of the night. Dressed in black evening gowns, they shine inside their own spotlights while meeting in effortless harmony within the same melody.\n\nStill, my favorite piece is the photo taken after the curtain call. Golden confetti drifts through the air as the three lean close together, smiling brightly—as if every story of growth, companionship, and persistence has found its gentlest footnote in that single frame.\n\nSix years ago, a song brought us together. Six years later, let’s use that same song to keep another romantic date.\n\nHappy 6th anniversary, A-SOUL!\nMay every winter ahead still hold songs, applause, and each other.\n\n——\nOriginal Music | A-SOUL — Quiet\nMusic Arrangement & Generation | Suno AI\nIllustration | ComfyUI × Krea 2\nProject | If? ACG in Jazz\n🎷 For more tracks and project updates, feel free to visit my personal music and art site:\nhttps://music-website-a13.pages.dev\nWhat if everything sounded a little more like Jazz?\nWelcome in—the night is still young.",
+      "zh": "If？ACG in Jazz｜Vol.05 Quiet — Jazz Ver.\n如果，六年前的那段旋律再次响起，你是否还记得初次与她们相遇的那个冬天？\n「If？ACG in Jazz」的第五首作品，恰逢 A-SOUL 出道六周年，便想借着这首梦开始的地方——《Quiet》，以自己的方式，为她们献上一份特别的生日礼物。\n六年的时间，足以让许多事物悄然改变。而音乐最浪漫的地方，莫过于无论岁月如何流转，只需几个熟悉的音符，便足以让人重返故事最初的那一页。\n这一次，我尝试以爵士乐的语言重新诠释这首出道曲。让萨克斯悠扬的旋律、琴键间流淌的和声与轻快灵动的鼓点彼此交织，为记忆中那份青涩的初遇，添上几分岁月沉淀后的优雅与从容。\n关于本次的绘图，我为三位少女准备了一场属于她们的爵士音乐会。\n绛红色的天鹅绒帷幕缓缓拉开，暖金色的灯光倾泻而下。嘉然执起萨克斯，乃琳落座于黑白琴键之前，贝拉则以手中的鼓棒敲响今夜的序章。她们身着黑色晚礼服，在各自的聚光灯下闪闪发光，又在同一段旋律中默契相逢。\n而我最喜欢的，依然是演出结束后的那张合影。金色的彩带漫天飘落，三人依偎在一起，笑得那样灿烂。仿佛所有关于成长、陪伴与坚持的故事，都在这一刻有了最温柔的注脚。\n六年前，我们因一首歌而相遇。六年后，便让我们借同一首歌，再赴一场浪漫的约会。\n祝 A-SOUL 六周年快乐！\n愿往后的每一个冬天，依然有歌声、有掌声，也有彼此。\n——\nOriginal Music｜ A-SOUL《Quiet》\nMusic Arrangement & Generation｜ Suno AI\nIllustration｜ ComfyUI × Krea 2\nProject｜ If？ACG in Jazz\n🎷 更多作品与企划内容，欢迎访问我的个人音乐及绘画网站：\nhttps://music-website-a13.pages.dev\nWhat if everything sounded a little more like Jazz?\n欢迎光临，今夜尚早。"
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "言语 不起作用\n想看到 具体行动\nRight Now 开启进攻\n快靠近我\n\n当迷离 的瞳孔\n习惯 捕捉你触碰\nSo 我们一起 云端漫游\n\n快要 发不出声音\n该如何回应\noh oh\n那就 心动中感受\n管它有没有 用\nno no\n\nTime's up\n别避开 炽热的眼神\n别假装 别过问 别表现陌生\n冷漠的口吻 未免太残忍\nI wanna be your girl Tell me then\n\nJust tell me Just tell me\nYou never let me down\nI said you'll love me, boy\nIt's killing me killing me\nWhen you laugh, ah\n悸动 停不下来\n嘘 keep it quiet\n\n仔细看（释放这） 肢体的表达\n将心门 打开\n清楚听（在烙印） 世界的变化\n逐渐 逐渐沸腾期待\n\nQuiet quietquiet quietquiet quietquiet\n大脑在牵引\nWhy whywhy whywhy whywhy\n疯狂地着迷\n荷尔蒙陷阱 请带我逃离\nI said keep quiet quietquietquiet quietquiet\nIt will be all right\n\nHark hark hark hark hark\nhark hark hark hark\n\n想哄我愉快 你得送我rose\n迎合我期待 变成我beloved\n调整呼吸 Like ah ah\n卸下防备 Like I AM In your heart\n光怪陆离冒险 精彩不断上演\n思绪崩塌 一触即发\nI will be ready for you, baby\nI can give you heart\n\nJust tell me Just tell me\nYou never let me down\nI said you'll love me, boy\nIt's killing me killing me\nWhen you laugh, ah\n悸动 停不下来\n嘘 keep it quiet\n\n仔细看 肢体的表达\n将心门 打开\n清楚听 世界的变化\n逐渐 逐渐沸腾期待\n\nQuiet quietquiet quietquiet quietquiet\n大脑在牵引\nWhy whywhy whywhy whywhy\n疯狂地着迷\n荷尔蒙陷阱 请带我逃离\nI said keep quiet quietquietquiet quietquiet\nIt will be all right\n\nBaby 你出现后 世界都安静\n让背景solo 充满 甜蜜节奏\n是我 听过的所有 浪漫又温馨 旋律\n请 握紧我的手\n\n仔细看 肢体的表达\n将心门 打开（都 打开）\n清楚听 世界的变化\n逐渐 逐渐沸腾期待\n\nQuiet quietquiet quietquiet quietquiet\n大脑在牵引\nWhy whywhy whywhy whywhy\n疯狂地着迷\n荷尔蒙陷阱 请带我逃离\nI said keep quiet quietquietquiet quietquiet\nIt will be all right\nIt will be all right\nIt will be all right\nIf you keep it quiet",
+     "tags": [
+      "band",
+      "Saxophone",
+      "Fusion Jazz",
+      "Keyboard",
+      "Asoul"
+     ],
+     "mv": "BV1TySLzAE2v",
+     "mvYt": "zSq4I5Y6beA",
+     "mvCover": "",
+     "keywords": "",
+     "covers": [
+      "media/covers/bdb9hvunm.jpg",
+      "media/covers/ure12vupe.jpg",
+      "media/covers/7ggojvl5c.jpg",
+      "media/covers/rp9axvur5.jpg",
+      "media/covers/zcielvl3a.jpg",
+      "media/covers/1s3qovulo.jpg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ee38rss9z",
+   "title": {
+    "en": "Mili",
+    "zh": "Mili"
+   },
+   "artist": "Mili",
+   "year": "2026",
+   "cover": "media/covers/peb3ut70b.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "kv7evt9ju",
+     "title": {
+      "en": "A Turtle's Heart(Jazz Ver.)",
+      "zh": "A Turtle's Heart(Jazz Ver.)"
+     },
+     "original": {
+      "en": "Deemo",
+      "zh": ""
+     },
+     "originalArtist": "Mili",
+     "duration": 225,
+     "audio": "media/audio/auop867va.webm",
+     "audioName": "A Turtle's Heart(Jazz Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "[Verse 1]\nMonday is a rainy day\nAnd I stay inside letting time pass away\nTuesday it is quite the same\nSo I daydream about moments of shame\nLife goes around and round\nI've stumbled and stopped moving on\nTurn around and I realized\nThat I have been left behind\n\n[Chorus]\nIn a tiny tiny tiny tiny cubicle\nThere lives a whiny whiny whiny cowardly turtle\nIn twenty thirty forty fifty sixty years\nMy heart won't die no matter how hard I try\n\n[Verse 2]\nToday is a lonely day\nI pretend that I really liked it this way\nTomorrow will stay the same\nAnd I can't even remember your name\nYou're around no more\nNo more\nThough this love of mine\nIt just won't stop\n\nYou might also like\nSAIKAI\nMili (JPN)\nRendezvous\nMili (JPN)\nBackseat Driver\nLuke VanHise\nHISS\nMegan Thee Stallion\n\n[Chorus]\nNo body body body body to support\nMy heavy heavy heavy but empty shell\nBut I'm not lazy lazy lazy anymore\nOh darling can't you see\nI've grown so much more\nMaybe maybe maybe you've forgiven me\nOh but darling darling darling you have to make sure\nTo stab me pierce me hurt me kill me thoroughly\nYou see\nMy heart won't die though I really tried\nOh",
+     "tags": [
+      "games",
+      "Saxophone",
+      "Smooth Jazz",
+      "Mili",
+      "Piano"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": "",
+     "covers": []
     }
    ]
   },
@@ -382,54 +477,6 @@ window.IFJ_LIBRARY = {
    ]
   },
   {
-   "id": "flc5u6e40",
-   "title": {
-    "en": "Goblin Slayer",
-    "zh": "哥布林杀手"
-   },
-   "artist": "Mili",
-   "year": "2018",
-   "cover": "media/covers/pi4zf6l78.jpg",
-   "description": {
-    "en": "",
-    "zh": ""
-   },
-   "tracks": [
-    {
-     "id": "hsbyz1stc",
-     "title": {
-      "en": "Rightfully",
-      "zh": "归我所属(Rightfully)"
-     },
-     "original": {
-      "en": "Goblin Slayer",
-      "zh": "哥布林杀手"
-     },
-     "originalArtist": "Mili",
-     "duration": 214,
-     "audio": "media/audio/n39vt6x93.webm",
-     "audioName": "Rightfully(Orchestral Ver.).wav",
-     "about": {
-      "en": "",
-      "zh": ""
-     },
-     "credits": {
-      "en": "",
-      "zh": ""
-     },
-     "lyrics": "Chained onto me\nMy adolescent dreams\nPulling, dragged me deep\nAll my body exposed\nMarked up by your shadows\n\nTighten up\nNumb your senses\nNo fairness is needed for pigs\nLaughters above\nPlayful smiles\nDie gets rolled\n\nBathe in sorrow\nMy tomorrow is built upon your flesh\nSlay the last of your kind\nTo reclaim what’s rightfully mine\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nDhyadalis en tomm pandore\nFuea sol a de montre\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nTyalla mon d’au fess e marha\nE mallum y venema\n\nI still dream of you\n\nWill you be disappointed that I’m not who I used to be\nWill you hold me tightly\n\nChained onto me\nMy adolescent dreams\nPulling, dragged me deep\nAll my body exposed\nMarked up by your shadows\n\nPiece by piece the tables turn and turn again\nIn this eternal game\n\nBiscuits with clotted cream and milk tea\nTime to roll your d20\nGods nor demons ready to admit defeat\n\nEat up\nGrind your teeth\nThey’re not that much smarter than us\nLaughters above\nPlayful smiles\nDie gets rolled\n\nSwallow your fate\nLubricate our blades with blood and tears\nAnd your piercing screams are music to celebrate\n\nInfiltrate, penetrate\nSoon we’ll have you destroyed\nBack to the old days\nSlay the last of your kind\nTo reclaim what’s rightfully mine\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nDhyadalis en tomm pandore\nFuea sol a de montre\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nTyalla mon d’au fess e marha\nE mallum y venema\nDalla dalla katrera",
-     "tags": [
-      "anime"
-     ],
-     "mv": "",
-     "mvYt": "",
-     "mvCover": "",
-     "keywords": "Goblin Slayer, Orchestra, Strings, Brass, Saxophone, Marches",
-     "covers": []
-    }
-   ]
-  },
-  {
    "id": "w5urjribg",
    "title": {
     "en": "Lycoris Recoil",
@@ -503,12 +550,12 @@ window.IFJ_LIBRARY = {
     {
      "id": "8vqd3oapt",
      "title": {
-      "en": "This Game",
-      "zh": ""
+      "en": "This Game（Jazz Ver.)",
+      "zh": "This Game（Jazz Ver.)"
      },
      "original": {
       "en": "No Game No Life",
-      "zh": "No Game No Life"
+      "zh": "No Game No Life(游戏人生)"
      },
      "originalArtist": "鈴木このみ (Konomi Suzuki)",
      "duration": 236,
@@ -530,6 +577,54 @@ window.IFJ_LIBRARY = {
      "mvYt": "",
      "mvCover": "",
      "keywords": "Saxophone, Bebop, Fusion Jazz",
+     "covers": []
+    }
+   ]
+  },
+  {
+   "id": "flc5u6e40",
+   "title": {
+    "en": "Goblin Slayer",
+    "zh": "哥布林杀手"
+   },
+   "artist": "Mili",
+   "year": "2018",
+   "cover": "media/covers/pi4zf6l78.jpg",
+   "description": {
+    "en": "",
+    "zh": ""
+   },
+   "tracks": [
+    {
+     "id": "hsbyz1stc",
+     "title": {
+      "en": "Rightfully(Orchestral Ver.)",
+      "zh": "归我所属(Rightfully Orchestral Ver.)"
+     },
+     "original": {
+      "en": "Goblin Slayer",
+      "zh": "哥布林杀手"
+     },
+     "originalArtist": "Mili",
+     "duration": 214,
+     "audio": "media/audio/n39vt6x93.webm",
+     "audioName": "Rightfully(Orchestral Ver.).wav",
+     "about": {
+      "en": "",
+      "zh": ""
+     },
+     "credits": {
+      "en": "",
+      "zh": ""
+     },
+     "lyrics": "Chained onto me\nMy adolescent dreams\nPulling, dragged me deep\nAll my body exposed\nMarked up by your shadows\n\nTighten up\nNumb your senses\nNo fairness is needed for pigs\nLaughters above\nPlayful smiles\nDie gets rolled\n\nBathe in sorrow\nMy tomorrow is built upon your flesh\nSlay the last of your kind\nTo reclaim what’s rightfully mine\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nDhyadalis en tomm pandore\nFuea sol a de montre\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nTyalla mon d’au fess e marha\nE mallum y venema\n\nI still dream of you\n\nWill you be disappointed that I’m not who I used to be\nWill you hold me tightly\n\nChained onto me\nMy adolescent dreams\nPulling, dragged me deep\nAll my body exposed\nMarked up by your shadows\n\nPiece by piece the tables turn and turn again\nIn this eternal game\n\nBiscuits with clotted cream and milk tea\nTime to roll your d20\nGods nor demons ready to admit defeat\n\nEat up\nGrind your teeth\nThey’re not that much smarter than us\nLaughters above\nPlayful smiles\nDie gets rolled\n\nSwallow your fate\nLubricate our blades with blood and tears\nAnd your piercing screams are music to celebrate\n\nInfiltrate, penetrate\nSoon we’ll have you destroyed\nBack to the old days\nSlay the last of your kind\nTo reclaim what’s rightfully mine\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nDhyadalis en tomm pandore\nFuea sol a de montre\n\nKrist en memonte broustand au mon\nTes rrounam a dunge yeon\nBuo lenda mam algorre\nTyalla mon d’au fess e marha\nE mallum y venema\nDalla dalla katrera",
+     "tags": [
+      "anime"
+     ],
+     "mv": "",
+     "mvYt": "",
+     "mvCover": "",
+     "keywords": "Goblin Slayer, Orchestra, Strings, Brass, Saxophone, Marches",
      "covers": []
     }
    ]
@@ -856,8 +951,14 @@ window.IFJ_LIBRARY = {
    "media/covers/xcyedv7d6.jpg": "media/thumbs/ch7ukv7dq.jpg",
    "media/covers/15i4dv7f3.jpg": "media/thumbs/1arxfv7fm.jpg",
    "media/covers/hlkkzv7gz.jpg": "media/thumbs/5s6ggv7hk.jpg",
-   "media/covers/yvb10v7iw.jpg": "media/thumbs/yoj5lv7jg.jpg"
+   "media/covers/yvb10v7iw.jpg": "media/thumbs/yoj5lv7jg.jpg",
+   "media/covers/zcielvl3a.jpg": "media/thumbs/y93bjvl41.jpg",
+   "media/covers/7ggojvl5c.jpg": "media/thumbs/sq0hnvl60.jpg",
+   "media/covers/1s3qovulo.jpg": "media/thumbs/8bedovum9.jpg",
+   "media/covers/bdb9hvunm.jpg": "media/thumbs/agitsvuo4.jpg",
+   "media/covers/ure12vupe.jpg": "media/thumbs/h83c2vupx.jpg",
+   "media/covers/rp9axvur5.jpg": "media/thumbs/1fls5vurt.jpg"
   },
-  "featured": "media/covers/xcyedv7d6.jpg"
+  "featured": "media/covers/bdb9hvunm.jpg"
  }
 };
